@@ -1,6 +1,7 @@
-"""Fill each docs page's FAQPage JSON-LD from its visible <details>, so both say the same.
+"""Fill each guide page's FAQPage JSON-LD from its visible <details>, so both say the same.
 
-Run after editing a question: python3 -I tool/site_faq_jsonld.py
+The home page builds its own from site/src/content.jsx. Run after editing a guide question,
+then rebuild the site: python3 -I tool/site_faq_jsonld.py && (cd site && npm run build)
 """
 import html
 import json
@@ -17,7 +18,7 @@ def text(fragment: str) -> str:
 
 
 def main() -> int:
-    for page in sorted(Path(__file__).resolve().parent.parent.joinpath("docs").rglob("*.html")):
+    for page in sorted(Path(__file__).resolve().parent.parent.joinpath("site", "public").rglob("*.html")):
         source = page.read_text()
         match = LD.search(source)
         if not match or '"FAQPage"' not in match.group(2):
