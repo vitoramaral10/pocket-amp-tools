@@ -19,6 +19,7 @@ It works with the pedal whatever brand is printed on it: **M-VAVE Pocket AMP**, 
 
 - **Preset editor, heard live.** All 80 presets on one screen: signal chain, models, knobs and EQ. Each change plays on the pedal as you make it, and nothing is stored until you write. [More](#presets)
 - **Names, tags and ratings** for your presets, with a filter, and keyboard shortcuts for everything.
+- **A Live section for playing.** Large preset buttons you can read from a distance, for the stage or a rehearsal, where a stray tap does not move a knob. [More](#live)
 - **Optional AI assistant**, on a service and key of your choice: ask for a sound and it edits the preset for you.
 - **Sync between your devices.** Pair your phone and computer once; while the app is open on both, on the same network, the library, backups and preset notes stay the same on each, by themselves. No account, no server. [More](#sync-between-devices)
 - **[TONE3000](https://www.tone3000.com) inside the app.** Search TONE3000, browse what is trending, your favorites and downloads, and get an A2 capture or an IR into the library with one click. Captures made with their cabinet turn the pedal's CAB block off on their own. [More](#presets) · [Guide](https://vitoramaral10.github.io/pocket-amp-tools/tone3000.html)
@@ -155,6 +156,16 @@ A backup file lists every preset as plain fields, and the app restores from thos
 
 Every preset lists all six blocks; the example shows one. Knobs go from 0 to 100 and EQ bands from -6 to +6, each step being 0.5 dB; the five bands are listed in order with their frequency as `label`, read back by position like the knobs (a plain list of five numbers is taken too). Each block lists its six stored knob values in order: the position decides which knob a value sets, and the `label` is only there to read, so it is not read back and a renamed label does not change what is restored. A label marked `(unused)` is a stored value the model does not use; it is kept so nothing is lost. A file the pedal cannot take is refused before anything is written, naming the preset and field. Model and knob names follow firmware V1.05 (list collected in [#11](../../issues/11)); the block order and model numbers are not yet confirmed on a pedal for every position. Backups saved by earlier versions (`presets@1`, and `presets@2` with knobs by name) still restore. A file records which model list named it (`"models"`); a file named with another list is refused rather than restored as different bytes.
 
+### Live
+
+The **Presets** section is made for editing: on stage or at a rehearsal its rows are hard to read from a distance, and a missed tap can move a knob. The **Live** section, right after it, is made for playing.
+
+- **Large preset buttons**, each with the preset's name (its AMP model until it has one), number, rating and labels. A tap plays that preset on the pedal and does nothing else. **−** and **+** make the buttons smaller or larger, in five sizes.
+- **The preset on the pedal** stays above them, with its whole description and its signal chain. A tap on a block turns it on or off, heard at once; like any edit, it is stored only when you write it from **Presets**. The EQ is shown but not switched here. **Edit** opens the preset in **Presets**.
+- **The filter** is the same as in **Presets**, so you can show only the presets for tonight's set. What is picked appears as large chips, each removable with a tap.
+
+On the keyboard, the arrows, **Page Up**/**Page Down**, **Home**/**End** and **F2** switch presets as in the editor.
+
 ### Sync between devices
 
 **Sync devices** (the devices button at the top, or the menu on a phone) keeps your phone and computers in step, with no account and no server: the devices talk to each other directly on your network. Turn on **Keep my devices in sync** on both, then tap **Pair** next to the other device. Both screens show the same six-digit code; check that it matches and confirm on both. That is needed once per pair of devices. From then on, whenever the app is open on both on the same network, they sync on their own a few seconds after any change: the library (captures, IRs and which file went to which slot), the preset backups, and the names, notes, labels and ratings of the presets. The last edit of each item wins, and deleting a file on one device deletes it on the other. What only makes sense on one device stays there: the assistant's key, the TONE3000 sign-in, error-report consent and settings. The presets themselves live in the pedal, so each device reads them from it.
@@ -252,6 +263,8 @@ Release builds ask once whether they may send error reports to Sentry. They are 
 ## Building
 
 Requires Flutter 3.47 or newer.
+
+On Linux, besides [Flutter's own Linux requirements](https://docs.flutter.dev/platform-integration/linux/setup), the build needs the libcurl development files for the Sentry client (`libcurl4-openssl-dev` on Debian and Ubuntu, `libcurl-devel` on Fedora, `curl` on Arch). Without them CMake stops with `Could NOT find CURL`.
 
 ```bash
 flutter pub get
