@@ -2,6 +2,13 @@
 
 What changed in each release, for people who use the app. The commit-level list of every release is on the [releases page](https://github.com/vitoramaral10/pocket-amp-tools/releases).
 
+## [0.10.1](https://github.com/vitoramaral10/pocket-amp-tools/compare/v0.10.0...v0.10.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **live:** keep the preset on the pedal in view while scrolling ([#111](https://github.com/vitoramaral10/pocket-amp-tools/issues/111)) ([0e41d95](https://github.com/vitoramaral10/pocket-amp-tools/commit/0e41d953e0abe48bb918be87853aefb010b99d1d))
+
 ## [0.10.0](https://github.com/vitoramaral10/pocket-amp-tools/compare/v0.9.1...v0.10.0) (2026-12-07)
 
 
