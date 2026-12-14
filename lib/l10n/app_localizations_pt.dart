@@ -758,4 +758,64 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteAction => 'Excluir';
+
+  @override
+  String deleteBackupTitle({required String name}) {
+    return 'Excluir o backup \"$name\"?';
+  }
+
+  @override
+  String get deleteBackupWarn =>
+      'O arquivo é excluído deste computador. Isso não pode ser desfeito.';
+
+  @override
+  String couldNotDelete({required String name, required String reason}) {
+    return 'Não foi possível excluir $name: $reason';
+  }
+
+  @override
+  String get backupsTitle => 'Backups';
+
+  @override
+  String get backupsHint =>
+      'Ficam em Documentos/Pocket AMP Tools. O app cria um antes de cada atualização de firmware.';
+
+  @override
+  String get backUpNow => 'Fazer backup do pedal agora';
+
+  @override
+  String couldNotListBackups({required String reason}) {
+    return 'Não foi possível listar os backups: $reason';
+  }
+
+  @override
+  String get noBackupsYet => 'Nenhum backup ainda.';
+
+  @override
+  String get noBackupsHint =>
+      'Faça backup do pedal agora, ou deixe o app fazer: ele guarda uma cópia antes de cada atualização de firmware.';
+
+  @override
+  String get deleteBackupTooltip => 'Excluir backup';
+
+  @override
+  String get rawCopyNote =>
+      'Cópia bruta de firmware antigo: P01–P79 podem ser restaurados; P80 e o EQ ficam como estão no pedal.';
+
+  @override
+  String get restoreMenu => 'Restaurar…';
+
+  @override
+  String notReadable({required String reason}) {
+    return 'Ilegível: $reason';
+  }
+
+  @override
+  String get actions => 'Ações';
+
+  @override
+  String get openInEditor => 'Abrir no editor';
+
+  @override
+  String get deleteMenu => 'Excluir…';
 }

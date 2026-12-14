@@ -758,4 +758,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAction => 'Delete';
+
+  @override
+  String deleteBackupTitle({required String name}) {
+    return 'Delete backup \"$name\"?';
+  }
+
+  @override
+  String get deleteBackupWarn =>
+      'The file is deleted from this computer. This cannot be undone.';
+
+  @override
+  String couldNotDelete({required String name, required String reason}) {
+    return 'Could not delete $name: $reason';
+  }
+
+  @override
+  String get backupsTitle => 'Backups';
+
+  @override
+  String get backupsHint =>
+      'Kept in Documents/Pocket AMP Tools. The app adds one before every firmware update.';
+
+  @override
+  String get backUpNow => 'Back up the pedal now';
+
+  @override
+  String couldNotListBackups({required String reason}) {
+    return 'Could not list the backups: $reason';
+  }
+
+  @override
+  String get noBackupsYet => 'No backups yet.';
+
+  @override
+  String get noBackupsHint =>
+      'Back up the pedal now, or let the app do it: it keeps a copy before every firmware update.';
+
+  @override
+  String get deleteBackupTooltip => 'Delete backup';
+
+  @override
+  String get rawCopyNote =>
+      'Raw copy from older firmware: P01–P79 can be restored; P80 and the EQ stay as they are on the pedal.';
+
+  @override
+  String get restoreMenu => 'Restore…';
+
+  @override
+  String notReadable({required String reason}) {
+    return 'Not readable: $reason';
+  }
+
+  @override
+  String get actions => 'Actions';
+
+  @override
+  String get openInEditor => 'Open in editor';
+
+  @override
+  String get deleteMenu => 'Delete…';
 }

@@ -598,5 +598,52 @@
     }
   },
   "deleteFromLibraryWarn": "O arquivo é excluído deste computador. Slots do pedal que o têm continuam tocando.",
-  "deleteAction": "Excluir"
+  "deleteAction": "Excluir",
+  "deleteBackupTitle": "Excluir o backup \"{name}\"?",
+  "@deleteBackupTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBackupWarn": "O arquivo é excluído deste computador. Isso não pode ser desfeito.",
+  "couldNotDelete": "Não foi possível excluir {name}: {reason}",
+  "@couldNotDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "backupsTitle": "Backups",
+  "backupsHint": "Ficam em Documentos/Pocket AMP Tools. O app cria um antes de cada atualização de firmware.",
+  "backUpNow": "Fazer backup do pedal agora",
+  "couldNotListBackups": "Não foi possível listar os backups: {reason}",
+  "@couldNotListBackups": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "noBackupsYet": "Nenhum backup ainda.",
+  "noBackupsHint": "Faça backup do pedal agora, ou deixe o app fazer: ele guarda uma cópia antes de cada atualização de firmware.",
+  "deleteBackupTooltip": "Excluir backup",
+  "rawCopyNote": "Cópia bruta de firmware antigo: P01–P79 podem ser restaurados; P80 e o EQ ficam como estão no pedal.",
+  "restoreMenu": "Restaurar…",
+  "notReadable": "Ilegível: {reason}",
+  "@notReadable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "actions": "Ações",
+  "openInEditor": "Abrir no editor",
+  "deleteMenu": "Excluir…"
 }

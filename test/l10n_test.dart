@@ -12,6 +12,7 @@ import 'package:pocket_amp_tools/src/library/library.dart';
 import 'package:pocket_amp_tools/src/presets/mefcs.dart';
 import 'package:pocket_amp_tools/src/presets/preset_backup.dart';
 import 'package:pocket_amp_tools/src/presets/setlist.dart';
+import 'package:pocket_amp_tools/src/ui/backups_page.dart';
 import 'package:pocket_amp_tools/src/ui/editor_settings.dart';
 import 'package:pocket_amp_tools/src/ui/library_page.dart';
 import 'package:pocket_amp_tools/src/ui/presets_page.dart';
@@ -293,6 +294,40 @@ void main() {
           find.text(lang == 'pt' ? 'Nenhuma IR ainda' : 'Aún no hay IR'),
           findsOneWidget,
         );
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('the Backups page speaks $lang', (WidgetTester tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(lang),
+            localizationsDelegates: const <LocalizationsDelegate<Object>>[
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: BackupsPage(
+                list: () async => <(File, PresetBackup?, String?)>[],
+                canRestore: false,
+                onEdit: (_, _) {},
+                onRestore: (_, _) {},
+                onRestoreRaw: (_) {},
+                onSaveNew: () async {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            lang == 'pt' ? 'Nenhum backup ainda.' : 'Aún no hay copias.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('No backups yet.'), findsNothing);
         expect(tester.takeException(), isNull);
       });
 

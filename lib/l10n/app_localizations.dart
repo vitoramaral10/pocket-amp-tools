@@ -1347,6 +1347,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get deleteAction;
+
+  /// No description provided for @deleteBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete backup \"{name}\"?'**
+  String deleteBackupTitle({required String name});
+
+  /// No description provided for @deleteBackupWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is deleted from this computer. This cannot be undone.'**
+  String get deleteBackupWarn;
+
+  /// No description provided for @couldNotDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete {name}: {reason}'**
+  String couldNotDelete({required String name, required String reason});
+
+  /// No description provided for @backupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get backupsTitle;
+
+  /// No description provided for @backupsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept in Documents/Pocket AMP Tools. The app adds one before every firmware update.'**
+  String get backupsHint;
+
+  /// No description provided for @backUpNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up the pedal now'**
+  String get backUpNow;
+
+  /// No description provided for @couldNotListBackups.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not list the backups: {reason}'**
+  String couldNotListBackups({required String reason});
+
+  /// No description provided for @noBackupsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups yet.'**
+  String get noBackupsYet;
+
+  /// No description provided for @noBackupsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up the pedal now, or let the app do it: it keeps a copy before every firmware update.'**
+  String get noBackupsHint;
+
+  /// No description provided for @deleteBackupTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete backup'**
+  String get deleteBackupTooltip;
+
+  /// No description provided for @rawCopyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw copy from older firmware: P01–P79 can be restored; P80 and the EQ stay as they are on the pedal.'**
+  String get rawCopyNote;
+
+  /// No description provided for @restoreMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore…'**
+  String get restoreMenu;
+
+  /// No description provided for @notReadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not readable: {reason}'**
+  String notReadable({required String reason});
+
+  /// No description provided for @actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get actions;
+
+  /// No description provided for @openInEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in editor'**
+  String get openInEditor;
+
+  /// No description provided for @deleteMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete…'**
+  String get deleteMenu;
 }
 
 class _AppLocalizationsDelegate
