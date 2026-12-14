@@ -1649,4 +1649,202 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateWithoutBackup => 'Update without a backup';
+
+  @override
+  String get reportsExplained =>
+      'Reports help fix crashes and show which pedals update well. They hold the error, the recent log lines, the app version, your system, and the pedal and firmware names. No presets, files or user name are sent, and your IP address is not stored. You can change this later with the bug button at the top.';
+
+  @override
+  String get onbWelcome => 'Welcome to Pocket AMP Tools';
+
+  @override
+  String get onbEdit =>
+      'Edit the 80 presets of a Pocket AMP, whatever brand is printed on it, and hear each change on the pedal';
+
+  @override
+  String get onbSend =>
+      'Send your own IRs and amp captures to its CAB and AMP slots';
+
+  @override
+  String get onbUpdate =>
+      'Update its firmware. Your presets are backed up first';
+
+  @override
+  String get onbConnect => 'Connect the pedal';
+
+  @override
+  String get onbCharge => 'Charge it and turn it on';
+
+  @override
+  String get onbCable =>
+      'Use a USB data cable. Many cables only charge, and the pedal is not found with them';
+
+  @override
+  String get onbCloseApps =>
+      'Close the M-VAVE app, DAWs and browser tabs with Web MIDI: only one app can talk to the pedal at a time';
+
+  @override
+  String get onbReportsTitle => 'Send error reports?';
+
+  @override
+  String get onbReportsWhy =>
+      'They help fix crashes and show which pedals update well';
+
+  @override
+  String get onbReportsSent =>
+      'Sent: the error, recent log lines, app version, system, and the pedal and firmware names';
+
+  @override
+  String get onbReportsNever =>
+      'Never sent: presets, files or your user name. Your IP address is not stored';
+
+  @override
+  String get onbReportsLater =>
+      'Change it later with the bug button at the top';
+
+  @override
+  String pageOf({required int page, required int count}) {
+    return 'Page $page of $count';
+  }
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get turnOnBluetooth =>
+      'Turn on Bluetooth and allow \"Nearby devices\".';
+
+  @override
+  String notPairedBle({required String reason}) {
+    return 'Not paired: $reason';
+  }
+
+  @override
+  String get lookingForPocketAmp => 'Looking for a Pocket AMP nearby…';
+
+  @override
+  String get noUnpairedPedal =>
+      'No unpaired pedal in range. Turn the pedal on, keep it close and look again. A pedal already paired is found by Detect again.';
+
+  @override
+  String get lookAgain => 'Look again';
+
+  @override
+  String get newConversation => 'New conversation';
+
+  @override
+  String get chooseAiService =>
+      'Choose the AI service, its model and your API key to start.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get ideaBlues => 'Make P01 a crunchy blues tone';
+
+  @override
+  String get ideaSlapback => 'Turn on a short slapback delay';
+
+  @override
+  String get ideaIrs => 'Which IRs do I have in the library?';
+
+  @override
+  String get ideaCab => 'Put a 4x12 cab IR in a free CAB slot';
+
+  @override
+  String get assistantIntro =>
+      'Ask for a sound, or tell it what to change: blocks, models, knobs, the chain, the EQ, the files in your library. It edits the editor and, with the pedal connected, you hear it at once.';
+
+  @override
+  String get declined => 'Declined';
+
+  @override
+  String get writesPedalMemory =>
+      'This writes the pedal\'s memory and cannot be undone from the app.';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get allow => 'Allow';
+
+  @override
+  String get askTheAssistant => 'Ask the assistant…';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get sendAction => 'Send';
+
+  @override
+  String get assistantSettingsSaved => 'Assistant settings saved.';
+
+  @override
+  String couldNotSaveAssistant({required String reason}) {
+    return 'Could not save the assistant settings: $reason';
+  }
+
+  @override
+  String get assistantCardHelp =>
+      'The assistant sends your request and the preset to this service and puts its answer in the editor.';
+
+  @override
+  String get serviceField => 'Service';
+
+  @override
+  String get otherOpenAi => 'Other (OpenAI-compatible address)';
+
+  @override
+  String get addressField => 'Address';
+
+  @override
+  String get modelField => 'Model';
+
+  @override
+  String get apiKeyLocal => 'API key (not needed on this computer)';
+
+  @override
+  String get apiKey => 'API key';
+
+  @override
+  String get keyKeptPlain => 'Kept on this computer, in plain text.';
+
+  @override
+  String get autoWriteTitle => 'Write to the pedal without asking';
+
+  @override
+  String get autoWriteHelp =>
+      'Off: the assistant asks before it sends a file to a slot or writes presets. On: it does them on its own; a slot it replaces is lost for good.';
+
+  @override
+  String get getKeyAt => 'Get a key at ';
+
+  @override
+  String get copyAddress => 'Copy address';
+
+  @override
+  String get addressCopied => 'Address copied.';
+
+  @override
+  String get logTitle => 'Log';
+
+  @override
+  String logLines({required int count}) {
+    return '$count log lines';
+  }
+
+  @override
+  String get copyForBugReport => 'Copy for a bug report';
+
+  @override
+  String get tellMeNewVersion => 'Tell me when a new version is out';
+
+  @override
+  String updateCardHelp({required String version}) {
+    return 'You have version $version. Once a day the app asks GitHub which version is the latest; nothing about you is sent.';
+  }
 }

@@ -1278,5 +1278,100 @@
       }
     }
   },
-  "updateWithoutBackup": "Actualizar sin copia"
+  "updateWithoutBackup": "Actualizar sin copia",
+  "reportsExplained": "Los informes ayudan a corregir fallos y muestran qué pedales se actualizan bien. Contienen el error, las últimas líneas del registro, la versión de la app, tu sistema y los nombres del pedal y del firmware. No se envía ningún preset, archivo ni nombre de usuario, y tu dirección IP no se guarda. Puedes cambiarlo más tarde con el botón del bicho de arriba.",
+  "onbWelcome": "Te damos la bienvenida a Pocket AMP Tools",
+  "onbEdit": "Edita los 80 presets de un Pocket AMP, sea cual sea la marca impresa en él, y oye cada cambio en el pedal",
+  "onbSend": "Envía tus propias IR y capturas de ampli a sus slots de CAB y AMP",
+  "onbUpdate": "Actualiza su firmware. Tus presets se copian antes",
+  "onbConnect": "Conecta el pedal",
+  "onbCharge": "Cárgalo y enciéndelo",
+  "onbCable": "Usa un cable USB de datos. Muchos cables solo cargan, y con ellos no se encuentra el pedal",
+  "onbCloseApps": "Cierra la app de M-VAVE, los DAW y las pestañas del navegador con Web MIDI: solo una app puede hablar con el pedal a la vez",
+  "onbReportsTitle": "¿Enviar informes de errores?",
+  "onbReportsWhy": "Ayudan a corregir fallos y muestran qué pedales se actualizan bien",
+  "onbReportsSent": "Se envía: el error, las últimas líneas del registro, la versión de la app, el sistema y los nombres del pedal y del firmware",
+  "onbReportsNever": "Nunca se envía: presets, archivos ni tu nombre de usuario. Tu dirección IP no se guarda",
+  "onbReportsLater": "Cámbialo más tarde con el botón del bicho de arriba",
+  "pageOf": "Página {page} de {count}",
+  "@pageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "back": "Atrás",
+  "start": "Empezar",
+  "turnOnBluetooth": "Activa el Bluetooth y permite \"Dispositivos cercanos\".",
+  "notPairedBle": "No se emparejó: {reason}",
+  "@notPairedBle": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "lookingForPocketAmp": "Buscando un Pocket AMP cerca…",
+  "noUnpairedPedal": "No hay ningún pedal sin emparejar al alcance. Enciende el pedal, mantenlo cerca y busca otra vez. Un pedal ya emparejado se encuentra con Detectar otra vez.",
+  "lookAgain": "Buscar otra vez",
+  "newConversation": "Nueva conversación",
+  "chooseAiService": "Elige el servicio de IA, su modelo y tu clave de API para empezar.",
+  "openSettings": "Abrir ajustes",
+  "ideaBlues": "Haz del P01 un blues con crunch",
+  "ideaSlapback": "Activa un delay slapback corto",
+  "ideaIrs": "¿Qué IR tengo en la biblioteca?",
+  "ideaCab": "Pon una IR de pantalla 4x12 en un slot de CAB libre",
+  "assistantIntro": "Pide un sonido, o dile qué cambiar: bloques, modelos, potenciómetros, la cadena, el EQ, los archivos de tu biblioteca. Edita el editor y, con el pedal conectado, lo oyes al instante.",
+  "declined": "Rechazado",
+  "writesPedalMemory": "Esto escribe en la memoria del pedal y no se puede deshacer desde la app.",
+  "decline": "Rechazar",
+  "allow": "Permitir",
+  "askTheAssistant": "Pregunta al asistente…",
+  "stop": "Detener",
+  "sendAction": "Enviar",
+  "assistantSettingsSaved": "Ajustes del asistente guardados.",
+  "couldNotSaveAssistant": "No se pudieron guardar los ajustes del asistente: {reason}",
+  "@couldNotSaveAssistant": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantCardHelp": "El asistente envía tu petición y el preset a este servicio y pone su respuesta en el editor.",
+  "serviceField": "Servicio",
+  "otherOpenAi": "Otro (dirección compatible con OpenAI)",
+  "addressField": "Dirección",
+  "modelField": "Modelo",
+  "apiKeyLocal": "Clave de API (no hace falta en este equipo)",
+  "apiKey": "Clave de API",
+  "keyKeptPlain": "Se guarda en este equipo, en texto plano.",
+  "autoWriteTitle": "Escribir en el pedal sin preguntar",
+  "autoWriteHelp": "Apagado: el asistente pregunta antes de enviar un archivo a un slot o escribir presets. Activo: lo hace por su cuenta; el slot que reemplaza se pierde para siempre.",
+  "getKeyAt": "Consigue una clave en ",
+  "copyAddress": "Copiar dirección",
+  "addressCopied": "Dirección copiada.",
+  "logTitle": "Registro",
+  "logLines": "{count} líneas de registro",
+  "@logLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "copyForBugReport": "Copiar para un informe de error",
+  "tellMeNewVersion": "Avísame cuando salga una versión nueva",
+  "updateCardHelp": "Tienes la versión {version}. Una vez al día la app pregunta a GitHub cuál es la última versión; no se envía nada sobre ti.",
+  "@updateCardHelp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

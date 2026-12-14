@@ -2758,6 +2758,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update without a backup'**
   String get updateWithoutBackup;
+
+  /// No description provided for @reportsExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports help fix crashes and show which pedals update well. They hold the error, the recent log lines, the app version, your system, and the pedal and firmware names. No presets, files or user name are sent, and your IP address is not stored. You can change this later with the bug button at the top.'**
+  String get reportsExplained;
+
+  /// No description provided for @onbWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Pocket AMP Tools'**
+  String get onbWelcome;
+
+  /// No description provided for @onbEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the 80 presets of a Pocket AMP, whatever brand is printed on it, and hear each change on the pedal'**
+  String get onbEdit;
+
+  /// No description provided for @onbSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your own IRs and amp captures to its CAB and AMP slots'**
+  String get onbSend;
+
+  /// No description provided for @onbUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update its firmware. Your presets are backed up first'**
+  String get onbUpdate;
+
+  /// No description provided for @onbConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the pedal'**
+  String get onbConnect;
+
+  /// No description provided for @onbCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge it and turn it on'**
+  String get onbCharge;
+
+  /// No description provided for @onbCable.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a USB data cable. Many cables only charge, and the pedal is not found with them'**
+  String get onbCable;
+
+  /// No description provided for @onbCloseApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the M-VAVE app, DAWs and browser tabs with Web MIDI: only one app can talk to the pedal at a time'**
+  String get onbCloseApps;
+
+  /// No description provided for @onbReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send error reports?'**
+  String get onbReportsTitle;
+
+  /// No description provided for @onbReportsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'They help fix crashes and show which pedals update well'**
+  String get onbReportsWhy;
+
+  /// No description provided for @onbReportsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent: the error, recent log lines, app version, system, and the pedal and firmware names'**
+  String get onbReportsSent;
+
+  /// No description provided for @onbReportsNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never sent: presets, files or your user name. Your IP address is not stored'**
+  String get onbReportsNever;
+
+  /// No description provided for @onbReportsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it later with the bug button at the top'**
+  String get onbReportsLater;
+
+  /// No description provided for @pageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {count}'**
+  String pageOf({required int page, required int count});
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @turnOnBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Bluetooth and allow \"Nearby devices\".'**
+  String get turnOnBluetooth;
+
+  /// No description provided for @notPairedBle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paired: {reason}'**
+  String notPairedBle({required String reason});
+
+  /// No description provided for @lookingForPocketAmp.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for a Pocket AMP nearby…'**
+  String get lookingForPocketAmp;
+
+  /// No description provided for @noUnpairedPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'No unpaired pedal in range. Turn the pedal on, keep it close and look again. A pedal already paired is found by Detect again.'**
+  String get noUnpairedPedal;
+
+  /// No description provided for @lookAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Look again'**
+  String get lookAgain;
+
+  /// No description provided for @newConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'New conversation'**
+  String get newConversation;
+
+  /// No description provided for @chooseAiService.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the AI service, its model and your API key to start.'**
+  String get chooseAiService;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @ideaBlues.
+  ///
+  /// In en, this message translates to:
+  /// **'Make P01 a crunchy blues tone'**
+  String get ideaBlues;
+
+  /// No description provided for @ideaSlapback.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on a short slapback delay'**
+  String get ideaSlapback;
+
+  /// No description provided for @ideaIrs.
+  ///
+  /// In en, this message translates to:
+  /// **'Which IRs do I have in the library?'**
+  String get ideaIrs;
+
+  /// No description provided for @ideaCab.
+  ///
+  /// In en, this message translates to:
+  /// **'Put a 4x12 cab IR in a free CAB slot'**
+  String get ideaCab;
+
+  /// No description provided for @assistantIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a sound, or tell it what to change: blocks, models, knobs, the chain, the EQ, the files in your library. It edits the editor and, with the pedal connected, you hear it at once.'**
+  String get assistantIntro;
+
+  /// No description provided for @declined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get declined;
+
+  /// No description provided for @writesPedalMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'This writes the pedal\'s memory and cannot be undone from the app.'**
+  String get writesPedalMemory;
+
+  /// No description provided for @decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @allow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get allow;
+
+  /// No description provided for @askTheAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the assistant…'**
+  String get askTheAssistant;
+
+  /// No description provided for @stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stop;
+
+  /// No description provided for @sendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendAction;
+
+  /// No description provided for @assistantSettingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant settings saved.'**
+  String get assistantSettingsSaved;
+
+  /// No description provided for @couldNotSaveAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the assistant settings: {reason}'**
+  String couldNotSaveAssistant({required String reason});
+
+  /// No description provided for @assistantCardHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant sends your request and the preset to this service and puts its answer in the editor.'**
+  String get assistantCardHelp;
+
+  /// No description provided for @serviceField.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get serviceField;
+
+  /// No description provided for @otherOpenAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Other (OpenAI-compatible address)'**
+  String get otherOpenAi;
+
+  /// No description provided for @addressField.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get addressField;
+
+  /// No description provided for @modelField.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get modelField;
+
+  /// No description provided for @apiKeyLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'API key (not needed on this computer)'**
+  String get apiKeyLocal;
+
+  /// No description provided for @apiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get apiKey;
+
+  /// No description provided for @keyKeptPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on this computer, in plain text.'**
+  String get keyKeptPlain;
+
+  /// No description provided for @autoWriteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to the pedal without asking'**
+  String get autoWriteTitle;
+
+  /// No description provided for @autoWriteHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: the assistant asks before it sends a file to a slot or writes presets. On: it does them on its own; a slot it replaces is lost for good.'**
+  String get autoWriteHelp;
+
+  /// No description provided for @getKeyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a key at '**
+  String get getKeyAt;
+
+  /// No description provided for @copyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy address'**
+  String get copyAddress;
+
+  /// No description provided for @addressCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied.'**
+  String get addressCopied;
+
+  /// No description provided for @logTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get logTitle;
+
+  /// No description provided for @logLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} log lines'**
+  String logLines({required int count});
+
+  /// No description provided for @copyForBugReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy for a bug report'**
+  String get copyForBugReport;
+
+  /// No description provided for @tellMeNewVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when a new version is out'**
+  String get tellMeNewVersion;
+
+  /// No description provided for @updateCardHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You have version {version}. Once a day the app asks GitHub which version is the latest; nothing about you is sent.'**
+  String updateCardHelp({required String version});
 }
 
 class _AppLocalizationsDelegate

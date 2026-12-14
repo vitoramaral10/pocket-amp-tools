@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import 'package:flutter/material.dart';
+
+import '../../l10n/l10n.dart';
+
 import 'package:flutter/services.dart';
 
 import '../assistant/agent.dart';
@@ -135,7 +138,10 @@ class _AssistantPanelState extends State<AssistantPanel> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Text('Assistant', style: theme.textTheme.titleSmall),
+                  Text(
+                    context.l10n.assistant,
+                    style: theme.textTheme.titleSmall,
+                  ),
                   if (s != null && s.ready)
                     Text(
                       '${aiProvider(s.provider)?.name ?? s.baseUrl.trim()} · '
@@ -150,12 +156,12 @@ class _AssistantPanelState extends State<AssistantPanel> {
               ),
             ),
             IconButton(
-              tooltip: 'New conversation',
+              tooltip: context.l10n.newConversation,
               onPressed: a.busy || a.entries.isEmpty ? null : a.clear,
               icon: const Icon(Icons.add_comment_outlined, size: 20),
             ),
             IconButton(
-              tooltip: 'Close',
+              tooltip: context.l10n.close,
               onPressed: widget.onClose,
               icon: const Icon(Icons.close, size: 20),
             ),
@@ -170,7 +176,7 @@ class _AssistantPanelState extends State<AssistantPanel> {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Text(
-            'Choose the AI service, its model and your API key to start.',
+            context.l10n.chooseAiService,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium,
           ),
@@ -178,7 +184,7 @@ class _AssistantPanelState extends State<AssistantPanel> {
           FilledButton.tonalIcon(
             onPressed: _openSettings,
             icon: const Icon(Icons.settings_outlined),
-            label: const Text('Open settings'),
+            label: Text(context.l10n.openSettings),
           ),
         ],
       ),
@@ -186,19 +192,18 @@ class _AssistantPanelState extends State<AssistantPanel> {
   );
 
   Widget _empty(ThemeData theme) {
-    const List<String> ideas = <String>[
-      'Make P01 a crunchy blues tone',
-      'Turn on a short slapback delay',
-      'Which IRs do I have in the library?',
-      'Put a 4x12 cab IR in a free CAB slot',
+    final AppLocalizations l = context.l10n;
+    final List<String> ideas = <String>[
+      l.ideaBlues,
+      l.ideaSlapback,
+      l.ideaIrs,
+      l.ideaCab,
     ];
     return ListView(
       padding: const EdgeInsets.all(16),
       children: <Widget>[
         Text(
-          'Ask for a sound, or tell it what to change: blocks, models, knobs, '
-          'the chain, the EQ, the files in your library. It edits the editor '
-          'and, with the pedal connected, you hear it at once.',
+          l.assistantIntro,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -307,7 +312,7 @@ class _AssistantPanelState extends State<AssistantPanel> {
     final String? said = e.status == ToolStatus.failed
         ? e.outcome
         : e.status == ToolStatus.declined
-        ? 'Declined'
+        ? context.l10n.declined
         : n.readOnly
         ? null
         : e.outcome;
@@ -376,7 +381,7 @@ class _AssistantPanelState extends State<AssistantPanel> {
               Text(e.text, style: theme.textTheme.bodyMedium),
               const SizedBox(height: 4),
               Text(
-                'This writes the pedal\'s memory and cannot be undone from the app.',
+                context.l10n.writesPedalMemory,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -387,12 +392,12 @@ class _AssistantPanelState extends State<AssistantPanel> {
                 children: <Widget>[
                   TextButton(
                     onPressed: () => a.answer(e, false),
-                    child: const Text('Decline'),
+                    child: Text(context.l10n.decline),
                   ),
                   const SizedBox(width: 8),
                   FilledButton(
                     onPressed: () => a.answer(e, true),
-                    child: const Text('Allow'),
+                    child: Text(context.l10n.allow),
                   ),
                 ],
               ),
@@ -420,9 +425,9 @@ class _AssistantPanelState extends State<AssistantPanel> {
                   minLines: 1,
                   maxLines: 6,
                   textInputAction: TextInputAction.newline,
-                  decoration: const InputDecoration(
-                    hintText: 'Ask the assistant…',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    hintText: context.l10n.askTheAssistant,
+                    border: const OutlineInputBorder(),
                     isDense: true,
                   ),
                 ),
@@ -431,13 +436,13 @@ class _AssistantPanelState extends State<AssistantPanel> {
             const SizedBox(width: 8),
             if (a.busy)
               IconButton.filledTonal(
-                tooltip: 'Stop',
+                tooltip: context.l10n.stop,
                 onPressed: a.stop,
                 icon: const Icon(Icons.stop),
               )
             else
               IconButton.filled(
-                tooltip: 'Send',
+                tooltip: context.l10n.sendAction,
                 onPressed: s != null && s.ready ? _send : null,
                 icon: const Icon(Icons.arrow_upward),
               ),

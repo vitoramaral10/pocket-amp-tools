@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../midi/ble/android_gatt.dart';
 import '../midi/ble/ble_backend.dart';
 import '../midi/ble/gatt.dart';
@@ -37,13 +38,14 @@ class _BlePairDialogState extends State<_BlePairDialog> {
   }
 
   Future<void> _scan() async {
+    final AppLocalizations l = context.l10n;
     setState(() {
       _found = null;
       _error = null;
     });
     try {
       if (!await _client.hasAdapter()) {
-        throw 'Turn on Bluetooth and allow "Nearby devices".';
+        throw l.turnOnBluetooth;
       }
       final List<BleDeviceInfo> found = await _client.nearbyUnpaired(
         isPedal: BleBackend.looksLikePedal,
@@ -62,6 +64,7 @@ class _BlePairDialogState extends State<_BlePairDialog> {
   }
 
   Future<void> _pair(BleDeviceInfo d) async {
+    final AppLocalizations l = context.l10n;
     setState(() {
       _pairing = d.id;
       _error = null;
@@ -75,7 +78,7 @@ class _BlePairDialogState extends State<_BlePairDialog> {
       if (mounted) {
         setState(() {
           _pairing = null;
-          _error = 'Not paired: $e';
+          _error = l.notPairedBle(reason: '$e');
         });
       }
     }
@@ -86,7 +89,7 @@ class _BlePairDialogState extends State<_BlePairDialog> {
     final ThemeData theme = Theme.of(context);
     final List<BleDeviceInfo>? found = _found;
     return AlertDialog(
-      title: const Text('Pair over Bluetooth'),
+      title: Text(context.l10n.pairOverBluetooth),
       content: SizedBox(
         width: 360,
         child: Column(
@@ -96,13 +99,9 @@ class _BlePairDialogState extends State<_BlePairDialog> {
             if (found == null) ...<Widget>[
               const LinearProgressIndicator(),
               const SizedBox(height: 12),
-              const Text('Looking for a Pocket AMP nearby…'),
+              Text(context.l10n.lookingForPocketAmp),
             ] else if (found.isEmpty && _error == null)
-              const Text(
-                'No unpaired pedal in range. Turn the pedal on, keep it '
-                'close and look again. A pedal already paired is found by '
-                'Detect again.',
-              )
+              Text(context.l10n.noUnpairedPedal)
             else
               for (final BleDeviceInfo d in found)
                 ListTile(
@@ -129,11 +128,11 @@ class _BlePairDialogState extends State<_BlePairDialog> {
       actions: <Widget>[
         TextButton(
           onPressed: found == null || _pairing != null ? null : _scan,
-          child: const Text('Look again'),
+          child: Text(context.l10n.lookAgain),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Close'),
+          child: Text(context.l10n.close),
         ),
       ],
     );

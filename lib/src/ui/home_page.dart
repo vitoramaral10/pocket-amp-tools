@@ -442,7 +442,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text(context.l10n.sendErrorReports),
-        content: const Text(reportsExplained),
+        content: Text(context.l10n.reportsExplained),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),

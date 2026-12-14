@@ -1,6 +1,6 @@
 # ADR 0004: Internationalise the app, starting with Portuguese (Brazil), Spanish and English
 
-- Status: Accepted, in progress (infrastructure, Live, Presets, Library, Backups and Sync are done; the other sections follow)
+- Status: Accepted, in progress (every screen is translated; the messages that services build outside widgets remain)
 - Date: 2026-12-14
 - Effort: M
 
@@ -21,7 +21,7 @@ Move all UI strings to Flutter's `gen-l10n` (ARB files) and make the app properl
 ## Consequences
 
 - One-off cost to extract strings; every new string needs an ARB entry in each language afterwards. CI regenerates the localizations and fails if they differ from what is committed, and a test fails when a language lacks a text of English or changes its placeholders.
-- The move is done section by section, so the app is a mix until it ends. `context.l10n` falls back to English when nothing provides the delegates, so widgets under test need no change. Done: navigation, Live, setlists, Library (files, slots, dialogs), Backups, Sync, TONE3000, the home page (pedal bar, Firmware section, update dialogs, preset flows), Presets (the editor, its menu, dialogs and shortcuts, and the name, label and rating editor), the Settings page's own cards (editor, zoom, language). To do: the assistant, onboarding, the status messages built outside widgets, and the Settings cards not yet moved.
+- The move is done section by section, so the app is a mix until it ends. `context.l10n` falls back to English when nothing provides the delegates, so widgets under test need no change. Done: navigation, Live, setlists, Library (files, slots, dialogs), Backups, Sync, TONE3000, the home page (pedal bar, Firmware section, update dialogs, preset flows), onboarding, the assistant panel, Bluetooth pairing, the Settings cards (assistant, updates, log), Presets (the editor, its menu, dialogs and shortcuts, and the name, label and rating editor), the Settings page's own cards (editor, zoom, language). To do: the status messages built outside widgets.
 - Layout tests in `test_screens/` must also run in Portuguese and Spanish because strings are longer; the converted sections are already checked at phone width in both.
 
 ## Source and licence
