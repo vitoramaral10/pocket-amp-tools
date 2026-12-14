@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../sync/firewall.dart';
 import '../sync/sync_service.dart';
 
@@ -40,6 +41,7 @@ class _SyncPageState extends State<SyncPage> {
   Future<void> _openFirewall(Firewall f) async {
     setState(() => _opening = true);
     final ScaffoldMessengerState m = ScaffoldMessenger.of(context);
+    final AppLocalizations l = context.l10n;
     final String? error = await openFirewall(f);
     if (error == null) {
       await _s.markFirewallOpened(f.name);
@@ -48,9 +50,8 @@ class _SyncPageState extends State<SyncPage> {
       SnackBar(
         content: Text(
           error == null
-              ? 'Sync now gets through ${f.label}, from home and office '
-                    'networks only.'
-              : 'The firewall was not changed. $error',
+              ? l.syncGotThrough(firewall: f.label)
+              : l.firewallNotChanged(reason: error),
         ),
       ),
     );
@@ -70,17 +71,14 @@ class _SyncPageState extends State<SyncPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
-              'The ${f.label} firewall is on',
+              context.l10n.firewallIsOn(firewall: f.label),
               style: theme.textTheme.titleSmall?.copyWith(
                 color: theme.colorScheme.onTertiaryContainer,
               ),
             ),
             const SizedBox(height: 4),
             Text(
-              'It keeps other devices from finding and reaching this one. '
-              'Letting sync through opens port $syncPort to home and office '
-              'networks only (private addresses), never to the internet. '
-              'The system asks for your password.',
+              context.l10n.firewallExplain(port: syncPort),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onTertiaryContainer,
               ),
@@ -89,7 +87,7 @@ class _SyncPageState extends State<SyncPage> {
             FilledButton.icon(
               onPressed: _opening ? null : () => _openFirewall(f),
               icon: const Icon(Icons.shield_outlined),
-              label: const Text('Let sync through'),
+              label: Text(context.l10n.letSyncThrough),
             ),
           ],
         ),
@@ -116,12 +114,16 @@ class _SyncPageState extends State<SyncPage> {
           context: context,
           barrierDismissible: false,
           builder: (BuildContext context) => AlertDialog(
-            title: Text(incoming ? '$name wants to pair' : 'Pair with $name'),
+            title: Text(
+              incoming
+                  ? context.l10n.wantsToPair(name: name)
+                  : context.l10n.pairWith(name: name),
+            ),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text('Check that $name shows this same code:'),
+                Text(context.l10n.checkSameCode(name: name)),
                 const SizedBox(height: 16),
                 Center(
                   child: SelectableText(
@@ -135,8 +137,7 @@ class _SyncPageState extends State<SyncPage> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'If the codes differ, cancel: another device may be in '
-                  'the way.',
+                  context.l10n.codesDifferHint,
                   style: theme.textTheme.bodySmall,
                 ),
               ],
@@ -144,11 +145,11 @@ class _SyncPageState extends State<SyncPage> {
             actions: <Widget>[
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('Cancel'),
+                child: Text(context.l10n.cancel),
               ),
               FilledButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('Codes match'),
+                child: Text(context.l10n.codesMatch),
               ),
             ],
           ),
@@ -159,6 +160,7 @@ class _SyncPageState extends State<SyncPage> {
   Future<void> _pair(NearbyDevice d) async {
     setState(() => _pairing = true);
     final ScaffoldMessengerState m = ScaffoldMessenger.of(context);
+    final AppLocalizations l = context.l10n;
     try {
       final SyncPeer? p = await _s.pair(
         d,
@@ -166,16 +168,11 @@ class _SyncPageState extends State<SyncPage> {
       );
       m.showSnackBar(
         SnackBar(
-          content: Text(
-            p == null
-                ? 'Not paired: one of the two devices said no.'
-                : 'Paired with ${p.name}. They now stay in sync while the '
-                      'app is open on both.',
-          ),
+          content: Text(p == null ? l.notPairedNo : l.pairedWith(name: p.name)),
         ),
       );
     } on Object catch (e) {
-      m.showSnackBar(SnackBar(content: Text('Not paired: $e')));
+      m.showSnackBar(SnackBar(content: Text(l.notPairedError(reason: '$e'))));
     } finally {
       if (mounted) {
         setState(() => _pairing = false);
@@ -187,19 +184,16 @@ class _SyncPageState extends State<SyncPage> {
     final bool? yes = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: Text('Forget ${p.name}?'),
-        content: const Text(
-          'This device stops syncing with it. Nothing is deleted on either. '
-          'Forget this device on the other one too, or pair them again.',
-        ),
+        title: Text(context.l10n.forgetTitle(name: p.name)),
+        content: Text(context.l10n.forgetWarn),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Forget'),
+            child: Text(context.l10n.forgetAction),
           ),
         ],
       ),
@@ -214,7 +208,7 @@ class _SyncPageState extends State<SyncPage> {
     final String? to = await showDialog<String>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Name of this device'),
+        title: Text(context.l10n.nameOfThisDevice),
         content: TextField(
           controller: c,
           autofocus: true,
@@ -224,11 +218,11 @@ class _SyncPageState extends State<SyncPage> {
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, c.text),
-            child: const Text('Save'),
+            child: Text(context.l10n.save),
           ),
         ],
       ),
@@ -241,29 +235,27 @@ class _SyncPageState extends State<SyncPage> {
 
   /// Desktop systems may block devices that call in.
   String _firewallHint() => Platform.isLinux && _firewall == null
-      ? '\n\nNothing after a minute? A firewall may be blocking it: allow '
-            'port $syncPort, TCP and UDP (with ufw: sudo ufw allow $syncPort).'
+      ? '\n\n${context.l10n.firewallHintLinux(port: syncPort)}'
       : Platform.isWindows || Platform.isMacOS
-      ? '\n\nIf the system asks whether Pocket AMP Tools may use the '
-            'network, allow it.'
+      ? '\n\n${context.l10n.firewallHintDesktop}'
       : '';
 
   String _ago(DateTime t) {
     final Duration d = DateTime.now().difference(t);
     return d.inSeconds < 60
-        ? 'just now'
+        ? context.l10n.justNow
         : d.inMinutes < 60
-        ? '${d.inMinutes} min ago'
+        ? context.l10n.minutesAgo(n: d.inMinutes)
         : d.inHours < 24
-        ? '${d.inHours} h ago'
-        : '${d.inDays} d ago';
+        ? context.l10n.hoursAgo(n: d.inHours)
+        : context.l10n.daysAgo(n: d.inDays);
   }
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Sync devices')),
+      appBar: AppBar(title: Text(context.l10n.syncDevicesTitle)),
       body: ListenableBuilder(
         listenable: _s,
         builder: (BuildContext context, _) {
@@ -285,15 +277,8 @@ class _SyncPageState extends State<SyncPage> {
                         child: Column(
                           children: <Widget>[
                             SwitchListTile(
-                              title: const Text('Keep my devices in sync'),
-                              subtitle: const Text(
-                                'While the app is open on them, devices paired '
-                                'on this network share the library, preset '
-                                'backups and preset names, notes and ratings, '
-                                'by themselves. Nothing leaves your network; '
-                                'keys, sign-ins and settings stay on each '
-                                'device.',
-                              ),
+                              title: Text(context.l10n.keepInSync),
+                              subtitle: Text(context.l10n.keepInSyncHelp),
                               value: _s.enabled,
                               onChanged: (bool on) => _s.setEnabled(on),
                             ),
@@ -301,11 +286,9 @@ class _SyncPageState extends State<SyncPage> {
                             ListTile(
                               leading: const Icon(Icons.badge_outlined),
                               title: Text(_s.name),
-                              subtitle: const Text(
-                                'How other devices see this one',
-                              ),
+                              subtitle: Text(context.l10n.howOthersSeeThis),
                               trailing: IconButton(
-                                tooltip: 'Rename',
+                                tooltip: context.l10n.renameTooltip,
                                 onPressed: _rename,
                                 icon: const Icon(Icons.edit_outlined),
                               ),
@@ -320,13 +303,13 @@ class _SyncPageState extends State<SyncPage> {
                       if (_s.enabled) ...<Widget>[
                         const SizedBox(height: 24),
                         Text(
-                          'Paired devices',
+                          context.l10n.pairedDevices,
                           style: theme.textTheme.titleMedium,
                         ),
                         const SizedBox(height: 8),
                         if (_s.peers.isEmpty)
                           Text(
-                            'None yet. Pair one below.',
+                            context.l10n.noneYetPair,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                             ),
@@ -348,18 +331,19 @@ class _SyncPageState extends State<SyncPage> {
                                     subtitle: Text(
                                       <String>[
                                         _s.nearby.containsKey(p.id)
-                                            ? 'On this network'
-                                            : 'Not in sight (the app is closed '
-                                                  'or it is on another network)',
+                                            ? context.l10n.onThisNetwork
+                                            : context.l10n.notInSight,
                                         if (p.lastSync != null)
-                                          'last synced ${_ago(p.lastSync!)}',
+                                          context.l10n.lastSynced(
+                                            when: _ago(p.lastSync!),
+                                          ),
                                         if (p.lastError != null) p.lastError!,
                                       ].join(' · '),
                                       maxLines: 3,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                     trailing: IconButton(
-                                      tooltip: 'Forget',
+                                      tooltip: context.l10n.forgetTooltip,
                                       onPressed: () => _forget(p),
                                       icon: const Icon(Icons.link_off),
                                     ),
@@ -369,7 +353,7 @@ class _SyncPageState extends State<SyncPage> {
                           ),
                         const SizedBox(height: 24),
                         Text(
-                          'Other devices on this network',
+                          context.l10n.otherDevicesOnNetwork,
                           style: theme.textTheme.titleMedium,
                         ),
                         const SizedBox(height: 8),
@@ -385,8 +369,7 @@ class _SyncPageState extends State<SyncPage> {
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
-                                  'Looking… Open this page on the other '
-                                  'device, on the same Wi-Fi, with sync on.'
+                                  '${context.l10n.lookingForDevices}'
                                   '${_firewallHint()}',
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     color: theme.colorScheme.onSurfaceVariant,
@@ -409,7 +392,7 @@ class _SyncPageState extends State<SyncPage> {
                                       onPressed: _pairing
                                           ? null
                                           : () => _pair(d),
-                                      child: const Text('Pair'),
+                                      child: Text(context.l10n.pairAction),
                                     ),
                                   ),
                               ],

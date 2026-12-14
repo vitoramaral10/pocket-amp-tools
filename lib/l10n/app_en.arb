@@ -645,5 +645,148 @@
   },
   "actions": "Actions",
   "openInEditor": "Open in editor",
-  "deleteMenu": "Delete…"
+  "deleteMenu": "Delete…",
+  "syncGotThrough": "Sync now gets through {firewall}, from home and office networks only.",
+  "@syncGotThrough": {
+    "placeholders": {
+      "firewall": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallNotChanged": "The firewall was not changed. {reason}",
+  "@firewallNotChanged": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallIsOn": "The {firewall} firewall is on",
+  "@firewallIsOn": {
+    "placeholders": {
+      "firewall": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallExplain": "It keeps other devices from finding and reaching this one. Letting sync through opens port {port} to home and office networks only (private addresses), never to the internet. The system asks for your password.",
+  "@firewallExplain": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "letSyncThrough": "Let sync through",
+  "wantsToPair": "{name} wants to pair",
+  "@wantsToPair": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pairWith": "Pair with {name}",
+  "@pairWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checkSameCode": "Check that {name} shows this same code:",
+  "@checkSameCode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codesDifferHint": "If the codes differ, cancel: another device may be in the way.",
+  "codesMatch": "Codes match",
+  "notPairedNo": "Not paired: one of the two devices said no.",
+  "pairedWith": "Paired with {name}. They now stay in sync while the app is open on both.",
+  "@pairedWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notPairedError": "Not paired: {reason}",
+  "@notPairedError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetTitle": "Forget {name}?",
+  "@forgetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetWarn": "This device stops syncing with it. Nothing is deleted on either. Forget this device on the other one too, or pair them again.",
+  "forgetAction": "Forget",
+  "nameOfThisDevice": "Name of this device",
+  "save": "Save",
+  "firewallHintLinux": "Nothing after a minute? A firewall may be blocking it: allow port {port}, TCP and UDP (with ufw: sudo ufw allow {port}).",
+  "@firewallHintLinux": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "firewallHintDesktop": "If the system asks whether Pocket AMP Tools may use the network, allow it.",
+  "justNow": "just now",
+  "minutesAgo": "{n} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{n} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{n} d ago",
+  "@daysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDevicesTitle": "Sync devices",
+  "keepInSync": "Keep my devices in sync",
+  "keepInSyncHelp": "While the app is open on them, devices paired on this network share the library, preset backups and preset names, notes and ratings, by themselves. Nothing leaves your network; keys, sign-ins and settings stay on each device.",
+  "howOthersSeeThis": "How other devices see this one",
+  "renameTooltip": "Rename",
+  "pairedDevices": "Paired devices",
+  "noneYetPair": "None yet. Pair one below.",
+  "onThisNetwork": "On this network",
+  "notInSight": "Not in sight (the app is closed or it is on another network)",
+  "lastSynced": "last synced {when}",
+  "@lastSynced": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetTooltip": "Forget",
+  "otherDevicesOnNetwork": "Other devices on this network",
+  "lookingForDevices": "Looking… Open this page on the other device, on the same Wi-Fi, with sync on.",
+  "pairAction": "Pair"
 }
