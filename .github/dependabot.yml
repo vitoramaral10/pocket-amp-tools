@@ -1,0 +1,35 @@
+version: 2
+updates:
+  # Keeps the SHA pins in .github/workflows current (the version comment too).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+    # chore does not open a release PR; security fixes still can be bumped by hand.
+    commit-message:
+      prefix: "chore"
+      include: scope
+    groups:
+      pub-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore"
+      include: scope
+    groups:
+      gradle:
+        patterns: ["*"]

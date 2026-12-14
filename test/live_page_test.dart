@@ -154,9 +154,9 @@ void main() {
         expect(tester.takeException(), isNull);
       }
       expect(
-        tester.widget<IconButton>(
-          find.widgetWithIcon(IconButton, Icons.add),
-        ).onPressed,
+        tester
+            .widget<IconButton>(find.widgetWithIcon(IconButton, Icons.add))
+            .onPressed,
         isNull,
       );
     }

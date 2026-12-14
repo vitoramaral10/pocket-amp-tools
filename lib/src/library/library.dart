@@ -219,11 +219,23 @@ class Library {
     }
   }
 
-  Future<void> _editLinks(void Function(Map<String, dynamic>) edit) async {
-    final Map<String, dynamic> all = await _readLinks();
-    edit(all);
-    await root.create(recursive: true);
-    await _linksFile.writeAsString(jsonEncode(all), flush: true);
+  // Edits run one at a time: two at once would each read the same record
+  // and the later write would drop the other's change.
+  static Future<void> _linksQueue = Future<void>.value();
+
+  Future<void> _editLinks(void Function(Map<String, dynamic>) edit) {
+    final Future<void> run = _linksQueue.then((_) async {
+      final Map<String, dynamic> all = await _readLinks();
+      edit(all);
+      await root.create(recursive: true);
+      // Written beside it and renamed over it, so a crash leaves the old
+      // record whole instead of a cut-off one.
+      final File tmp = File('${_linksFile.path}.tmp');
+      await tmp.writeAsString(jsonEncode(all), flush: true);
+      await tmp.rename(_linksFile.path);
+    });
+    _linksQueue = run.then((_) {}, onError: (_) {});
+    return run;
   }
 
   static Map<String, dynamic> _slots(Map<String, dynamic> all, LibraryKind k) =>

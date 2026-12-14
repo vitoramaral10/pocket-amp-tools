@@ -7,6 +7,11 @@ on:
   push:
     branches: [main]
 
+# One run at a time, so two quick merges do not race over the release PR.
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -15,6 +20,7 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       # The tag must be vX.Y.Z: build.yml publishes only for refs/tags/v*,
       # so release-please-config.json sets include-component-in-tag to false.
