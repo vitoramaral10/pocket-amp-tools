@@ -18,3 +18,4 @@ Format: Context, Decision, Alternatives, Consequences, Source and licence. Numbe
 | [0010](0010-classic-tone-catalogue.md) | Starting-point catalogue of classic tones | S-M (content) |
 | [0011](0011-ios-support.md) | iOS support | M |
 | [0012](0012-web-version.md) | Browser version with Web MIDI | L |
+| [0013](0013-support-other-mvave-pedals.md) | Support other M-VAVE pedals | L per pedal |
