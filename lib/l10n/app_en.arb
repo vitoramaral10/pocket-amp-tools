@@ -788,5 +788,99 @@
   "forgetTooltip": "Forget",
   "otherDevicesOnNetwork": "Other devices on this network",
   "lookingForDevices": "Looking… Open this page on the other device, on the same Wi-Fi, with sync on.",
-  "pairAction": "Pair"
+  "pairAction": "Pair",
+  "toneSignInAgain": "TONE3000 asked you to sign in again.",
+  "toneNoIr": "This tone has no IR to get.",
+  "toneNoCapture": "This tone has no A2 NAM capture to get.",
+  "toneAddedToLibrary": "Added \"{name}\" to your library.",
+  "@toneAddedToLibrary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toneHoldsCab": " It holds its cabinet: presets that play it get their CAB block turned off.",
+  "whichIrOf": "Which IR of \"{title}\"?",
+  "@whichIrOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "whichCaptureOf": "Which capture of \"{title}\"?",
+  "@whichCaptureOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "linkCopied": "Link copied: open it in your browser.",
+  "toneIrsTitle": "IRs",
+  "toneCapturesTitle": "Captures",
+  "signOut": "Sign out",
+  "poweredBy": "Powered by TONE3000 · tone3000.com",
+  "toneWelcomeIr": "TONE3000 hosts free amp captures and IRs made by its community. Sign in with your account there to see what is trending, search, and put IRs in your library without leaving the app.",
+  "toneWelcomeCapture": "TONE3000 hosts free amp captures and IRs made by its community. Sign in with your account there to see what is trending, search, and put A2 captures in your library without leaving the app.",
+  "toneApproveNote": "You approve the sign-in on tone3000.com; the app never sees your password. It only reads your lists and downloads what you pick.",
+  "signInWithTone": "Sign in with TONE3000",
+  "approveWithCode": "Approve the sign-in on TONE3000 with this code:",
+  "openTone3000": "Open TONE3000",
+  "waitingApprove": "Waiting for you to approve. You can use a phone or another computer for it.",
+  "toneSearchHint": "Search TONE3000: an amp, a pedal, a creator…",
+  "toneNothingHere": "Nothing here for the pedal",
+  "toneNoMatchIr": "No IR matches \"{query}\".",
+  "@toneNoMatchIr": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "toneNoMatchCapture": "No A2 NAM capture matches \"{query}\".",
+  "@toneNoMatchCapture": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "toneFavoriteIr": "Favorite a tone on tone3000.com and it shows up here. The pedal takes IRs.",
+  "toneFavoriteCapture": "Favorite a tone on tone3000.com and it shows up here. The pedal takes A2 NAM captures.",
+  "toneEmptyListIr": "This list has no IR right now.",
+  "toneEmptyListCapture": "This list has no A2 NAM capture right now.",
+  "toneHiddenIrs": "{count, plural, =1{1 other tone is not shown: only IRs are listed here.} other{{count} other tones are not shown: only IRs are listed here.}}",
+  "@toneHiddenIrs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toneHiddenCaptures": "{count, plural, =1{1 other tone is not shown: the pedal takes A2 NAM captures only.} other{{count} other tones are not shown: the pedal takes A2 NAM captures only.}}",
+  "@toneHiddenCaptures": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showMore": "Show more",
+  "byCreator": "by {creator}",
+  "@byCreator": {
+    "placeholders": {
+      "creator": {
+        "type": "String"
+      }
+    }
+  },
+  "seeOnTone3000": "See it on TONE3000",
+  "getAction": "Get",
+  "listTrending": "Trending",
+  "listLatest": "Latest",
+  "listFavorites": "Favorites",
+  "listDownloaded": "Downloaded",
+  "listMine": "Mine"
 }

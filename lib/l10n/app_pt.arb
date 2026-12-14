@@ -788,5 +788,99 @@
   "forgetTooltip": "Esquecer",
   "otherDevicesOnNetwork": "Outros dispositivos nesta rede",
   "lookingForDevices": "Procurando… Abra esta página no outro dispositivo, no mesmo Wi-Fi, com a sincronização ligada.",
-  "pairAction": "Parear"
+  "pairAction": "Parear",
+  "toneSignInAgain": "O TONE3000 pediu que você entre de novo.",
+  "toneNoIr": "Este tom não tem IR para baixar.",
+  "toneNoCapture": "Este tom não tem captura A2 NAM para baixar.",
+  "toneAddedToLibrary": "\"{name}\" adicionado à sua biblioteca.",
+  "@toneAddedToLibrary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toneHoldsCab": " Ela já traz o gabinete: presets que a tocam ficam com o bloco CAB desligado.",
+  "whichIrOf": "Qual IR de \"{title}\"?",
+  "@whichIrOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "whichCaptureOf": "Qual captura de \"{title}\"?",
+  "@whichCaptureOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "linkCopied": "Link copiado: abra no navegador.",
+  "toneIrsTitle": "IRs",
+  "toneCapturesTitle": "Capturas",
+  "signOut": "Sair",
+  "poweredBy": "Com tecnologia TONE3000 · tone3000.com",
+  "toneWelcomeIr": "O TONE3000 hospeda capturas de amp e IRs gratuitas feitas pela comunidade. Entre com sua conta lá para ver o que está em alta, buscar e colocar IRs na sua biblioteca sem sair do app.",
+  "toneWelcomeCapture": "O TONE3000 hospeda capturas de amp e IRs gratuitas feitas pela comunidade. Entre com sua conta lá para ver o que está em alta, buscar e colocar capturas A2 na sua biblioteca sem sair do app.",
+  "toneApproveNote": "Você aprova o login em tone3000.com; o app nunca vê sua senha. Ele só lê suas listas e baixa o que você escolher.",
+  "signInWithTone": "Entrar com o TONE3000",
+  "approveWithCode": "Aprove o login no TONE3000 com este código:",
+  "openTone3000": "Abrir o TONE3000",
+  "waitingApprove": "Esperando você aprovar. Você pode usar um celular ou outro computador para isso.",
+  "toneSearchHint": "Buscar no TONE3000: um amp, um pedal, um criador…",
+  "toneNothingHere": "Nada aqui para o pedal",
+  "toneNoMatchIr": "Nenhuma IR corresponde a \"{query}\".",
+  "@toneNoMatchIr": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "toneNoMatchCapture": "Nenhuma captura A2 NAM corresponde a \"{query}\".",
+  "@toneNoMatchCapture": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "toneFavoriteIr": "Favorite um tom em tone3000.com e ele aparece aqui. O pedal aceita IRs.",
+  "toneFavoriteCapture": "Favorite um tom em tone3000.com e ele aparece aqui. O pedal aceita capturas A2 NAM.",
+  "toneEmptyListIr": "Esta lista não tem IR no momento.",
+  "toneEmptyListCapture": "Esta lista não tem captura A2 NAM no momento.",
+  "toneHiddenIrs": "{count, plural, =1{1 outro tom não é mostrado: aqui só aparecem IRs.} other{{count} outros tons não são mostrados: aqui só aparecem IRs.}}",
+  "@toneHiddenIrs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toneHiddenCaptures": "{count, plural, =1{1 outro tom não é mostrado: o pedal aceita só capturas A2 NAM.} other{{count} outros tons não são mostrados: o pedal aceita só capturas A2 NAM.}}",
+  "@toneHiddenCaptures": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showMore": "Mostrar mais",
+  "byCreator": "por {creator}",
+  "@byCreator": {
+    "placeholders": {
+      "creator": {
+        "type": "String"
+      }
+    }
+  },
+  "seeOnTone3000": "Ver no TONE3000",
+  "getAction": "Baixar",
+  "listTrending": "Em alta",
+  "listLatest": "Recentes",
+  "listFavorites": "Favoritos",
+  "listDownloaded": "Baixados",
+  "listMine": "Meus"
 }

@@ -1671,6 +1671,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pair'**
   String get pairAction;
+
+  /// No description provided for @toneSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'TONE3000 asked you to sign in again.'**
+  String get toneSignInAgain;
+
+  /// No description provided for @toneNoIr.
+  ///
+  /// In en, this message translates to:
+  /// **'This tone has no IR to get.'**
+  String get toneNoIr;
+
+  /// No description provided for @toneNoCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'This tone has no A2 NAM capture to get.'**
+  String get toneNoCapture;
+
+  /// No description provided for @toneAddedToLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Added \"{name}\" to your library.'**
+  String toneAddedToLibrary({required String name});
+
+  /// No description provided for @toneHoldsCab.
+  ///
+  /// In en, this message translates to:
+  /// **' It holds its cabinet: presets that play it get their CAB block turned off.'**
+  String get toneHoldsCab;
+
+  /// No description provided for @whichIrOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Which IR of \"{title}\"?'**
+  String whichIrOf({required String title});
+
+  /// No description provided for @whichCaptureOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Which capture of \"{title}\"?'**
+  String whichCaptureOf({required String title});
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied: open it in your browser.'**
+  String get linkCopied;
+
+  /// No description provided for @toneIrsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'IRs'**
+  String get toneIrsTitle;
+
+  /// No description provided for @toneCapturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Captures'**
+  String get toneCapturesTitle;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @poweredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Powered by TONE3000 · tone3000.com'**
+  String get poweredBy;
+
+  /// No description provided for @toneWelcomeIr.
+  ///
+  /// In en, this message translates to:
+  /// **'TONE3000 hosts free amp captures and IRs made by its community. Sign in with your account there to see what is trending, search, and put IRs in your library without leaving the app.'**
+  String get toneWelcomeIr;
+
+  /// No description provided for @toneWelcomeCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'TONE3000 hosts free amp captures and IRs made by its community. Sign in with your account there to see what is trending, search, and put A2 captures in your library without leaving the app.'**
+  String get toneWelcomeCapture;
+
+  /// No description provided for @toneApproveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You approve the sign-in on tone3000.com; the app never sees your password. It only reads your lists and downloads what you pick.'**
+  String get toneApproveNote;
+
+  /// No description provided for @signInWithTone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with TONE3000'**
+  String get signInWithTone;
+
+  /// No description provided for @approveWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve the sign-in on TONE3000 with this code:'**
+  String get approveWithCode;
+
+  /// No description provided for @openTone3000.
+  ///
+  /// In en, this message translates to:
+  /// **'Open TONE3000'**
+  String get openTone3000;
+
+  /// No description provided for @waitingApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you to approve. You can use a phone or another computer for it.'**
+  String get waitingApprove;
+
+  /// No description provided for @toneSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search TONE3000: an amp, a pedal, a creator…'**
+  String get toneSearchHint;
+
+  /// No description provided for @toneNothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here for the pedal'**
+  String get toneNothingHere;
+
+  /// No description provided for @toneNoMatchIr.
+  ///
+  /// In en, this message translates to:
+  /// **'No IR matches \"{query}\".'**
+  String toneNoMatchIr({required String query});
+
+  /// No description provided for @toneNoMatchCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'No A2 NAM capture matches \"{query}\".'**
+  String toneNoMatchCapture({required String query});
+
+  /// No description provided for @toneFavoriteIr.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite a tone on tone3000.com and it shows up here. The pedal takes IRs.'**
+  String get toneFavoriteIr;
+
+  /// No description provided for @toneFavoriteCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite a tone on tone3000.com and it shows up here. The pedal takes A2 NAM captures.'**
+  String get toneFavoriteCapture;
+
+  /// No description provided for @toneEmptyListIr.
+  ///
+  /// In en, this message translates to:
+  /// **'This list has no IR right now.'**
+  String get toneEmptyListIr;
+
+  /// No description provided for @toneEmptyListCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'This list has no A2 NAM capture right now.'**
+  String get toneEmptyListCapture;
+
+  /// No description provided for @toneHiddenIrs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 other tone is not shown: only IRs are listed here.} other{{count} other tones are not shown: only IRs are listed here.}}'**
+  String toneHiddenIrs({required int count});
+
+  /// No description provided for @toneHiddenCaptures.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 other tone is not shown: the pedal takes A2 NAM captures only.} other{{count} other tones are not shown: the pedal takes A2 NAM captures only.}}'**
+  String toneHiddenCaptures({required int count});
+
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get showMore;
+
+  /// No description provided for @byCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'by {creator}'**
+  String byCreator({required String creator});
+
+  /// No description provided for @seeOnTone3000.
+  ///
+  /// In en, this message translates to:
+  /// **'See it on TONE3000'**
+  String get seeOnTone3000;
+
+  /// No description provided for @getAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Get'**
+  String get getAction;
+
+  /// No description provided for @listTrending.
+  ///
+  /// In en, this message translates to:
+  /// **'Trending'**
+  String get listTrending;
+
+  /// No description provided for @listLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get listLatest;
+
+  /// No description provided for @listFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get listFavorites;
+
+  /// No description provided for @listDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get listDownloaded;
+
+  /// No description provided for @listMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get listMine;
 }
 
 class _AppLocalizationsDelegate

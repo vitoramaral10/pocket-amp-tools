@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../l10n/l10n.dart';
 import '../library/library.dart';
 import '../presets/nam_file.dart';
 import '../tone3000/tone3000.dart';
@@ -143,9 +144,6 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
     }
   }
 
-  /// What this browser lists, in the words of its messages.
-  String get _what => widget.ir ? 'IR' : 'A2 NAM capture';
-
   void _say(String? message, {bool error = false}) => setState(() {
     _message = message;
     _error = error;
@@ -161,7 +159,7 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
         setState(() {
           _signedIn = false;
           _tones = null;
-          _message = 'TONE3000 asked you to sign in again.';
+          _message = context.l10n.toneSignInAgain;
           _error = false;
         });
       }
@@ -255,7 +253,9 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
         return;
       }
       if (models.isEmpty) {
-        throw Tone3000Exception('This tone has no $_what to get.');
+        throw Tone3000Exception(
+          widget.ir ? context.l10n.toneNoIr : context.l10n.toneNoCapture,
+        );
       }
       final ToneModel? model = models.length == 1
           ? models.single
@@ -271,8 +271,8 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
       );
       if (mounted) {
         _say(
-          'Added "${item.name}" to your library.'
-          '${!widget.ir && tone.includesCab ? ' It holds its cabinet: presets that play it get their CAB block turned off.' : ''}',
+          '${context.l10n.toneAddedToLibrary(name: item.name)}'
+          '${!widget.ir && tone.includesCab ? context.l10n.toneHoldsCab : ''}',
         );
       }
     });
@@ -286,7 +286,9 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
         context: context,
         builder: (BuildContext context) => SimpleDialog(
           title: Text(
-            'Which ${widget.ir ? 'IR' : 'capture'} of "${tone.title}"?',
+            widget.ir
+                ? context.l10n.whichIrOf(title: tone.title)
+                : context.l10n.whichCaptureOf(title: tone.title),
           ),
           children: <Widget>[
             for (final ToneModel m in models)
@@ -305,7 +307,7 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
     }
     await Clipboard.setData(ClipboardData(text: url));
     if (mounted) {
-      _say('Link copied: open it in your browser.');
+      _say(context.l10n.linkCopied);
     }
   }
 
@@ -327,15 +329,20 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
                 child: MediaQuery.sizeOf(context).width < 600
                     ? const SizedBox()
                     : Text(
-                        widget.ir ? 'IRs' : 'Captures',
+                        widget.ir
+                            ? context.l10n.toneIrsTitle
+                            : context.l10n.toneCapturesTitle,
                         style: theme.textTheme.titleLarge,
                         overflow: TextOverflow.ellipsis,
                       ),
               ),
               if (_signedIn ?? false)
-                TextButton(onPressed: _signOut, child: const Text('Sign out')),
+                TextButton(
+                  onPressed: _signOut,
+                  child: Text(context.l10n.signOut),
+                ),
               IconButton(
-                tooltip: 'Close',
+                tooltip: context.l10n.close,
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close),
               ),
@@ -364,7 +371,7 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
             alignment: Alignment.centerLeft,
             child: TextButton(
               onPressed: () => _visit('https://www.tone3000.com'),
-              child: const Text('Powered by TONE3000 · tone3000.com'),
+              child: Text(context.l10n.poweredBy),
             ),
           ),
         ),
@@ -378,15 +385,13 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          'TONE3000 hosts free amp captures and IRs made by its community. '
-          'Sign in with your account there to see what is trending, search, '
-          'and put ${widget.ir ? 'IRs' : 'A2 captures'} in your library '
-          'without leaving the app.',
+          widget.ir
+              ? context.l10n.toneWelcomeIr
+              : context.l10n.toneWelcomeCapture,
         ),
         const SizedBox(height: 8),
         Text(
-          'You approve the sign-in on tone3000.com; the app never sees your '
-          'password. It only reads your lists and downloads what you pick.',
+          context.l10n.toneApproveNote,
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -394,7 +399,7 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
         const SizedBox(height: 24),
         FilledButton(
           onPressed: _signIn,
-          child: const Text('Sign in with TONE3000'),
+          child: Text(context.l10n.signInWithTone),
         ),
       ],
     ),
@@ -405,7 +410,7 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text('Approve the sign-in on TONE3000 with this code:'),
+        Text(context.l10n.approveWithCode),
         const SizedBox(height: 12),
         SelectableText(
           login.userCode,
@@ -420,11 +425,11 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
           children: <Widget>[
             FilledButton.tonal(
               onPressed: () => _visit(login.verificationUriComplete),
-              child: const Text('Open TONE3000'),
+              child: Text(context.l10n.openTone3000),
             ),
             OutlinedButton(
               onPressed: () => setState(() => _login = null),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel),
             ),
           ],
         ),
@@ -438,8 +443,7 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                'Waiting for you to approve. You can use a phone or another '
-                'computer for it.',
+                context.l10n.waitingApprove,
                 style: theme.textTheme.bodySmall,
               ),
             ),
@@ -462,10 +466,10 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
         TextField(
           controller: _search,
           textInputAction: TextInputAction.search,
-          decoration: const InputDecoration(
-            hintText: 'Search TONE3000: an amp, a pedal, a creator…',
-            prefixIcon: Icon(Icons.search),
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            hintText: context.l10n.toneSearchHint,
+            prefixIcon: const Icon(Icons.search),
+            border: const OutlineInputBorder(),
             isDense: true,
           ),
           onSubmitted: (String text) {
@@ -480,7 +484,7 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
           children: <Widget>[
             for (final ToneList l in ToneList.values)
               ChoiceChip(
-                label: Text(l.label),
+                label: Text(_listLabel(context, l)),
                 selected: _query.isEmpty && l == _list,
                 onSelected: (_) {
                   _search.clear();
@@ -502,13 +506,18 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
         else if (tones.isEmpty)
           EmptyState(
             icon: Icons.graphic_eq,
-            title: 'Nothing here for the pedal',
+            title: context.l10n.toneNothingHere,
             message: _query.isNotEmpty
-                ? 'No $_what matches "$_query".'
+                ? (widget.ir
+                      ? context.l10n.toneNoMatchIr(query: _query)
+                      : context.l10n.toneNoMatchCapture(query: _query))
                 : _list == ToneList.favorited
-                ? 'Favorite a tone on tone3000.com and it shows up here. The '
-                      'pedal takes ${widget.ir ? 'IRs' : 'A2 NAM captures'}.'
-                : 'This list has no $_what right now.',
+                ? (widget.ir
+                      ? context.l10n.toneFavoriteIr
+                      : context.l10n.toneFavoriteCapture)
+                : (widget.ir
+                      ? context.l10n.toneEmptyListIr
+                      : context.l10n.toneEmptyListCapture),
           )
         else
           Card.outlined(
@@ -527,8 +536,9 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-              '$hidden other tone${hidden == 1 ? ' is' : 's are'} not shown: '
-              '${widget.ir ? 'only IRs are listed here' : 'the pedal takes A2 NAM captures only'}.',
+              widget.ir
+                  ? context.l10n.toneHiddenIrs(count: hidden)
+                  : context.l10n.toneHiddenCaptures(count: hidden),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -540,7 +550,7 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
             child: Center(
               child: OutlinedButton(
                 onPressed: _loading ? null : () => _load(next: true),
-                child: const Text('Show more'),
+                child: Text(context.l10n.showMore),
               ),
             ),
           ),
@@ -604,7 +614,7 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
           Expanded(
             child: Text(
               <String>[
-                'by ${t.creator}',
+                context.l10n.byCreator(creator: t.creator),
                 if (t.gear.isNotEmpty) t.gear,
                 if (widget.ir) 'IR' else 'NAM',
                 if (t.license.isNotEmpty) t.license,
@@ -620,7 +630,7 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
           // On a phone the title needs the room more than the link does.
           if (t.url.isNotEmpty && MediaQuery.sizeOf(context).width >= 600)
             IconButton(
-              tooltip: 'See it on TONE3000',
+              tooltip: context.l10n.seeOnTone3000,
               onPressed: () => _visit(t.url),
               icon: const Icon(Icons.open_in_new),
             ),
@@ -634,10 +644,18 @@ class _Tone3000BrowserState extends State<Tone3000Browser> {
                 )
               : TextButton(
                   onPressed: busy ? null : () => _get(t),
-                  child: const Text('Get'),
+                  child: Text(context.l10n.getAction),
                 ),
         ],
       ),
     );
   }
 }
+
+String _listLabel(BuildContext context, ToneList l) => switch (l) {
+  ToneList.trending => context.l10n.listTrending,
+  ToneList.latest => context.l10n.listLatest,
+  ToneList.favorited => context.l10n.listFavorites,
+  ToneList.downloaded => context.l10n.listDownloaded,
+  ToneList.created => context.l10n.listMine,
+};
