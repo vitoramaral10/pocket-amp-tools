@@ -1,6 +1,6 @@
 # ADR 0001: Copy, swap and move presets between slots
 
-- Status: Proposed
+- Status: Accepted (implemented in #121)
 - Date: 2026-12-14
 - Effort: S-M
 
@@ -11,6 +11,8 @@ The preset editor edits P01 to P80 one slot at a time. Moving a good sound to an
 ## Decision
 
 Add **Copy to…**, **Swap with…** and **Move to…** on a preset, plus drag and drop in the list. The operation happens on the in-memory session (`preset_session.dart`) using the same plain-field preset model the backup JSON already uses, so nothing new is stored until the user presses **Write to pedal**, and the existing write guard and read-back apply unchanged. Preset details (name, tags, rating) travel with the preset; the user is asked whether the destination's details are replaced. The assistant gets matching tools.
+
+Move inserts the preset at the target and shifts the ones in between by one, so none is lost; dragging a preset onto another in the list does a move. Copy asks whether the destination's details are replaced; swap and move always carry them.
 
 ## Alternatives considered
 

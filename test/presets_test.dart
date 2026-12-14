@@ -9,6 +9,7 @@ import 'package:pocket_amp_tools/src/midi/midi_backend.dart';
 import 'package:pocket_amp_tools/src/ota_protocol.dart';
 import 'package:pocket_amp_tools/src/presets/block_models.dart';
 import 'package:pocket_amp_tools/src/presets/mefcs.dart';
+import 'package:pocket_amp_tools/src/presets/preset_arrange.dart';
 import 'package:pocket_amp_tools/src/presets/preset_backup.dart';
 import 'package:pocket_amp_tools/src/presets/preset_meta.dart';
 import 'package:pocket_amp_tools/src/presets/preset_session.dart';
@@ -134,6 +135,36 @@ void main() {
     expect(pedal.flash, bank());
     await s.close();
   });
+
+  test(
+    'swapped presets are written as the slots that differ, then stored',
+    () async {
+      final FakeBank pedal = FakeBank(bank());
+      final PresetSession s = PresetSession(pedal);
+      final PresetBackup read = await readPresetBank(s, 'Pocket AMP_105');
+      final PresetBackup draft = read.copy();
+      final List<PresetMeta> metas = <PresetMeta>[
+        for (int i = 0; i < presetCount; i++) PresetMeta(),
+      ];
+
+      arrange(draft, metas, ArrangeOp.swap, 2, 5);
+      // The EQ records differ too, so both slots are written whole.
+      final PresetDiff done = await restorePresetBank(s, draft, expected: read);
+
+      expect(done.presets, <int>[2, 5]);
+      expect(pedal.writes.first, 'preset 2');
+      expect(pedal.writes.last, 'commit');
+      expect(pedal.flash.sublist(2 * 92, 3 * 92), read.preset(5));
+      expect(pedal.flash.sublist(5 * 92, 6 * 92), read.preset(2));
+      // Nothing else moved.
+      expect(pedal.flash.sublist(0, 2 * 92), read.presets.sublist(0, 2 * 92));
+      expect(
+        pedal.flash.sublist(6 * 92, eqTableAddress),
+        read.presets.sublist(6 * 92),
+      );
+      await s.close();
+    },
+  );
 
   test('the backup file holds the presets as named fields', () {
     final Uint8List a = Uint8List(eqTableAddress + eqTableLength)
