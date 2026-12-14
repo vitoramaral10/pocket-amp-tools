@@ -822,4 +822,155 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteMenu => 'Eliminar…';
+
+  @override
+  String syncGotThrough({required String firewall}) {
+    return 'La sincronización ya pasa por $firewall, solo en redes de casa y oficina.';
+  }
+
+  @override
+  String firewallNotChanged({required String reason}) {
+    return 'No se cambió el cortafuegos. $reason';
+  }
+
+  @override
+  String firewallIsOn({required String firewall}) {
+    return 'El cortafuegos de $firewall está activo';
+  }
+
+  @override
+  String firewallExplain({required int port}) {
+    return 'Impide que otros dispositivos encuentren y alcancen a este. Permitir la sincronización abre el puerto $port solo a redes de casa y oficina (direcciones privadas), nunca a internet. El sistema te pide la contraseña.';
+  }
+
+  @override
+  String get letSyncThrough => 'Permitir la sincronización';
+
+  @override
+  String wantsToPair({required String name}) {
+    return '$name quiere emparejarse';
+  }
+
+  @override
+  String pairWith({required String name}) {
+    return 'Emparejar con $name';
+  }
+
+  @override
+  String checkSameCode({required String name}) {
+    return 'Comprueba que $name muestra este mismo código:';
+  }
+
+  @override
+  String get codesDifferHint =>
+      'Si los códigos son distintos, cancela: otro dispositivo puede estar en medio.';
+
+  @override
+  String get codesMatch => 'Los códigos coinciden';
+
+  @override
+  String get notPairedNo =>
+      'No se emparejó: uno de los dos dispositivos dijo que no.';
+
+  @override
+  String pairedWith({required String name}) {
+    return 'Emparejado con $name. Se mantienen sincronizados mientras la app esté abierta en ambos.';
+  }
+
+  @override
+  String notPairedError({required String reason}) {
+    return 'No se emparejó: $reason';
+  }
+
+  @override
+  String forgetTitle({required String name}) {
+    return '¿Olvidar $name?';
+  }
+
+  @override
+  String get forgetWarn =>
+      'Este dispositivo deja de sincronizarse con él. No se borra nada en ninguno. Olvida este dispositivo también en el otro, o vuelve a emparejarlos.';
+
+  @override
+  String get forgetAction => 'Olvidar';
+
+  @override
+  String get nameOfThisDevice => 'Nombre de este dispositivo';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String firewallHintLinux({required int port}) {
+    return '¿Nada tras un minuto? Puede que un cortafuegos lo bloquee: permite el puerto $port, TCP y UDP (con ufw: sudo ufw allow $port).';
+  }
+
+  @override
+  String get firewallHintDesktop =>
+      'Si el sistema pregunta si Pocket AMP Tools puede usar la red, permítelo.';
+
+  @override
+  String get justNow => 'justo ahora';
+
+  @override
+  String minutesAgo({required int n}) {
+    return 'hace $n min';
+  }
+
+  @override
+  String hoursAgo({required int n}) {
+    return 'hace $n h';
+  }
+
+  @override
+  String daysAgo({required int n}) {
+    return 'hace $n d';
+  }
+
+  @override
+  String get syncDevicesTitle => 'Sincronizar dispositivos';
+
+  @override
+  String get keepInSync => 'Mantener mis dispositivos sincronizados';
+
+  @override
+  String get keepInSyncHelp =>
+      'Con la app abierta en ellos, los dispositivos emparejados en esta red comparten por sí solos la biblioteca, las copias de presets y los nombres, notas y valoraciones de los presets. Nada sale de tu red; las claves, sesiones y ajustes se quedan en cada dispositivo.';
+
+  @override
+  String get howOthersSeeThis => 'Cómo ven este dispositivo los demás';
+
+  @override
+  String get renameTooltip => 'Renombrar';
+
+  @override
+  String get pairedDevices => 'Dispositivos emparejados';
+
+  @override
+  String get noneYetPair => 'Ninguno aún. Empareja uno abajo.';
+
+  @override
+  String get onThisNetwork => 'En esta red';
+
+  @override
+  String get notInSight =>
+      'Fuera de alcance (la app está cerrada o está en otra red)';
+
+  @override
+  String lastSynced({required String when}) {
+    return 'última sincronización $when';
+  }
+
+  @override
+  String get forgetTooltip => 'Olvidar';
+
+  @override
+  String get otherDevicesOnNetwork => 'Otros dispositivos en esta red';
+
+  @override
+  String get lookingForDevices =>
+      'Buscando… Abre esta página en el otro dispositivo, en la misma Wi-Fi, con la sincronización activada.';
+
+  @override
+  String get pairAction => 'Emparejar';
 }
