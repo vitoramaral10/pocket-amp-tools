@@ -598,5 +598,195 @@
     }
   },
   "deleteFromLibraryWarn": "El archivo se elimina de este equipo. Los slots del pedal que lo tienen siguen reproduciéndolo.",
-  "deleteAction": "Eliminar"
+  "deleteAction": "Eliminar",
+  "deleteBackupTitle": "¿Eliminar la copia \"{name}\"?",
+  "@deleteBackupTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBackupWarn": "El archivo se elimina de este equipo. No se puede deshacer.",
+  "couldNotDelete": "No se pudo eliminar {name}: {reason}",
+  "@couldNotDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "backupsTitle": "Copias de seguridad",
+  "backupsHint": "Se guardan en Documentos/Pocket AMP Tools. La app crea una antes de cada actualización de firmware.",
+  "backUpNow": "Copiar el pedal ahora",
+  "couldNotListBackups": "No se pudieron listar las copias: {reason}",
+  "@couldNotListBackups": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "noBackupsYet": "Aún no hay copias.",
+  "noBackupsHint": "Copia el pedal ahora, o deja que lo haga la app: guarda una copia antes de cada actualización de firmware.",
+  "deleteBackupTooltip": "Eliminar copia",
+  "rawCopyNote": "Copia en bruto de firmware antiguo: se pueden restaurar P01–P79; P80 y el EQ se quedan como están en el pedal.",
+  "restoreMenu": "Restaurar…",
+  "notReadable": "No se puede leer: {reason}",
+  "@notReadable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "actions": "Acciones",
+  "openInEditor": "Abrir en el editor",
+  "deleteMenu": "Eliminar…",
+  "syncGotThrough": "La sincronización ya pasa por {firewall}, solo en redes de casa y oficina.",
+  "@syncGotThrough": {
+    "placeholders": {
+      "firewall": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallNotChanged": "No se cambió el cortafuegos. {reason}",
+  "@firewallNotChanged": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallIsOn": "El cortafuegos de {firewall} está activo",
+  "@firewallIsOn": {
+    "placeholders": {
+      "firewall": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallExplain": "Impide que otros dispositivos encuentren y alcancen a este. Permitir la sincronización abre el puerto {port} solo a redes de casa y oficina (direcciones privadas), nunca a internet. El sistema te pide la contraseña.",
+  "@firewallExplain": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "letSyncThrough": "Permitir la sincronización",
+  "wantsToPair": "{name} quiere emparejarse",
+  "@wantsToPair": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pairWith": "Emparejar con {name}",
+  "@pairWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checkSameCode": "Comprueba que {name} muestra este mismo código:",
+  "@checkSameCode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codesDifferHint": "Si los códigos son distintos, cancela: otro dispositivo puede estar en medio.",
+  "codesMatch": "Los códigos coinciden",
+  "notPairedNo": "No se emparejó: uno de los dos dispositivos dijo que no.",
+  "pairedWith": "Emparejado con {name}. Se mantienen sincronizados mientras la app esté abierta en ambos.",
+  "@pairedWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notPairedError": "No se emparejó: {reason}",
+  "@notPairedError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetTitle": "¿Olvidar {name}?",
+  "@forgetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetWarn": "Este dispositivo deja de sincronizarse con él. No se borra nada en ninguno. Olvida este dispositivo también en el otro, o vuelve a emparejarlos.",
+  "forgetAction": "Olvidar",
+  "nameOfThisDevice": "Nombre de este dispositivo",
+  "save": "Guardar",
+  "firewallHintLinux": "¿Nada tras un minuto? Puede que un cortafuegos lo bloquee: permite el puerto {port}, TCP y UDP (con ufw: sudo ufw allow {port}).",
+  "@firewallHintLinux": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "firewallHintDesktop": "Si el sistema pregunta si Pocket AMP Tools puede usar la red, permítelo.",
+  "justNow": "justo ahora",
+  "minutesAgo": "hace {n} min",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "hace {n} h",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "hace {n} d",
+  "@daysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDevicesTitle": "Sincronizar dispositivos",
+  "keepInSync": "Mantener mis dispositivos sincronizados",
+  "keepInSyncHelp": "Con la app abierta en ellos, los dispositivos emparejados en esta red comparten por sí solos la biblioteca, las copias de presets y los nombres, notas y valoraciones de los presets. Nada sale de tu red; las claves, sesiones y ajustes se quedan en cada dispositivo.",
+  "howOthersSeeThis": "Cómo ven este dispositivo los demás",
+  "renameTooltip": "Renombrar",
+  "pairedDevices": "Dispositivos emparejados",
+  "noneYetPair": "Ninguno aún. Empareja uno abajo.",
+  "onThisNetwork": "En esta red",
+  "notInSight": "Fuera de alcance (la app está cerrada o está en otra red)",
+  "lastSynced": "última sincronización {when}",
+  "@lastSynced": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetTooltip": "Olvidar",
+  "otherDevicesOnNetwork": "Otros dispositivos en esta red",
+  "lookingForDevices": "Buscando… Abre esta página en el otro dispositivo, en la misma Wi-Fi, con la sincronización activada.",
+  "pairAction": "Emparejar"
 }

@@ -1347,6 +1347,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get deleteAction;
+
+  /// No description provided for @deleteBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete backup \"{name}\"?'**
+  String deleteBackupTitle({required String name});
+
+  /// No description provided for @deleteBackupWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is deleted from this computer. This cannot be undone.'**
+  String get deleteBackupWarn;
+
+  /// No description provided for @couldNotDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete {name}: {reason}'**
+  String couldNotDelete({required String name, required String reason});
+
+  /// No description provided for @backupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get backupsTitle;
+
+  /// No description provided for @backupsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept in Documents/Pocket AMP Tools. The app adds one before every firmware update.'**
+  String get backupsHint;
+
+  /// No description provided for @backUpNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up the pedal now'**
+  String get backUpNow;
+
+  /// No description provided for @couldNotListBackups.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not list the backups: {reason}'**
+  String couldNotListBackups({required String reason});
+
+  /// No description provided for @noBackupsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups yet.'**
+  String get noBackupsYet;
+
+  /// No description provided for @noBackupsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up the pedal now, or let the app do it: it keeps a copy before every firmware update.'**
+  String get noBackupsHint;
+
+  /// No description provided for @deleteBackupTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete backup'**
+  String get deleteBackupTooltip;
+
+  /// No description provided for @rawCopyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw copy from older firmware: P01–P79 can be restored; P80 and the EQ stay as they are on the pedal.'**
+  String get rawCopyNote;
+
+  /// No description provided for @restoreMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore…'**
+  String get restoreMenu;
+
+  /// No description provided for @notReadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not readable: {reason}'**
+  String notReadable({required String reason});
+
+  /// No description provided for @actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get actions;
+
+  /// No description provided for @openInEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in editor'**
+  String get openInEditor;
+
+  /// No description provided for @deleteMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete…'**
+  String get deleteMenu;
+
+  /// No description provided for @syncGotThrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now gets through {firewall}, from home and office networks only.'**
+  String syncGotThrough({required String firewall});
+
+  /// No description provided for @firewallNotChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The firewall was not changed. {reason}'**
+  String firewallNotChanged({required String reason});
+
+  /// No description provided for @firewallIsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'The {firewall} firewall is on'**
+  String firewallIsOn({required String firewall});
+
+  /// No description provided for @firewallExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'It keeps other devices from finding and reaching this one. Letting sync through opens port {port} to home and office networks only (private addresses), never to the internet. The system asks for your password.'**
+  String firewallExplain({required int port});
+
+  /// No description provided for @letSyncThrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Let sync through'**
+  String get letSyncThrough;
+
+  /// No description provided for @wantsToPair.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to pair'**
+  String wantsToPair({required String name});
+
+  /// No description provided for @pairWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair with {name}'**
+  String pairWith({required String name});
+
+  /// No description provided for @checkSameCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that {name} shows this same code:'**
+  String checkSameCode({required String name});
+
+  /// No description provided for @codesDifferHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If the codes differ, cancel: another device may be in the way.'**
+  String get codesDifferHint;
+
+  /// No description provided for @codesMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes match'**
+  String get codesMatch;
+
+  /// No description provided for @notPairedNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paired: one of the two devices said no.'**
+  String get notPairedNo;
+
+  /// No description provided for @pairedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired with {name}. They now stay in sync while the app is open on both.'**
+  String pairedWith({required String name});
+
+  /// No description provided for @notPairedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paired: {reason}'**
+  String notPairedError({required String reason});
+
+  /// No description provided for @forgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget {name}?'**
+  String forgetTitle({required String name});
+
+  /// No description provided for @forgetWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'This device stops syncing with it. Nothing is deleted on either. Forget this device on the other one too, or pair them again.'**
+  String get forgetWarn;
+
+  /// No description provided for @forgetAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get forgetAction;
+
+  /// No description provided for @nameOfThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of this device'**
+  String get nameOfThisDevice;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @firewallHintLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing after a minute? A firewall may be blocking it: allow port {port}, TCP and UDP (with ufw: sudo ufw allow {port}).'**
+  String firewallHintLinux({required int port});
+
+  /// No description provided for @firewallHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'If the system asks whether Pocket AMP Tools may use the network, allow it.'**
+  String get firewallHintDesktop;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get justNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min ago'**
+  String minutesAgo({required int n});
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h ago'**
+  String hoursAgo({required int n});
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} d ago'**
+  String daysAgo({required int n});
+
+  /// No description provided for @syncDevicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync devices'**
+  String get syncDevicesTitle;
+
+  /// No description provided for @keepInSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my devices in sync'**
+  String get keepInSync;
+
+  /// No description provided for @keepInSyncHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'While the app is open on them, devices paired on this network share the library, preset backups and preset names, notes and ratings, by themselves. Nothing leaves your network; keys, sign-ins and settings stay on each device.'**
+  String get keepInSyncHelp;
+
+  /// No description provided for @howOthersSeeThis.
+  ///
+  /// In en, this message translates to:
+  /// **'How other devices see this one'**
+  String get howOthersSeeThis;
+
+  /// No description provided for @renameTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get renameTooltip;
+
+  /// No description provided for @pairedDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired devices'**
+  String get pairedDevices;
+
+  /// No description provided for @noneYetPair.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet. Pair one below.'**
+  String get noneYetPair;
+
+  /// No description provided for @onThisNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'On this network'**
+  String get onThisNetwork;
+
+  /// No description provided for @notInSight.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in sight (the app is closed or it is on another network)'**
+  String get notInSight;
+
+  /// No description provided for @lastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'last synced {when}'**
+  String lastSynced({required String when});
+
+  /// No description provided for @forgetTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get forgetTooltip;
+
+  /// No description provided for @otherDevicesOnNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Other devices on this network'**
+  String get otherDevicesOnNetwork;
+
+  /// No description provided for @lookingForDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking… Open this page on the other device, on the same Wi-Fi, with sync on.'**
+  String get lookingForDevices;
+
+  /// No description provided for @pairAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair'**
+  String get pairAction;
 }
 
 class _AppLocalizationsDelegate

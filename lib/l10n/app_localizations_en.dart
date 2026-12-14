@@ -758,4 +758,214 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAction => 'Delete';
+
+  @override
+  String deleteBackupTitle({required String name}) {
+    return 'Delete backup \"$name\"?';
+  }
+
+  @override
+  String get deleteBackupWarn =>
+      'The file is deleted from this computer. This cannot be undone.';
+
+  @override
+  String couldNotDelete({required String name, required String reason}) {
+    return 'Could not delete $name: $reason';
+  }
+
+  @override
+  String get backupsTitle => 'Backups';
+
+  @override
+  String get backupsHint =>
+      'Kept in Documents/Pocket AMP Tools. The app adds one before every firmware update.';
+
+  @override
+  String get backUpNow => 'Back up the pedal now';
+
+  @override
+  String couldNotListBackups({required String reason}) {
+    return 'Could not list the backups: $reason';
+  }
+
+  @override
+  String get noBackupsYet => 'No backups yet.';
+
+  @override
+  String get noBackupsHint =>
+      'Back up the pedal now, or let the app do it: it keeps a copy before every firmware update.';
+
+  @override
+  String get deleteBackupTooltip => 'Delete backup';
+
+  @override
+  String get rawCopyNote =>
+      'Raw copy from older firmware: P01–P79 can be restored; P80 and the EQ stay as they are on the pedal.';
+
+  @override
+  String get restoreMenu => 'Restore…';
+
+  @override
+  String notReadable({required String reason}) {
+    return 'Not readable: $reason';
+  }
+
+  @override
+  String get actions => 'Actions';
+
+  @override
+  String get openInEditor => 'Open in editor';
+
+  @override
+  String get deleteMenu => 'Delete…';
+
+  @override
+  String syncGotThrough({required String firewall}) {
+    return 'Sync now gets through $firewall, from home and office networks only.';
+  }
+
+  @override
+  String firewallNotChanged({required String reason}) {
+    return 'The firewall was not changed. $reason';
+  }
+
+  @override
+  String firewallIsOn({required String firewall}) {
+    return 'The $firewall firewall is on';
+  }
+
+  @override
+  String firewallExplain({required int port}) {
+    return 'It keeps other devices from finding and reaching this one. Letting sync through opens port $port to home and office networks only (private addresses), never to the internet. The system asks for your password.';
+  }
+
+  @override
+  String get letSyncThrough => 'Let sync through';
+
+  @override
+  String wantsToPair({required String name}) {
+    return '$name wants to pair';
+  }
+
+  @override
+  String pairWith({required String name}) {
+    return 'Pair with $name';
+  }
+
+  @override
+  String checkSameCode({required String name}) {
+    return 'Check that $name shows this same code:';
+  }
+
+  @override
+  String get codesDifferHint =>
+      'If the codes differ, cancel: another device may be in the way.';
+
+  @override
+  String get codesMatch => 'Codes match';
+
+  @override
+  String get notPairedNo => 'Not paired: one of the two devices said no.';
+
+  @override
+  String pairedWith({required String name}) {
+    return 'Paired with $name. They now stay in sync while the app is open on both.';
+  }
+
+  @override
+  String notPairedError({required String reason}) {
+    return 'Not paired: $reason';
+  }
+
+  @override
+  String forgetTitle({required String name}) {
+    return 'Forget $name?';
+  }
+
+  @override
+  String get forgetWarn =>
+      'This device stops syncing with it. Nothing is deleted on either. Forget this device on the other one too, or pair them again.';
+
+  @override
+  String get forgetAction => 'Forget';
+
+  @override
+  String get nameOfThisDevice => 'Name of this device';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String firewallHintLinux({required int port}) {
+    return 'Nothing after a minute? A firewall may be blocking it: allow port $port, TCP and UDP (with ufw: sudo ufw allow $port).';
+  }
+
+  @override
+  String get firewallHintDesktop =>
+      'If the system asks whether Pocket AMP Tools may use the network, allow it.';
+
+  @override
+  String get justNow => 'just now';
+
+  @override
+  String minutesAgo({required int n}) {
+    return '$n min ago';
+  }
+
+  @override
+  String hoursAgo({required int n}) {
+    return '$n h ago';
+  }
+
+  @override
+  String daysAgo({required int n}) {
+    return '$n d ago';
+  }
+
+  @override
+  String get syncDevicesTitle => 'Sync devices';
+
+  @override
+  String get keepInSync => 'Keep my devices in sync';
+
+  @override
+  String get keepInSyncHelp =>
+      'While the app is open on them, devices paired on this network share the library, preset backups and preset names, notes and ratings, by themselves. Nothing leaves your network; keys, sign-ins and settings stay on each device.';
+
+  @override
+  String get howOthersSeeThis => 'How other devices see this one';
+
+  @override
+  String get renameTooltip => 'Rename';
+
+  @override
+  String get pairedDevices => 'Paired devices';
+
+  @override
+  String get noneYetPair => 'None yet. Pair one below.';
+
+  @override
+  String get onThisNetwork => 'On this network';
+
+  @override
+  String get notInSight =>
+      'Not in sight (the app is closed or it is on another network)';
+
+  @override
+  String lastSynced({required String when}) {
+    return 'last synced $when';
+  }
+
+  @override
+  String get forgetTooltip => 'Forget';
+
+  @override
+  String get otherDevicesOnNetwork => 'Other devices on this network';
+
+  @override
+  String get lookingForDevices =>
+      'Looking… Open this page on the other device, on the same Wi-Fi, with sync on.';
+
+  @override
+  String get pairAction => 'Pair';
 }

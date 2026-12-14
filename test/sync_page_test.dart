@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pocket_amp_tools/l10n/l10n.dart';
 import 'package:pocket_amp_tools/src/presets/preset_meta.dart';
 import 'package:pocket_amp_tools/src/sync/sync_data.dart';
 import 'package:pocket_amp_tools/src/sync/sync_service.dart';
@@ -18,6 +20,42 @@ SyncService _device(Directory tmp, String n) => SyncService(
 );
 
 void main() {
+  for (final (String lang, String title) in <(String, String)>[
+    ('pt', 'Sincronizar dispositivos'),
+    ('es', 'Sincronizar dispositivos'),
+  ]) {
+    testWidgets('the page speaks $lang', (WidgetTester tester) async {
+      final Directory tmp = Directory.systemTemp.createTempSync('sync_l10n_');
+      late final SyncService s;
+      await tester.runAsync(() async {
+        s = _device(tmp, 'a');
+        await s.load();
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: Locale(lang),
+          localizationsDelegates: const <LocalizationsDelegate<Object>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SyncPage(service: s),
+        ),
+      );
+      expect(find.text(title), findsOneWidget);
+      expect(find.text('Sync devices'), findsNothing);
+      expect(find.text('Keep my devices in sync'), findsNothing);
+      // The page asks the system about its firewall; let that finish.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 500)),
+      );
+      await tester.pump(const Duration(milliseconds: 1));
+      tmp.deleteSync(recursive: true);
+    });
+  }
+
   testWidgets('pairs from the page: the code is shown and confirmed', (
     WidgetTester tester,
   ) async {
