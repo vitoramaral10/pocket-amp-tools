@@ -645,5 +645,148 @@
   },
   "actions": "Ações",
   "openInEditor": "Abrir no editor",
-  "deleteMenu": "Excluir…"
+  "deleteMenu": "Excluir…",
+  "syncGotThrough": "A sincronização agora passa pelo {firewall}, só em redes de casa e escritório.",
+  "@syncGotThrough": {
+    "placeholders": {
+      "firewall": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallNotChanged": "O firewall não foi alterado. {reason}",
+  "@firewallNotChanged": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallIsOn": "O firewall {firewall} está ligado",
+  "@firewallIsOn": {
+    "placeholders": {
+      "firewall": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallExplain": "Ele impede que outros dispositivos encontrem e alcancem este. Liberar a sincronização abre a porta {port} só para redes de casa e escritório (endereços privados), nunca para a internet. O sistema pede sua senha.",
+  "@firewallExplain": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "letSyncThrough": "Liberar a sincronização",
+  "wantsToPair": "{name} quer parear",
+  "@wantsToPair": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pairWith": "Parear com {name}",
+  "@pairWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checkSameCode": "Confira se {name} mostra este mesmo código:",
+  "@checkSameCode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codesDifferHint": "Se os códigos forem diferentes, cancele: outro dispositivo pode estar no meio.",
+  "codesMatch": "Os códigos conferem",
+  "notPairedNo": "Não pareou: um dos dois dispositivos recusou.",
+  "pairedWith": "Pareado com {name}. Eles ficam em sincronia enquanto o app estiver aberto nos dois.",
+  "@pairedWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notPairedError": "Não pareou: {reason}",
+  "@notPairedError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetTitle": "Esquecer {name}?",
+  "@forgetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetWarn": "Este dispositivo para de sincronizar com ele. Nada é apagado em nenhum dos dois. Esqueça este dispositivo no outro também, ou pareie de novo.",
+  "forgetAction": "Esquecer",
+  "nameOfThisDevice": "Nome deste dispositivo",
+  "save": "Salvar",
+  "firewallHintLinux": "Nada depois de um minuto? Um firewall pode estar bloqueando: libere a porta {port}, TCP e UDP (com ufw: sudo ufw allow {port}).",
+  "@firewallHintLinux": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "firewallHintDesktop": "Se o sistema perguntar se o Pocket AMP Tools pode usar a rede, permita.",
+  "justNow": "agora há pouco",
+  "minutesAgo": "há {n} min",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "há {n} h",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "há {n} d",
+  "@daysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDevicesTitle": "Sincronizar dispositivos",
+  "keepInSync": "Manter meus dispositivos em sincronia",
+  "keepInSyncHelp": "Com o app aberto neles, os dispositivos pareados nesta rede compartilham sozinhos a biblioteca, os backups de presets e os nomes, notas e avaliações dos presets. Nada sai da sua rede; chaves, logins e configurações ficam em cada dispositivo.",
+  "howOthersSeeThis": "Como os outros dispositivos veem este",
+  "renameTooltip": "Renomear",
+  "pairedDevices": "Dispositivos pareados",
+  "noneYetPair": "Nenhum ainda. Pareie um abaixo.",
+  "onThisNetwork": "Nesta rede",
+  "notInSight": "Fora de alcance (o app está fechado ou ele está em outra rede)",
+  "lastSynced": "última sincronização {when}",
+  "@lastSynced": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetTooltip": "Esquecer",
+  "otherDevicesOnNetwork": "Outros dispositivos nesta rede",
+  "lookingForDevices": "Procurando… Abra esta página no outro dispositivo, no mesmo Wi-Fi, com a sincronização ligada.",
+  "pairAction": "Parear"
 }
