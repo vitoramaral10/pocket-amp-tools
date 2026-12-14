@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'mefcs.dart';
+import 'setlist.dart';
 
 /// The label categories a preset can be tagged with, in display order.
 enum MetaCategory {
@@ -122,6 +123,10 @@ class PresetDetails extends ChangeNotifier {
       c: List<String>.of(defaultLabels[c]!),
   };
 
+  /// The gig lists of the Live section: slots in order, with a note each.
+  /// Saved in the same file as the details and synced as one item.
+  final List<Setlist> setlists = <Setlist>[];
+
   /// Selected filter values: OR within a category, AND across categories.
   final Map<MetaCategory, Set<String>> filter = <MetaCategory, Set<String>>{
     for (final MetaCategory c in MetaCategory.values) c: <String>{},
@@ -179,6 +184,11 @@ class PresetDetails extends ChangeNotifier {
         }
       }
     }
+    if (j.containsKey('setlists')) {
+      setlists
+        ..clear()
+        ..addAll(parseSetlists(j['setlists']));
+    }
     final Object? p = j['presets'];
     if (p is Map<String, Object?>) {
       for (int id = 0; id < presetCount; id++) {
@@ -196,6 +206,7 @@ class PresetDetails extends ChangeNotifier {
       for (int id = 0; id < presetCount; id++)
         if (!metas[id].isEmpty) _slot(id): metas[id].toJson(),
     },
+    if (setlists.isNotEmpty) 'setlists': setlistsToJson(setlists),
   };
 
   /// Call after changing a [PresetMeta] in [metas].

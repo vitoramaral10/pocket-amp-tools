@@ -13,6 +13,8 @@ import '../presets/mefcs.dart';
 import '../presets/preset_arrange.dart';
 import '../presets/preset_backup.dart';
 import '../presets/preset_meta.dart';
+import '../presets/setlist.dart';
+import 'setlist_dialog.dart';
 import 'editor_settings.dart';
 import 'preset_meta_widgets.dart';
 import 'settings_page.dart';
@@ -67,6 +69,42 @@ class PresetWorkspace extends ChangeNotifier {
   void setLiveSize(int size) {
     liveSize = size;
     notifyListeners();
+  }
+
+  /// The setlist the Live section plays, an index into
+  /// [PresetDetails.setlists], and the song in it; null plays the filtered
+  /// grid. Kept while the user moves between sections.
+  int? liveSetlist;
+  int livePos = 0;
+
+  /// The setlist being played, or null when none is (or it was removed).
+  Setlist? get activeSetlist {
+    final int? i = liveSetlist;
+    return i != null && i >= 0 && i < details.setlists.length
+        ? details.setlists[i]
+        : null;
+  }
+
+  void playSetlist(int? index) {
+    liveSetlist = index;
+    livePos = 0;
+    notifyListeners();
+  }
+
+  /// Puts song [pos] of the active setlist on the pedal.
+  void playSong(int pos) {
+    final Setlist? l = activeSetlist;
+    final PresetBackup? d = draft;
+    if (l == null || d == null || pos < 0 || pos >= l.entries.length) {
+      return;
+    }
+    livePos = pos;
+    final int slot = l.entries[pos].slot;
+    if (slot < d.usableCount) {
+      select(slot);
+    } else {
+      notifyListeners();
+    }
   }
 
   /// Set while the edits are played on the pedal as they are made.

@@ -5,6 +5,7 @@
 //   links                           which library file went to which slot
 //   backup/<file>.json              preset backups
 //   preset/P01..P80, labels         names, notes, labels and ratings
+//   setlists                        the Live section's setlists
 // Secrets (assistant key, TONE3000 sign-in), consent and settings stay on
 // each device. What comes in is checked as strictly as a file the user
 // picks: a paired device is trusted to sync, not to write anywhere.
@@ -17,6 +18,7 @@ import '../library/library.dart';
 import '../presets/mefcs.dart';
 import '../presets/preset_backup.dart';
 import '../presets/preset_meta.dart';
+import '../presets/setlist.dart';
 import 'sync_index.dart';
 
 class SyncData {
@@ -69,6 +71,9 @@ class SyncData {
       }
     }
     out['labels'] = sha256Hex(_labelBytes());
+    if (details.setlists.isNotEmpty) {
+      out['setlists'] = sha256Hex(_setlistBytes());
+    }
     return out;
   }
 
@@ -76,6 +81,9 @@ class SyncData {
   Future<Uint8List> read(String key) async {
     if (key == 'labels') {
       return _labelBytes();
+    }
+    if (key == 'setlists') {
+      return _setlistBytes();
     }
     if (_presetId(key) case final int id) {
       return _metaBytes(id);
@@ -92,6 +100,20 @@ class SyncData {
         throw const FormatException('labels: expected an object');
       }
       details.fromJson(<String, Object?>{'labels': j});
+      details.changed();
+      return;
+    }
+    if (key == 'setlists') {
+      if (data.length > 1 << 20) {
+        throw const FormatException('setlists: too large');
+      }
+      final List<Setlist> got = parseSetlists(
+        jsonDecode(utf8.decode(data)),
+        strict: true,
+      );
+      details.setlists
+        ..clear()
+        ..addAll(got);
       details.changed();
       return;
     }
@@ -127,6 +149,11 @@ class SyncData {
   Future<void> delete(String key) async {
     if (key == 'labels') {
       return; // the label lists always exist
+    }
+    if (key == 'setlists') {
+      details.setlists.clear();
+      details.changed();
+      return;
     }
     if (_presetId(key) case final int id) {
       details.metas[id] = PresetMeta();
@@ -220,6 +247,9 @@ class SyncData {
 
   Uint8List _metaBytes(int id) =>
       utf8.encode(jsonEncode(details.metas[id].toJson()));
+
+  Uint8List _setlistBytes() =>
+      utf8.encode(jsonEncode(setlistsToJson(details.setlists)));
 
   Uint8List _labelBytes() =>
       utf8.encode(jsonEncode(details.toJson()['labels']));
