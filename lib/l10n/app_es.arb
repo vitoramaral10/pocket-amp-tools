@@ -152,5 +152,307 @@
     }
   },
   "setlistPointsToSlot": "Una canción apunta a un slot, no a un sonido: si el slot se graba de nuevo, la canción suena con el nuevo.",
-  "languageSpanish": "Español"
+  "languageSpanish": "Español",
+  "cancel": "Cancelar",
+  "close": "Cerrar",
+  "goAction": "Ir",
+  "presetActions": "Acciones del preset",
+  "more": "Más",
+  "openFile": "Abrir archivo…",
+  "saveFile": "Guardar archivo…",
+  "readAgain": "Volver a leer del pedal",
+  "copyAsJson": "Copiar preset como JSON",
+  "pasteFromJson": "Pegar preset desde JSON",
+  "copyTo": "Copiar a…",
+  "swapWith": "Intercambiar con…",
+  "moveTo": "Mover a…",
+  "keyboardShortcuts": "Atajos de teclado",
+  "settings": "Ajustes",
+  "aboutMenu": "Acerca de…",
+  "copiedAsJson": "{slot} copiado como JSON.",
+  "@copiedAsJson": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangeCopyTitle": "Copiar {slot} a",
+  "@arrangeCopyTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangeSwapTitle": "Intercambiar {slot} con",
+  "@arrangeSwapTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangeMoveTitle": "Mover {slot} a",
+  "@arrangeMoveTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "pickAnother": "Elige otro preset",
+  "replaceDetails": "Reemplazar su nombre, etiquetas y valoración",
+  "moveShiftNote": "Los presets intermedios se desplazan una posición. Nombres, etiquetas y valoraciones van con ellos.",
+  "swapNote": "Nombres, etiquetas y valoraciones van con los presets.",
+  "copyAction": "Copiar",
+  "swapAction": "Intercambiar",
+  "moveAction": "Mover",
+  "pastedInto": "Pegado en {slot}. Nada llega al pedal hasta que lo escribas.",
+  "@pastedInto": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotPaste": "No se pudo pegar: {reason}",
+  "@couldNotPaste": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotReadClipboard": "No se pudo leer el portapapeles: {reason}",
+  "@couldNotReadClipboard": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "discardChanges": "Descartar cambios",
+  "writeOnePreset": "Escribir 1 preset en el pedal",
+  "writeNPresets": "Escribir {count} presets en el pedal",
+  "@writeNPresets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "writeToPedal": "Escribir en el pedal…",
+  "viewingBackup": "Viendo una copia de {when}, no el pedal. Nada cambia en el pedal hasta que la restaures.",
+  "@viewingBackup": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "backToPedal": "Volver al pedal",
+  "restoreToPedal": "Restaurar en el pedal…",
+  "emptyTitle": "Edita tus 80 presets",
+  "emptyWithPedal": "Léelos del pedal, cambia modelos, potenciómetros, la cadena de señal y el EQ, y escribe de vuelta solo lo que cambió. También puedes abrir un archivo de copia.",
+  "emptyNoPedal": "Conecta el pedal para leer sus presets, o abre un archivo de copia para editar sin el pedal.",
+  "goToPreset": "Ir al preset",
+  "shPrevPreset": "Preset anterior",
+  "shNextPreset": "Preset siguiente",
+  "shTenPresets": "10 presets atrás o adelante",
+  "shFirstLast": "Primer o último preset",
+  "shGoToNumber": "Ir a un preset por número",
+  "shOpenBlock": "Abrir un bloque, contando desde la izquierda de la cadena",
+  "shToggleBlock": "Encender o apagar el bloque abierto",
+  "shPrevNextModel": "Modelo anterior o siguiente del bloque abierto",
+  "shFilter": "Filtrar los presets",
+  "shClearFilter": "Borrar el filtro",
+  "shCopyJson": "Copiar el preset como JSON",
+  "shPasteJson": "Pegar un preset desde JSON",
+  "shOpenFile": "Abrir un archivo",
+  "shWritePedal": "Escribir en el pedal",
+  "shSaveFile": "Guardar en un archivo",
+  "shDiscardAll": "Descartar todos los cambios",
+  "shReadAgain": "Volver a leer del pedal",
+  "shZoom": "Acercar, alejar o volver al 100%",
+  "shShowShortcuts": "Mostrar estos atajos",
+  "shortcutsNote": "Moverse entre presets sigue el filtro, salvo F2. Las flechas cambian de preset salvo que un potenciómetro o campo de texto tenga el foco.",
+  "differsFromPedal": "Distinto del pedal",
+  "presetVolume": "Volumen del preset",
+  "chainOrderHint": "El pedal mantiene FX y AMP al inicio de la cadena; los otros cuatro pueden ir en cualquier orden.",
+  "keyHint": "Tecla {key}",
+  "@keyHint": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "eqNotWritable": "Guardado de una forma que esta app no puede escribir de vuelta ({bytes}). Se queda como está.",
+  "@eqNotWritable": {
+    "placeholders": {
+      "bytes": {
+        "type": "String"
+      }
+    }
+  },
+  "resetEq": "Restablecer EQ (apagado, plano)",
+  "arrangedCopied": "{from} copiado a {to}",
+  "@arrangedCopied": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangedSwapped": "{from} y {to} intercambiados",
+  "@arrangedSwapped": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangedMoved": "{from} movido a {to}",
+  "@arrangedMoved": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangedDone": "{done}. Nada llega al pedal hasta que lo escribas.",
+  "@arrangedDone": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangedDoneNoEq": "{done}, salvo el EQ (se queda como está). Nada llega al pedal hasta que lo escribas.",
+  "@arrangedDoneNoEq": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "editMetaTooltip": "Nombre, etiquetas y valoración",
+  "addAName": "Añadir un nombre",
+  "noName": "Sin nombre",
+  "filterPresets": "Filtrar presets",
+  "filterPresetsOn": "Filtrar presets (activo)",
+  "nameField": "Nombre",
+  "nameFieldHint": "Un nombre corto para este sonido",
+  "descriptionField": "Descripción",
+  "descriptionHint": "Cómo suena y cómo está montado",
+  "genresTitle": "Géneros",
+  "usesTitle": "Uso",
+  "tagsTitle": "Etiquetas",
+  "genreNoun": "género",
+  "useNoun": "uso",
+  "tagNoun": "etiqueta",
+  "addThing": "Añadir {thing}",
+  "@addThing": {
+    "placeholders": {
+      "thing": {
+        "type": "String"
+      }
+    }
+  },
+  "newThing": "Añadir {thing}",
+  "@newThing": {
+    "placeholders": {
+      "thing": {
+        "type": "String"
+      }
+    }
+  },
+  "change": "Cambiar",
+  "pickThings": "Elegir {things}",
+  "@pickThings": {
+    "placeholders": {
+      "things": {
+        "type": "String"
+      }
+    }
+  },
+  "notRated": "Sin valoración",
+  "ratedOfFive": "Valoración {stars} de 5",
+  "@ratedOfFive": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingOfFive": "{stars} de 5",
+  "@ratingOfFive": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "clearRating": "Borrar la valoración",
+  "removeQuoted": "Quitar \"{label}\"",
+  "@removeQuoted": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "removeQuotedQuestion": "¿Quitar \"{label}\"?",
+  "@removeQuotedQuestion": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "removeAction": "Quitar",
+  "losesOne": "1 preset lo tiene y pierde esa información ({thing}).",
+  "@losesOne": {
+    "placeholders": {
+      "thing": {
+        "type": "String"
+      }
+    }
+  },
+  "losesMany": "{count} presets lo tienen y pierden esa información ({thing}).",
+  "@losesMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "thing": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingTitle": "Valoración",
+  "anyRating": "Cualquiera",
+  "fiveStars": "5 estrellas",
+  "clear": "Borrar",
+  "filterExplain": "Cualquier valor dentro de un grupo, todos los grupos a la vez. Coinciden {shown} de {total} presets.",
+  "@filterExplain": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

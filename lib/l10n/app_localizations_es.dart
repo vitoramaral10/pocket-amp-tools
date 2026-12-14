@@ -224,4 +224,379 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get languageSpanish => 'Español';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get close => 'Cerrar';
+
+  @override
+  String get goAction => 'Ir';
+
+  @override
+  String get presetActions => 'Acciones del preset';
+
+  @override
+  String get more => 'Más';
+
+  @override
+  String get openFile => 'Abrir archivo…';
+
+  @override
+  String get saveFile => 'Guardar archivo…';
+
+  @override
+  String get readAgain => 'Volver a leer del pedal';
+
+  @override
+  String get copyAsJson => 'Copiar preset como JSON';
+
+  @override
+  String get pasteFromJson => 'Pegar preset desde JSON';
+
+  @override
+  String get copyTo => 'Copiar a…';
+
+  @override
+  String get swapWith => 'Intercambiar con…';
+
+  @override
+  String get moveTo => 'Mover a…';
+
+  @override
+  String get keyboardShortcuts => 'Atajos de teclado';
+
+  @override
+  String get settings => 'Ajustes';
+
+  @override
+  String get aboutMenu => 'Acerca de…';
+
+  @override
+  String copiedAsJson({required String slot}) {
+    return '$slot copiado como JSON.';
+  }
+
+  @override
+  String arrangeCopyTitle({required String slot}) {
+    return 'Copiar $slot a';
+  }
+
+  @override
+  String arrangeSwapTitle({required String slot}) {
+    return 'Intercambiar $slot con';
+  }
+
+  @override
+  String arrangeMoveTitle({required String slot}) {
+    return 'Mover $slot a';
+  }
+
+  @override
+  String get pickAnother => 'Elige otro preset';
+
+  @override
+  String get replaceDetails => 'Reemplazar su nombre, etiquetas y valoración';
+
+  @override
+  String get moveShiftNote =>
+      'Los presets intermedios se desplazan una posición. Nombres, etiquetas y valoraciones van con ellos.';
+
+  @override
+  String get swapNote =>
+      'Nombres, etiquetas y valoraciones van con los presets.';
+
+  @override
+  String get copyAction => 'Copiar';
+
+  @override
+  String get swapAction => 'Intercambiar';
+
+  @override
+  String get moveAction => 'Mover';
+
+  @override
+  String pastedInto({required String slot}) {
+    return 'Pegado en $slot. Nada llega al pedal hasta que lo escribas.';
+  }
+
+  @override
+  String couldNotPaste({required String reason}) {
+    return 'No se pudo pegar: $reason';
+  }
+
+  @override
+  String couldNotReadClipboard({required String reason}) {
+    return 'No se pudo leer el portapapeles: $reason';
+  }
+
+  @override
+  String get discardChanges => 'Descartar cambios';
+
+  @override
+  String get writeOnePreset => 'Escribir 1 preset en el pedal';
+
+  @override
+  String writeNPresets({required int count}) {
+    return 'Escribir $count presets en el pedal';
+  }
+
+  @override
+  String get writeToPedal => 'Escribir en el pedal…';
+
+  @override
+  String viewingBackup({required String when}) {
+    return 'Viendo una copia de $when, no el pedal. Nada cambia en el pedal hasta que la restaures.';
+  }
+
+  @override
+  String get backToPedal => 'Volver al pedal';
+
+  @override
+  String get restoreToPedal => 'Restaurar en el pedal…';
+
+  @override
+  String get emptyTitle => 'Edita tus 80 presets';
+
+  @override
+  String get emptyWithPedal =>
+      'Léelos del pedal, cambia modelos, potenciómetros, la cadena de señal y el EQ, y escribe de vuelta solo lo que cambió. También puedes abrir un archivo de copia.';
+
+  @override
+  String get emptyNoPedal =>
+      'Conecta el pedal para leer sus presets, o abre un archivo de copia para editar sin el pedal.';
+
+  @override
+  String get goToPreset => 'Ir al preset';
+
+  @override
+  String get shPrevPreset => 'Preset anterior';
+
+  @override
+  String get shNextPreset => 'Preset siguiente';
+
+  @override
+  String get shTenPresets => '10 presets atrás o adelante';
+
+  @override
+  String get shFirstLast => 'Primer o último preset';
+
+  @override
+  String get shGoToNumber => 'Ir a un preset por número';
+
+  @override
+  String get shOpenBlock =>
+      'Abrir un bloque, contando desde la izquierda de la cadena';
+
+  @override
+  String get shToggleBlock => 'Encender o apagar el bloque abierto';
+
+  @override
+  String get shPrevNextModel =>
+      'Modelo anterior o siguiente del bloque abierto';
+
+  @override
+  String get shFilter => 'Filtrar los presets';
+
+  @override
+  String get shClearFilter => 'Borrar el filtro';
+
+  @override
+  String get shCopyJson => 'Copiar el preset como JSON';
+
+  @override
+  String get shPasteJson => 'Pegar un preset desde JSON';
+
+  @override
+  String get shOpenFile => 'Abrir un archivo';
+
+  @override
+  String get shWritePedal => 'Escribir en el pedal';
+
+  @override
+  String get shSaveFile => 'Guardar en un archivo';
+
+  @override
+  String get shDiscardAll => 'Descartar todos los cambios';
+
+  @override
+  String get shReadAgain => 'Volver a leer del pedal';
+
+  @override
+  String get shZoom => 'Acercar, alejar o volver al 100%';
+
+  @override
+  String get shShowShortcuts => 'Mostrar estos atajos';
+
+  @override
+  String get shortcutsNote =>
+      'Moverse entre presets sigue el filtro, salvo F2. Las flechas cambian de preset salvo que un potenciómetro o campo de texto tenga el foco.';
+
+  @override
+  String get differsFromPedal => 'Distinto del pedal';
+
+  @override
+  String get presetVolume => 'Volumen del preset';
+
+  @override
+  String get chainOrderHint =>
+      'El pedal mantiene FX y AMP al inicio de la cadena; los otros cuatro pueden ir en cualquier orden.';
+
+  @override
+  String keyHint({required String key}) {
+    return 'Tecla $key';
+  }
+
+  @override
+  String eqNotWritable({required String bytes}) {
+    return 'Guardado de una forma que esta app no puede escribir de vuelta ($bytes). Se queda como está.';
+  }
+
+  @override
+  String get resetEq => 'Restablecer EQ (apagado, plano)';
+
+  @override
+  String arrangedCopied({required String from, required String to}) {
+    return '$from copiado a $to';
+  }
+
+  @override
+  String arrangedSwapped({required String from, required String to}) {
+    return '$from y $to intercambiados';
+  }
+
+  @override
+  String arrangedMoved({required String from, required String to}) {
+    return '$from movido a $to';
+  }
+
+  @override
+  String arrangedDone({required String done}) {
+    return '$done. Nada llega al pedal hasta que lo escribas.';
+  }
+
+  @override
+  String arrangedDoneNoEq({required String done}) {
+    return '$done, salvo el EQ (se queda como está). Nada llega al pedal hasta que lo escribas.';
+  }
+
+  @override
+  String get editMetaTooltip => 'Nombre, etiquetas y valoración';
+
+  @override
+  String get addAName => 'Añadir un nombre';
+
+  @override
+  String get noName => 'Sin nombre';
+
+  @override
+  String get filterPresets => 'Filtrar presets';
+
+  @override
+  String get filterPresetsOn => 'Filtrar presets (activo)';
+
+  @override
+  String get nameField => 'Nombre';
+
+  @override
+  String get nameFieldHint => 'Un nombre corto para este sonido';
+
+  @override
+  String get descriptionField => 'Descripción';
+
+  @override
+  String get descriptionHint => 'Cómo suena y cómo está montado';
+
+  @override
+  String get genresTitle => 'Géneros';
+
+  @override
+  String get usesTitle => 'Uso';
+
+  @override
+  String get tagsTitle => 'Etiquetas';
+
+  @override
+  String get genreNoun => 'género';
+
+  @override
+  String get useNoun => 'uso';
+
+  @override
+  String get tagNoun => 'etiqueta';
+
+  @override
+  String addThing({required String thing}) {
+    return 'Añadir $thing';
+  }
+
+  @override
+  String newThing({required String thing}) {
+    return 'Añadir $thing';
+  }
+
+  @override
+  String get change => 'Cambiar';
+
+  @override
+  String pickThings({required String things}) {
+    return 'Elegir $things';
+  }
+
+  @override
+  String get notRated => 'Sin valoración';
+
+  @override
+  String ratedOfFive({required int stars}) {
+    return 'Valoración $stars de 5';
+  }
+
+  @override
+  String ratingOfFive({required int stars}) {
+    return '$stars de 5';
+  }
+
+  @override
+  String get clearRating => 'Borrar la valoración';
+
+  @override
+  String removeQuoted({required String label}) {
+    return 'Quitar \"$label\"';
+  }
+
+  @override
+  String removeQuotedQuestion({required String label}) {
+    return '¿Quitar \"$label\"?';
+  }
+
+  @override
+  String get removeAction => 'Quitar';
+
+  @override
+  String losesOne({required String thing}) {
+    return '1 preset lo tiene y pierde esa información ($thing).';
+  }
+
+  @override
+  String losesMany({required int count, required String thing}) {
+    return '$count presets lo tienen y pierden esa información ($thing).';
+  }
+
+  @override
+  String get ratingTitle => 'Valoración';
+
+  @override
+  String get anyRating => 'Cualquiera';
+
+  @override
+  String get fiveStars => '5 estrellas';
+
+  @override
+  String get clear => 'Borrar';
+
+  @override
+  String filterExplain({required int shown, required int total}) {
+    return 'Cualquier valor dentro de un grupo, todos los grupos a la vez. Coinciden $shown de $total presets.';
+  }
 }

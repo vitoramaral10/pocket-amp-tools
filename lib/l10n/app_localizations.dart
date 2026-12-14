@@ -453,6 +453,636 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Español'**
   String get languageSpanish;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @goAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get goAction;
+
+  /// No description provided for @presetActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Preset actions'**
+  String get presetActions;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @openFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open file…'**
+  String get openFile;
+
+  /// No description provided for @saveFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save file…'**
+  String get saveFile;
+
+  /// No description provided for @readAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again from pedal'**
+  String get readAgain;
+
+  /// No description provided for @copyAsJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy preset as JSON'**
+  String get copyAsJson;
+
+  /// No description provided for @pasteFromJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste preset from JSON'**
+  String get pasteFromJson;
+
+  /// No description provided for @copyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy to…'**
+  String get copyTo;
+
+  /// No description provided for @swapWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap with…'**
+  String get swapWith;
+
+  /// No description provided for @moveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to…'**
+  String get moveTo;
+
+  /// No description provided for @keyboardShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get keyboardShortcuts;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @aboutMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'About…'**
+  String get aboutMenu;
+
+  /// No description provided for @copiedAsJson.
+  ///
+  /// In en, this message translates to:
+  /// **'{slot} copied as JSON.'**
+  String copiedAsJson({required String slot});
+
+  /// No description provided for @arrangeCopyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {slot} to'**
+  String arrangeCopyTitle({required String slot});
+
+  /// No description provided for @arrangeSwapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap {slot} with'**
+  String arrangeSwapTitle({required String slot});
+
+  /// No description provided for @arrangeMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {slot} to'**
+  String arrangeMoveTitle({required String slot});
+
+  /// No description provided for @pickAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another preset'**
+  String get pickAnother;
+
+  /// No description provided for @replaceDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace its name, labels and rating'**
+  String get replaceDetails;
+
+  /// No description provided for @moveShiftNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The presets in between shift by one slot. Names, labels and ratings go with them.'**
+  String get moveShiftNote;
+
+  /// No description provided for @swapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Names, labels and ratings go with the presets.'**
+  String get swapNote;
+
+  /// No description provided for @copyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyAction;
+
+  /// No description provided for @swapAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap'**
+  String get swapAction;
+
+  /// No description provided for @moveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get moveAction;
+
+  /// No description provided for @pastedInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Pasted into {slot}. Nothing is on the pedal until you write it.'**
+  String pastedInto({required String slot});
+
+  /// No description provided for @couldNotPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not paste: {reason}'**
+  String couldNotPaste({required String reason});
+
+  /// No description provided for @couldNotReadClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the clipboard: {reason}'**
+  String couldNotReadClipboard({required String reason});
+
+  /// No description provided for @discardChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes'**
+  String get discardChanges;
+
+  /// No description provided for @writeOnePreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Write 1 preset to pedal'**
+  String get writeOnePreset;
+
+  /// No description provided for @writeNPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Write {count} presets to pedal'**
+  String writeNPresets({required int count});
+
+  /// No description provided for @writeToPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to pedal…'**
+  String get writeToPedal;
+
+  /// No description provided for @viewingBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewing a backup from {when}, not the pedal. Nothing changes on the pedal until you restore it.'**
+  String viewingBackup({required String when});
+
+  /// No description provided for @backToPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the pedal'**
+  String get backToPedal;
+
+  /// No description provided for @restoreToPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore to pedal…'**
+  String get restoreToPedal;
+
+  /// No description provided for @emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your 80 presets'**
+  String get emptyTitle;
+
+  /// No description provided for @emptyWithPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Read them from the pedal, change models, knobs, the signal chain and the EQ, then write back only what changed. You can also open a backup file.'**
+  String get emptyWithPedal;
+
+  /// No description provided for @emptyNoPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the pedal to read its presets, or open a backup file to edit it without the pedal.'**
+  String get emptyNoPedal;
+
+  /// No description provided for @goToPreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to preset'**
+  String get goToPreset;
+
+  /// No description provided for @shPrevPreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous preset'**
+  String get shPrevPreset;
+
+  /// No description provided for @shNextPreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Next preset'**
+  String get shNextPreset;
+
+  /// No description provided for @shTenPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'10 presets back or ahead'**
+  String get shTenPresets;
+
+  /// No description provided for @shFirstLast.
+  ///
+  /// In en, this message translates to:
+  /// **'First or last preset'**
+  String get shFirstLast;
+
+  /// No description provided for @shGoToNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a preset by number'**
+  String get shGoToNumber;
+
+  /// No description provided for @shOpenBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a block, counting from the left of the chain'**
+  String get shOpenBlock;
+
+  /// No description provided for @shToggleBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the open block on or off'**
+  String get shToggleBlock;
+
+  /// No description provided for @shPrevNextModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous or next model of the open block'**
+  String get shPrevNextModel;
+
+  /// No description provided for @shFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter the presets'**
+  String get shFilter;
+
+  /// No description provided for @shClearFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the filter'**
+  String get shClearFilter;
+
+  /// No description provided for @shCopyJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the preset as JSON'**
+  String get shCopyJson;
+
+  /// No description provided for @shPasteJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a preset from JSON'**
+  String get shPasteJson;
+
+  /// No description provided for @shOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a file'**
+  String get shOpenFile;
+
+  /// No description provided for @shWritePedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to the pedal'**
+  String get shWritePedal;
+
+  /// No description provided for @shSaveFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to a file'**
+  String get shSaveFile;
+
+  /// No description provided for @shDiscardAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard all changes'**
+  String get shDiscardAll;
+
+  /// No description provided for @shReadAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again from the pedal'**
+  String get shReadAgain;
+
+  /// No description provided for @shZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in, out or back to 100%'**
+  String get shZoom;
+
+  /// No description provided for @shShowShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show these shortcuts'**
+  String get shShowShortcuts;
+
+  /// No description provided for @shortcutsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving between presets follows the filter, except F2. Arrows change presets unless a knob or text field has focus.'**
+  String get shortcutsNote;
+
+  /// No description provided for @differsFromPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Differs from the pedal'**
+  String get differsFromPedal;
+
+  /// No description provided for @presetVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Preset volume'**
+  String get presetVolume;
+
+  /// No description provided for @chainOrderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal keeps FX and AMP at the start of the chain; the other four can go in any order.'**
+  String get chainOrderHint;
+
+  /// No description provided for @keyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Key {key}'**
+  String keyHint({required String key});
+
+  /// No description provided for @eqNotWritable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored in a form this app cannot write back ({bytes}). It is kept as it is.'**
+  String eqNotWritable({required String bytes});
+
+  /// No description provided for @resetEq.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset EQ (off, flat)'**
+  String get resetEq;
+
+  /// No description provided for @arrangedCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} copied to {to}'**
+  String arrangedCopied({required String from, required String to});
+
+  /// No description provided for @arrangedSwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} and {to} swapped'**
+  String arrangedSwapped({required String from, required String to});
+
+  /// No description provided for @arrangedMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} moved to {to}'**
+  String arrangedMoved({required String from, required String to});
+
+  /// No description provided for @arrangedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}. Nothing is on the pedal until you write it.'**
+  String arrangedDone({required String done});
+
+  /// No description provided for @arrangedDoneNoEq.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}, except the EQ (kept as stored). Nothing is on the pedal until you write it.'**
+  String arrangedDoneNoEq({required String done});
+
+  /// No description provided for @editMetaTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, labels and rating'**
+  String get editMetaTooltip;
+
+  /// No description provided for @addAName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name'**
+  String get addAName;
+
+  /// No description provided for @noName.
+  ///
+  /// In en, this message translates to:
+  /// **'No name'**
+  String get noName;
+
+  /// No description provided for @filterPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter presets'**
+  String get filterPresets;
+
+  /// No description provided for @filterPresetsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter presets (on)'**
+  String get filterPresetsOn;
+
+  /// No description provided for @nameField.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameField;
+
+  /// No description provided for @nameFieldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A short name for this sound'**
+  String get nameFieldHint;
+
+  /// No description provided for @descriptionField.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get descriptionField;
+
+  /// No description provided for @descriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How it sounds and how it is built'**
+  String get descriptionHint;
+
+  /// No description provided for @genresTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Genres'**
+  String get genresTitle;
+
+  /// No description provided for @usesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get usesTitle;
+
+  /// No description provided for @tagsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tagsTitle;
+
+  /// No description provided for @genreNoun.
+  ///
+  /// In en, this message translates to:
+  /// **'genre'**
+  String get genreNoun;
+
+  /// No description provided for @useNoun.
+  ///
+  /// In en, this message translates to:
+  /// **'use'**
+  String get useNoun;
+
+  /// No description provided for @tagNoun.
+  ///
+  /// In en, this message translates to:
+  /// **'tag'**
+  String get tagNoun;
+
+  /// No description provided for @addThing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {thing}'**
+  String addThing({required String thing});
+
+  /// No description provided for @newThing.
+  ///
+  /// In en, this message translates to:
+  /// **'New {thing}'**
+  String newThing({required String thing});
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @pickThings.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick {things}'**
+  String pickThings({required String things});
+
+  /// No description provided for @notRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rated'**
+  String get notRated;
+
+  /// No description provided for @ratedOfFive.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {stars} of 5'**
+  String ratedOfFive({required int stars});
+
+  /// No description provided for @ratingOfFive.
+  ///
+  /// In en, this message translates to:
+  /// **'{stars} of 5'**
+  String ratingOfFive({required int stars});
+
+  /// No description provided for @clearRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the rating'**
+  String get clearRating;
+
+  /// No description provided for @removeQuoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{label}\"'**
+  String removeQuoted({required String label});
+
+  /// No description provided for @removeQuotedQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{label}\"?'**
+  String removeQuotedQuestion({required String label});
+
+  /// No description provided for @removeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeAction;
+
+  /// No description provided for @losesOne.
+  ///
+  /// In en, this message translates to:
+  /// **'1 preset has it; it loses the {thing}.'**
+  String losesOne({required String thing});
+
+  /// No description provided for @losesMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} presets have it; they lose the {thing}.'**
+  String losesMany({required int count, required String thing});
+
+  /// No description provided for @ratingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get ratingTitle;
+
+  /// No description provided for @anyRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get anyRating;
+
+  /// No description provided for @fiveStars.
+  ///
+  /// In en, this message translates to:
+  /// **'5 stars'**
+  String get fiveStars;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @filterExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Any value within a group, every group at once. {shown} of {total} presets match.'**
+  String filterExplain({required int shown, required int total});
 }
 
 class _AppLocalizationsDelegate

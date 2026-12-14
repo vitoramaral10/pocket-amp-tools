@@ -223,4 +223,376 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSpanish => 'Español';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get goAction => 'Go';
+
+  @override
+  String get presetActions => 'Preset actions';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get openFile => 'Open file…';
+
+  @override
+  String get saveFile => 'Save file…';
+
+  @override
+  String get readAgain => 'Read again from pedal';
+
+  @override
+  String get copyAsJson => 'Copy preset as JSON';
+
+  @override
+  String get pasteFromJson => 'Paste preset from JSON';
+
+  @override
+  String get copyTo => 'Copy to…';
+
+  @override
+  String get swapWith => 'Swap with…';
+
+  @override
+  String get moveTo => 'Move to…';
+
+  @override
+  String get keyboardShortcuts => 'Keyboard shortcuts';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get aboutMenu => 'About…';
+
+  @override
+  String copiedAsJson({required String slot}) {
+    return '$slot copied as JSON.';
+  }
+
+  @override
+  String arrangeCopyTitle({required String slot}) {
+    return 'Copy $slot to';
+  }
+
+  @override
+  String arrangeSwapTitle({required String slot}) {
+    return 'Swap $slot with';
+  }
+
+  @override
+  String arrangeMoveTitle({required String slot}) {
+    return 'Move $slot to';
+  }
+
+  @override
+  String get pickAnother => 'Pick another preset';
+
+  @override
+  String get replaceDetails => 'Replace its name, labels and rating';
+
+  @override
+  String get moveShiftNote =>
+      'The presets in between shift by one slot. Names, labels and ratings go with them.';
+
+  @override
+  String get swapNote => 'Names, labels and ratings go with the presets.';
+
+  @override
+  String get copyAction => 'Copy';
+
+  @override
+  String get swapAction => 'Swap';
+
+  @override
+  String get moveAction => 'Move';
+
+  @override
+  String pastedInto({required String slot}) {
+    return 'Pasted into $slot. Nothing is on the pedal until you write it.';
+  }
+
+  @override
+  String couldNotPaste({required String reason}) {
+    return 'Could not paste: $reason';
+  }
+
+  @override
+  String couldNotReadClipboard({required String reason}) {
+    return 'Could not read the clipboard: $reason';
+  }
+
+  @override
+  String get discardChanges => 'Discard changes';
+
+  @override
+  String get writeOnePreset => 'Write 1 preset to pedal';
+
+  @override
+  String writeNPresets({required int count}) {
+    return 'Write $count presets to pedal';
+  }
+
+  @override
+  String get writeToPedal => 'Write to pedal…';
+
+  @override
+  String viewingBackup({required String when}) {
+    return 'Viewing a backup from $when, not the pedal. Nothing changes on the pedal until you restore it.';
+  }
+
+  @override
+  String get backToPedal => 'Back to the pedal';
+
+  @override
+  String get restoreToPedal => 'Restore to pedal…';
+
+  @override
+  String get emptyTitle => 'Edit your 80 presets';
+
+  @override
+  String get emptyWithPedal =>
+      'Read them from the pedal, change models, knobs, the signal chain and the EQ, then write back only what changed. You can also open a backup file.';
+
+  @override
+  String get emptyNoPedal =>
+      'Connect the pedal to read its presets, or open a backup file to edit it without the pedal.';
+
+  @override
+  String get goToPreset => 'Go to preset';
+
+  @override
+  String get shPrevPreset => 'Previous preset';
+
+  @override
+  String get shNextPreset => 'Next preset';
+
+  @override
+  String get shTenPresets => '10 presets back or ahead';
+
+  @override
+  String get shFirstLast => 'First or last preset';
+
+  @override
+  String get shGoToNumber => 'Go to a preset by number';
+
+  @override
+  String get shOpenBlock => 'Open a block, counting from the left of the chain';
+
+  @override
+  String get shToggleBlock => 'Turn the open block on or off';
+
+  @override
+  String get shPrevNextModel => 'Previous or next model of the open block';
+
+  @override
+  String get shFilter => 'Filter the presets';
+
+  @override
+  String get shClearFilter => 'Clear the filter';
+
+  @override
+  String get shCopyJson => 'Copy the preset as JSON';
+
+  @override
+  String get shPasteJson => 'Paste a preset from JSON';
+
+  @override
+  String get shOpenFile => 'Open a file';
+
+  @override
+  String get shWritePedal => 'Write to the pedal';
+
+  @override
+  String get shSaveFile => 'Save to a file';
+
+  @override
+  String get shDiscardAll => 'Discard all changes';
+
+  @override
+  String get shReadAgain => 'Read again from the pedal';
+
+  @override
+  String get shZoom => 'Zoom in, out or back to 100%';
+
+  @override
+  String get shShowShortcuts => 'Show these shortcuts';
+
+  @override
+  String get shortcutsNote =>
+      'Moving between presets follows the filter, except F2. Arrows change presets unless a knob or text field has focus.';
+
+  @override
+  String get differsFromPedal => 'Differs from the pedal';
+
+  @override
+  String get presetVolume => 'Preset volume';
+
+  @override
+  String get chainOrderHint =>
+      'The pedal keeps FX and AMP at the start of the chain; the other four can go in any order.';
+
+  @override
+  String keyHint({required String key}) {
+    return 'Key $key';
+  }
+
+  @override
+  String eqNotWritable({required String bytes}) {
+    return 'Stored in a form this app cannot write back ($bytes). It is kept as it is.';
+  }
+
+  @override
+  String get resetEq => 'Reset EQ (off, flat)';
+
+  @override
+  String arrangedCopied({required String from, required String to}) {
+    return '$from copied to $to';
+  }
+
+  @override
+  String arrangedSwapped({required String from, required String to}) {
+    return '$from and $to swapped';
+  }
+
+  @override
+  String arrangedMoved({required String from, required String to}) {
+    return '$from moved to $to';
+  }
+
+  @override
+  String arrangedDone({required String done}) {
+    return '$done. Nothing is on the pedal until you write it.';
+  }
+
+  @override
+  String arrangedDoneNoEq({required String done}) {
+    return '$done, except the EQ (kept as stored). Nothing is on the pedal until you write it.';
+  }
+
+  @override
+  String get editMetaTooltip => 'Name, labels and rating';
+
+  @override
+  String get addAName => 'Add a name';
+
+  @override
+  String get noName => 'No name';
+
+  @override
+  String get filterPresets => 'Filter presets';
+
+  @override
+  String get filterPresetsOn => 'Filter presets (on)';
+
+  @override
+  String get nameField => 'Name';
+
+  @override
+  String get nameFieldHint => 'A short name for this sound';
+
+  @override
+  String get descriptionField => 'Description';
+
+  @override
+  String get descriptionHint => 'How it sounds and how it is built';
+
+  @override
+  String get genresTitle => 'Genres';
+
+  @override
+  String get usesTitle => 'Usage';
+
+  @override
+  String get tagsTitle => 'Tags';
+
+  @override
+  String get genreNoun => 'genre';
+
+  @override
+  String get useNoun => 'use';
+
+  @override
+  String get tagNoun => 'tag';
+
+  @override
+  String addThing({required String thing}) {
+    return 'Add $thing';
+  }
+
+  @override
+  String newThing({required String thing}) {
+    return 'New $thing';
+  }
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String pickThings({required String things}) {
+    return 'Pick $things';
+  }
+
+  @override
+  String get notRated => 'Not rated';
+
+  @override
+  String ratedOfFive({required int stars}) {
+    return 'Rated $stars of 5';
+  }
+
+  @override
+  String ratingOfFive({required int stars}) {
+    return '$stars of 5';
+  }
+
+  @override
+  String get clearRating => 'Clear the rating';
+
+  @override
+  String removeQuoted({required String label}) {
+    return 'Remove \"$label\"';
+  }
+
+  @override
+  String removeQuotedQuestion({required String label}) {
+    return 'Remove \"$label\"?';
+  }
+
+  @override
+  String get removeAction => 'Remove';
+
+  @override
+  String losesOne({required String thing}) {
+    return '1 preset has it; it loses the $thing.';
+  }
+
+  @override
+  String losesMany({required int count, required String thing}) {
+    return '$count presets have it; they lose the $thing.';
+  }
+
+  @override
+  String get ratingTitle => 'Rating';
+
+  @override
+  String get anyRating => 'Any';
+
+  @override
+  String get fiveStars => '5 stars';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String filterExplain({required int shown, required int total}) {
+    return 'Any value within a group, every group at once. $shown of $total presets match.';
+  }
 }

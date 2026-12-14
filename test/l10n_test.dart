@@ -183,6 +183,69 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
+      for (final (String lang, String count) in <(String, String)>[
+        ('pt', '80 presets'),
+        ('es', '80 presets'),
+      ]) {
+        testWidgets('the Presets page speaks $lang', (
+          WidgetTester tester,
+        ) async {
+          tester.view.physicalSize = const Size(1200, 900);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+          final Uint8List a = demoBank();
+          final PresetWorkspace w = PresetWorkspace()
+            ..load(
+              PresetBackup(
+                identity: 'Pocket AMP_105',
+                created: DateTime.utc(2026),
+                presets: Uint8List.sublistView(a, 0, eqTableAddress),
+                eq: Uint8List.sublistView(a, eqTableAddress),
+              ),
+              'test',
+            );
+          await tester.pumpWidget(
+            MaterialApp(
+              locale: Locale(lang),
+              localizationsDelegates: const <LocalizationsDelegate<Object>>[
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(
+                body: PresetsPage(
+                  workspace: w,
+                  canUsePedal: false,
+                  busy: false,
+                  task: null,
+                  fraction: null,
+                  message: null,
+                  messageIsError: false,
+                  onRead: () {},
+                  onOpen: () {},
+                  onSave: () {},
+                  onWrite: () {},
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(find.text(count), findsOneWidget);
+          expect(find.text('Preset volume'), findsNothing);
+
+          await tester.sendKeyEvent(LogicalKeyboardKey.f2);
+          await tester.pumpAndSettle();
+          expect(
+            find.text(lang == 'pt' ? 'Ir para o preset' : 'Ir al preset'),
+            findsOneWidget,
+          );
+          expect(find.text('Go to preset'), findsNothing);
+          expect(tester.takeException(), isNull);
+        });
+      }
+
       testWidgets('on a phone the $lang texts do not overflow', (
         WidgetTester tester,
       ) async {

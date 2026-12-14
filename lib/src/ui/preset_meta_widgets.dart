@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../presets/preset_meta.dart';
 
 /// Name, rating, description and labels of one preset, at a glance, with the
@@ -11,7 +12,8 @@ class MetaSummary extends StatelessWidget {
   final PresetMeta meta;
   final VoidCallback onEdit;
 
-  static const String editTooltip = 'Name, labels and rating';
+  static String editTooltip(BuildContext context) =>
+      context.l10n.editMetaTooltip;
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +23,11 @@ class MetaSummary extends StatelessWidget {
       return Align(
         alignment: AlignmentDirectional.centerStart,
         child: Tooltip(
-          message: editTooltip,
+          message: editTooltip(context),
           child: TextButton.icon(
             onPressed: onEdit,
             icon: const Icon(Icons.edit_note),
-            label: const Text('Add a name'),
+            label: Text(context.l10n.addAName),
           ),
         ),
       );
@@ -44,7 +46,7 @@ class MetaSummary extends StatelessWidget {
             children: <Widget>[
               Flexible(
                 child: Text(
-                  m.name.isEmpty ? 'No name' : m.name,
+                  m.name.isEmpty ? context.l10n.noName : m.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleMedium?.copyWith(
@@ -75,7 +77,7 @@ class MetaSummary extends StatelessWidget {
               ],
               const SizedBox(width: 4),
               IconButton(
-                tooltip: editTooltip,
+                tooltip: editTooltip(context),
                 visualDensity: VisualDensity.compact,
                 iconSize: 18,
                 onPressed: onEdit,
@@ -116,7 +118,9 @@ class FilterButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: details.filtering ? 'Filter presets (on)' : 'Filter presets',
+    tooltip: details.filtering
+        ? context.l10n.filterPresetsOn
+        : context.l10n.filterPresets,
     onPressed: () => showMetaFilter(context, details, count),
     icon: Badge(
       isLabelVisible: details.filtering,
@@ -151,7 +155,7 @@ Future<void> showMetaEditor(
     actions: <Widget>[
       FilledButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Done'),
+        child: Text(context.l10n.done),
       ),
     ],
   ),
@@ -218,9 +222,9 @@ class _MetaFieldsState extends State<MetaFields> {
         children: <Widget>[
           TextField(
             controller: _name,
-            decoration: const InputDecoration(
-              labelText: 'Name',
-              hintText: 'A short name for this sound',
+            decoration: InputDecoration(
+              labelText: context.l10n.nameField,
+              hintText: context.l10n.nameFieldHint,
             ),
             onChanged: (String v) => _edit((PresetMeta m) => m.name = v.trim()),
           ),
@@ -229,9 +233,9 @@ class _MetaFieldsState extends State<MetaFields> {
             controller: _description,
             minLines: 1,
             maxLines: 4,
-            decoration: const InputDecoration(
-              labelText: 'Description',
-              hintText: 'How it sounds and how it is built',
+            decoration: InputDecoration(
+              labelText: context.l10n.descriptionField,
+              hintText: context.l10n.descriptionHint,
             ),
             onChanged: (String v) =>
                 _edit((PresetMeta m) => m.description = v.trim()),
@@ -243,7 +247,7 @@ class _MetaFieldsState extends State<MetaFields> {
           ),
           for (final MetaCategory c in MetaCategory.values) ...<Widget>[
             const SizedBox(height: 8),
-            Text(c.title, style: theme.textTheme.labelLarge),
+            Text(categoryTitle(context, c), style: theme.textTheme.labelLarge),
             const SizedBox(height: 4),
             Wrap(
               spacing: 8,
@@ -258,10 +262,12 @@ class _MetaFieldsState extends State<MetaFields> {
                   ),
                   label: Text(
                     m.labels[c]!.isEmpty
-                        ? 'Add ${c.singular.toLowerCase()}'
-                        : 'Change',
+                        ? context.l10n.addThing(thing: categoryNoun(context, c))
+                        : context.l10n.change,
                   ),
-                  tooltip: 'Pick ${c.title.toLowerCase()}',
+                  tooltip: context.l10n.pickThings(
+                    things: categoryTitle(context, c).toLowerCase(),
+                  ),
                   onPressed: () =>
                       showLabelEditor(context, widget.details, c, meta: m),
                 ),
@@ -285,14 +291,18 @@ class StarRating extends StatelessWidget {
     final Color c = Theme.of(context).colorScheme.primary;
     return Semantics(
       container: true,
-      label: rating == 0 ? 'Not rated' : 'Rated $rating of 5',
+      label: rating == 0
+          ? context.l10n.notRated
+          : context.l10n.ratedOfFive(stars: rating),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           for (int s = 1; s <= 5; s++)
             IconButton(
               visualDensity: VisualDensity.compact,
-              tooltip: s == rating ? 'Clear the rating' : '$s of 5',
+              tooltip: s == rating
+                  ? context.l10n.clearRating
+                  : context.l10n.ratingOfFive(stars: s),
               onPressed: () => onChanged(s == rating ? 0 : s),
               icon: Icon(
                 s <= rating ? Icons.star : Icons.star_border,
@@ -316,7 +326,7 @@ Future<void> showLabelEditor(
   context: context,
   builder: (BuildContext context) => AlertDialog(
     insetPadding: _dialogInset,
-    title: Text(c.title),
+    title: Text(categoryTitle(context, c)),
     content: SizedBox(
       width: 420,
       child: _LabelEditor(details: details, category: c, meta: meta),
@@ -324,7 +334,7 @@ Future<void> showLabelEditor(
     actions: <Widget>[
       FilledButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Done'),
+        child: Text(context.l10n.done),
       ),
     ],
   ),
@@ -385,13 +395,15 @@ class _LabelEditorState extends State<_LabelEditor> {
                   controller: _add,
                   autofocus: meta == null,
                   decoration: InputDecoration(
-                    labelText: 'New ${c.singular.toLowerCase()}',
+                    labelText: context.l10n.newThing(
+                      thing: categoryNoun(context, c),
+                    ),
                   ),
                   onSubmitted: (_) => _submit(),
                 ),
               ),
               IconButton(
-                tooltip: 'Add',
+                tooltip: context.l10n.add,
                 onPressed: _submit,
                 icon: const Icon(Icons.add),
               ),
@@ -416,7 +428,9 @@ class _LabelEditorState extends State<_LabelEditor> {
                                   : meta.labels[c]!.remove(l);
                               details.changed();
                             },
-                      deleteButtonTooltipMessage: 'Remove "$l"',
+                      deleteButtonTooltipMessage: context.l10n.removeQuoted(
+                        label: l,
+                      ),
                       onDeleted: () => _remove(context, details, c, l),
                     ),
                 ],
@@ -442,21 +456,23 @@ Future<void> _remove(
     final bool? ok = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: Text('Remove "$label"?'),
+        title: Text(context.l10n.removeQuotedQuestion(label: label)),
         content: Text(
           used == 1
-              ? '1 preset has it; it loses the ${c.singular.toLowerCase()}.'
-              : '$used presets have it; they lose the '
-                    '${c.singular.toLowerCase()}.',
+              ? context.l10n.losesOne(thing: categoryNoun(context, c))
+              : context.l10n.losesMany(
+                  count: used,
+                  thing: categoryNoun(context, c),
+                ),
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Remove'),
+            child: Text(context.l10n.removeAction),
           ),
         ],
       ),
@@ -477,7 +493,7 @@ Future<void> showMetaFilter(
   context: context,
   builder: (BuildContext context) => AlertDialog(
     insetPadding: _dialogInset,
-    title: const Text('Filter presets'),
+    title: Text(context.l10n.filterPresets),
     content: SizedBox(
       width: 480,
       child: ListenableBuilder(
@@ -496,8 +512,7 @@ Future<void> showMetaFilter(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  'Any value within a group, every group at once. '
-                  '$shown of $count presets match.',
+                  context.l10n.filterExplain(shown: shown, total: count),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -505,7 +520,10 @@ Future<void> showMetaFilter(
                 for (final MetaCategory c in MetaCategory.values)
                   if (details.offered(c).isNotEmpty) ...<Widget>[
                     const SizedBox(height: 16),
-                    Text(c.title, style: theme.textTheme.labelLarge),
+                    Text(
+                      categoryTitle(context, c),
+                      style: theme.textTheme.labelLarge,
+                    ),
                     const SizedBox(height: 4),
                     Wrap(
                       spacing: 8,
@@ -521,7 +539,10 @@ Future<void> showMetaFilter(
                     ),
                   ],
                 const SizedBox(height: 16),
-                Text('Rating', style: theme.textTheme.labelLarge),
+                Text(
+                  context.l10n.ratingTitle,
+                  style: theme.textTheme.labelLarge,
+                ),
                 const SizedBox(height: 4),
                 Wrap(
                   spacing: 8,
@@ -531,10 +552,10 @@ Future<void> showMetaFilter(
                       ChoiceChip(
                         label: Text(
                           r == 0
-                              ? 'Any'
+                              ? context.l10n.anyRating
                               : r == 5
-                              ? '5 stars'
-                              : '$r+ stars',
+                              ? context.l10n.fiveStars
+                              : context.l10n.minStars(stars: r),
                         ),
                         selected: details.minRating == r,
                         onSelected: (_) => details.setMinRating(r),
@@ -548,11 +569,28 @@ Future<void> showMetaFilter(
       ),
     ),
     actions: <Widget>[
-      TextButton(onPressed: details.clearFilter, child: const Text('Clear')),
+      TextButton(
+        onPressed: details.clearFilter,
+        child: Text(context.l10n.clear),
+      ),
       FilledButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Done'),
+        child: Text(context.l10n.done),
       ),
     ],
   ),
 );
+
+/// The category's heading, in the language in use.
+String categoryTitle(BuildContext context, MetaCategory c) => switch (c) {
+  MetaCategory.genres => context.l10n.genresTitle,
+  MetaCategory.uses => context.l10n.usesTitle,
+  MetaCategory.tags => context.l10n.tagsTitle,
+};
+
+/// One label of the category, lower case, to build phrases with.
+String categoryNoun(BuildContext context, MetaCategory c) => switch (c) {
+  MetaCategory.genres => context.l10n.genreNoun,
+  MetaCategory.uses => context.l10n.useNoun,
+  MetaCategory.tags => context.l10n.tagNoun,
+};
