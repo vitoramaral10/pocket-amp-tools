@@ -46,7 +46,14 @@ Uint8List namFileToImage(String json, String name) {
   } on FormatException {
     throw const InvalidNamFile('Not a .nam file (it is not JSON).');
   }
-  final List<double> w = _liteWeights(root);
+  final List<double> w;
+  try {
+    w = _liteWeights(root);
+  } on TypeError {
+    // Valid JSON in a shape this reader does not know (a wrong type where
+    // a map, list or number is expected).
+    throw const InvalidNamFile('Not an A2 .nam file (unexpected layout).');
+  }
   final String n = sanitizeIrName(name);
   if (n.trim().isEmpty) {
     throw const InvalidNamFile('The name is empty.');

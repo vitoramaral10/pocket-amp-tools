@@ -67,4 +67,34 @@ void main() {
     await lib.delete(r);
     expect(await lib.links(LibraryKind.amp), isEmpty);
   });
+
+  test('a .nam of the wrong shape is refused, not thrown as a TypeError', () async {
+    for (final String json in <String>[
+      '{"architecture":"SlimmableContainer","config":{"submodels":[1]}}',
+      '{"architecture":"SlimmableContainer","config":{"submodels":'
+          '[{"max_value":"x","model":{}}]}}',
+      '{"architecture":"SlimmableContainer","config":5}',
+    ]) {
+      await expectLater(
+        lib.import(
+          LibraryKind.amp,
+          'x.nam',
+          Uint8List.fromList(json.codeUnits),
+        ),
+        throwsA(isA<InvalidNamFile>()),
+        reason: json,
+      );
+    }
+  });
+
+  test('links edited at the same time are all kept', () async {
+    final LibraryItem a = await lib.import(LibraryKind.amp, 'A.nam', nam);
+    final LibraryItem b = await lib.import(LibraryKind.amp, 'B.nam', nam);
+    await Future.wait(<Future<void>>[
+      lib.link(LibraryKind.amp, 1, a),
+      lib.link(LibraryKind.amp, 2, b),
+    ]);
+    expect(await lib.links(LibraryKind.amp), <int, String>{1: 'A', 2: 'B'});
+    expect(File('${tmp.path}/Library/links.json.tmp').existsSync(), isFalse);
+  });
 }
