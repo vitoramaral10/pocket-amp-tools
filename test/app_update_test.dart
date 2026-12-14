@@ -99,13 +99,16 @@ void main() {
     expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
     await tester.tap(find.byType(Switch));
     // The save runs on the test clock: give it real time and ticks.
-    for (int i = 0; i < 10; i++) {
+    // Up to 2 s: a slow disk (CI) can take longer than a few ticks.
+    bool saved = false;
+    for (int i = 0; i < 100 && !saved; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
       );
       await tester.pump(const Duration(milliseconds: 1));
+      saved = await tester.runAsync(u.enabled) == false;
     }
     expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
-    expect(await tester.runAsync(u.enabled), isFalse);
+    expect(saved, isTrue);
   });
 }
