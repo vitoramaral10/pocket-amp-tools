@@ -16,6 +16,7 @@ This app writes firmware. A bad change can leave someone's pedal unusable, so:
 - Never test unreviewed update code on a pedal you cannot afford to lose.
 - The read-only path is safe to test: opening the app only sends the identity query (`0x11`).
 - Changes to the update path (`lib/src/pedal_updater.dart`, `lib/src/ota_protocol.dart`, `lib/src/midi/`) or to anything that writes to the pedal (`lib/src/presets/`) need a test against the simulated pedal in `test/support/fake_pedal.dart` and a clear description of how they were checked.
+- A change to a packet, its layout or the write guard also changes [PROTOCOL.md](PROTOCOL.md): say there whether it was measured on a pedal, traced from the official app or inferred.
 - Do not loosen the safety checks (known loader hash, product name, final identity) without discussing it in an issue first.
 - Do not commit firmware files (`.fwsc`, `.bin`). They belong to M-VAVE; the app downloads them from M-VAVE's server.
 

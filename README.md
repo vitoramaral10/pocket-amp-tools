@@ -255,6 +255,8 @@ The Pocket AMP runs on a JieLi AC791N, the same chip as the M-VAVE FM-1, and use
 - the raw message `F0 22 24 35 7F F7` arms a transfer, after which the pedal requests blocks with command `0x30` (`[seq, address u32, size u24]`) and the app answers with the bytes of the package;
 - a request for address `0xE0000000` ends the loader phase and `0xF0000000` ends the flash phase; both are answered with `success\0`, and the pedal restarts.
 
+The full notes, with what was measured and what was only inferred, are in [PROTOCOL.md](PROTOCOL.md).
+
 The USB-MIDI transport is native on each system: ALSA rawmidi on Linux, WinMM on Windows (each SysEx send waits for the driver to finish with the buffer), CoreMIDI on macOS and android.media.midi on Android (both through [flutter_midi_command](https://pub.dev/packages/flutter_midi_command); Android takes at most 1016 bytes per send, so longer SysEx goes in pieces). Bluetooth goes through BlueZ on Linux and [universal_ble](https://pub.dev/packages/universal_ble) on Android.
 
 ## Error reports
