@@ -175,10 +175,9 @@ class _AndroidSession implements BleGattSession {
     this._notify,
     this.writeMtu,
   ) {
-    _value = UniversalBle.characteristicValueStream(
-      _id,
-      _notify,
-    ).listen((Uint8List v) {
+    _value = UniversalBle.characteristicValueStream(_id, _notify).listen((
+      Uint8List v,
+    ) {
       // A notification can still be queued after the link-down event closed _out.
       if (!_out.isClosed) {
         _out.add(v);

@@ -26,6 +26,7 @@ env:
 
 jobs:
   test:
+    timeout-minutes: 20
     # Release PRs only bump the version and the CHANGELOG; a skipped job still
     # passes the required `test` check.
     if: ${{ !startsWith(github.ref_name, 'release-please--') }}
@@ -38,8 +39,26 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get --enforce-lockfile
+      # Only the Dart sources the repo owns; generated and platform folders stay out.
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test test_hardware test_screens tool
       - run: flutter analyze
-      - run: flutter test
+      - name: Test with coverage
+        run: flutter test --coverage
+      - name: Coverage summary
+        if: always()
+        run: |
+          if [ -f coverage/lcov.info ]; then
+            awk -F: '/^LF:/{t+=$2} /^LH:/{h+=$2} END{if(t) printf "### Line coverage\n\n%.1f%% (%d of %d lines)\n", 100*h/t, h, t}' coverage/lcov.info >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: coverage-lcov
+          path: coverage/lcov.info
+          retention-days: 14
+          if-no-files-found: ignore
 
   build:
     needs: test
@@ -63,6 +82,7 @@ jobs:
             target: apk
             artifact: pocket-amp-tools-android.apk
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -149,6 +169,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
       id-token: write
