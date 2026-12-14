@@ -599,4 +599,167 @@ class AppLocalizationsEs extends AppLocalizations {
   String filterExplain({required int shown, required int total}) {
     return 'Cualquier valor dentro de un grupo, todos los grupos a la vez. Coinciden $shown de $total presets.';
   }
+
+  @override
+  String get libraryTitle => 'Biblioteca';
+
+  @override
+  String get libraryAmpHint =>
+      'Tus capturas de ampli: archivos .nam A2 de TONE3000. El pedal reproduce su modelo pequeño (Lite).';
+
+  @override
+  String libraryCabHint({required int samples}) {
+    return 'Tus IR: archivos WAV, convertidos a lo que reproduce el pedal (44,1 kHz, mono, $samples muestras).';
+  }
+
+  @override
+  String get ampsTab => 'Amplis';
+
+  @override
+  String get cabsTab => 'Pantallas';
+
+  @override
+  String get yourFiles => 'Tus archivos';
+
+  @override
+  String yourFilesN({required int count}) {
+    return 'Tus archivos ($count)';
+  }
+
+  @override
+  String get addNamFiles => 'Añadir archivos .nam…';
+
+  @override
+  String get addWavFiles => 'Añadir archivos WAV…';
+
+  @override
+  String get getCapturesFull => 'Obtener capturas de TONE3000';
+
+  @override
+  String get getIrsFull => 'Obtener IR de TONE3000';
+
+  @override
+  String get getCapturesFrom => 'Obtener capturas de';
+
+  @override
+  String get getIrsFrom => 'Obtener IR de';
+
+  @override
+  String get noCapturesYet => 'Aún no hay capturas';
+
+  @override
+  String get noIrsYet => 'Aún no hay IR';
+
+  @override
+  String get addNamHint =>
+      'Añade los archivos .nam que descargaste; se copian a la biblioteca, así que puedes borrar los originales.';
+
+  @override
+  String get addWavHint =>
+      'Añade tus archivos WAV; se copian a la biblioteca, así que puedes borrar los originales.';
+
+  @override
+  String get sendToPedal => 'Enviar al pedal…';
+
+  @override
+  String get renameMenu => 'Renombrar…';
+
+  @override
+  String get deleteFromLibraryMenu => 'Eliminar de la biblioteca…';
+
+  @override
+  String inSlot({required String slots}) {
+    return 'En el slot $slots';
+  }
+
+  @override
+  String inSlots({required String slots}) {
+    return 'En los slots $slots';
+  }
+
+  @override
+  String get onThePedal => 'En el pedal';
+
+  @override
+  String get readFromPedal => 'Leer del pedal';
+
+  @override
+  String get readAgainShort => 'Leer otra vez';
+
+  @override
+  String get ampSlots => 'Slots de AMP';
+
+  @override
+  String get cabSlots => 'Slots de CAB';
+
+  @override
+  String get readSlotNamesHint =>
+      'Lee los nombres de los slots del pedal para empezar.';
+
+  @override
+  String connectToSeeSlots({required String block}) {
+    return 'Conecta el pedal para ver sus slots de $block.';
+  }
+
+  @override
+  String fromYourLibrary({required String name}) {
+    return 'De tu biblioteca: $name';
+  }
+
+  @override
+  String get loadFromLibrary => 'Cargar desde la biblioteca…';
+
+  @override
+  String sendToWhichSlot({required String file, required String block}) {
+    return '¿A qué slot de $block enviar \"$file\"?';
+  }
+
+  @override
+  String fromNameParen({required String name}) {
+    return '(de $name)';
+  }
+
+  @override
+  String putWhichFile({required String block, required int slot}) {
+    return '¿Qué archivo poner en el slot $slot de $block?';
+  }
+
+  @override
+  String replaceSlotTitle({required String block, required int slot}) {
+    return '¿Reemplazar el slot $slot de $block?';
+  }
+
+  @override
+  String replaceWarnAmp({required String current}) {
+    return '\"$current\" se reemplaza para siempre: la app no puede leer los modelos de vuelta del pedal. Los presets que usan este slot sonarán con el modelo nuevo.';
+  }
+
+  @override
+  String replaceWarnCab({required String current}) {
+    return '\"$current\" se reemplaza para siempre: la app no puede leer las IR de vuelta del pedal. Los presets que usan este slot sonarán con la IR nueva.';
+  }
+
+  @override
+  String get nameOnPedal => 'Nombre en el pedal';
+
+  @override
+  String get replaceAction => 'Reemplazar';
+
+  @override
+  String get renameAction => 'Renombrar';
+
+  @override
+  String get nameInLibrary => 'Nombre en la biblioteca';
+
+  @override
+  String deleteFromLibraryTitle({required String name}) {
+    return '¿Eliminar \"$name\" de la biblioteca?';
+  }
+
+  @override
+  String get deleteFromLibraryWarn =>
+      'El archivo se elimina de este equipo. Los slots del pedal que lo tienen siguen reproduciéndolo.';
+
+  @override
+  String get deleteAction => 'Eliminar';
 }

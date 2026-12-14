@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../library/library.dart';
 import '../presets/ir_upload.dart';
 import 'tone3000_page.dart';
@@ -81,13 +82,14 @@ class LibraryPage extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text('Library', style: theme.textTheme.titleLarge),
+                Text(
+                  context.l10n.libraryTitle,
+                  style: theme.textTheme.titleLarge,
+                ),
                 Text(
                   amp
-                      ? 'Your amp captures: A2 .nam files from TONE3000. The '
-                            'pedal plays their small (Lite) model.'
-                      : 'Your IRs: WAV files, converted to what the pedal '
-                            'plays (44.1 kHz, mono, $irSampleCount samples).',
+                      ? context.l10n.libraryAmpHint
+                      : context.l10n.libraryCabHint(samples: irSampleCount),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -95,16 +97,16 @@ class LibraryPage extends StatelessWidget {
               ],
             ),
             SegmentedButton<LibraryKind>(
-              segments: const <ButtonSegment<LibraryKind>>[
+              segments: <ButtonSegment<LibraryKind>>[
                 ButtonSegment<LibraryKind>(
                   value: LibraryKind.amp,
-                  icon: BlockIcon('AMP', size: 18),
-                  label: Text('Amps'),
+                  icon: const BlockIcon('AMP', size: 18),
+                  label: Text(context.l10n.ampsTab),
                 ),
                 ButtonSegment<LibraryKind>(
                   value: LibraryKind.cab,
-                  icon: BlockIcon('CAB', size: 18),
-                  label: Text('Cabinets'),
+                  icon: const BlockIcon('CAB', size: 18),
+                  label: Text(context.l10n.cabsTab),
                 ),
               ],
               selected: <LibraryKind>{kind},
@@ -168,12 +170,14 @@ class LibraryPage extends StatelessWidget {
         _heading(
           theme,
           list == null || list.isEmpty
-              ? 'Your files'
-              : 'Your files (${list.length})',
+              ? context.l10n.yourFiles
+              : context.l10n.yourFilesN(count: list.length),
           FilledButton.tonalIcon(
             onPressed: busy ? null : onImport,
             icon: const Icon(Icons.add),
-            label: Text(amp ? 'Add .nam files…' : 'Add WAV files…'),
+            label: Text(
+              amp ? context.l10n.addNamFiles : context.l10n.addWavFiles,
+            ),
           ),
         ),
         if (onBrowse != null)
@@ -186,15 +190,17 @@ class LibraryPage extends StatelessWidget {
                 icon: const Icon(Icons.cloud_download_outlined),
                 label: Semantics(
                   label: amp
-                      ? 'Get captures from TONE3000'
-                      : 'Get IRs from TONE3000',
+                      ? context.l10n.getCapturesFull
+                      : context.l10n.getIrsFull,
                   excludeSemantics: true,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       Flexible(
                         child: Text(
-                          amp ? 'Get captures from' : 'Get IRs from',
+                          amp
+                              ? context.l10n.getCapturesFrom
+                              : context.l10n.getIrsFrom,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -214,12 +220,8 @@ class LibraryPage extends StatelessWidget {
         else if (list.isEmpty)
           EmptyState(
             icon: Icons.library_music_outlined,
-            title: amp ? 'No captures yet' : 'No IRs yet',
-            message: amp
-                ? 'Add the .nam files you downloaded; they are copied into '
-                      'the library, so the originals can go.'
-                : 'Add your WAV files; they are copied into the library, so '
-                      'the originals can go.',
+            title: amp ? context.l10n.noCapturesYet : context.l10n.noIrsYet,
+            message: amp ? context.l10n.addNamHint : context.l10n.addWavHint,
           )
         else
           Card.outlined(
@@ -232,7 +234,7 @@ class LibraryPage extends StatelessWidget {
                   ListTile(
                     leading: IconBadge.block(amp ? 'AMP' : 'CAB'),
                     title: Text(it.name, overflow: TextOverflow.ellipsis),
-                    subtitle: _usedIn(it),
+                    subtitle: _usedIn(context, it),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
@@ -241,10 +243,10 @@ class LibraryPage extends StatelessWidget {
                             onPressed: _canSend && names != null
                                 ? () => onSendItem(it)
                                 : null,
-                            child: const Text('Send to pedal…'),
+                            child: Text(context.l10n.sendToPedal),
                           ),
                         PopupMenuButton<void Function()>(
-                          tooltip: 'More',
+                          tooltip: context.l10n.more,
                           enabled: !busy,
                           onSelected: (void Function() f) => f(),
                           itemBuilder: (BuildContext context) =>
@@ -253,15 +255,17 @@ class LibraryPage extends StatelessWidget {
                                   PopupMenuItem<void Function()>(
                                     enabled: _canSend && names != null,
                                     value: () => onSendItem(it),
-                                    child: const Text('Send to pedal…'),
+                                    child: Text(context.l10n.sendToPedal),
                                   ),
                                 PopupMenuItem<void Function()>(
                                   value: () => onRename(it),
-                                  child: const Text('Rename…'),
+                                  child: Text(context.l10n.renameMenu),
                                 ),
                                 PopupMenuItem<void Function()>(
                                   value: () => onDelete(it),
-                                  child: const Text('Delete from library…'),
+                                  child: Text(
+                                    context.l10n.deleteFromLibraryMenu,
+                                  ),
                                 ),
                               ],
                         ),
@@ -276,14 +280,18 @@ class LibraryPage extends StatelessWidget {
     );
   }
 
-  Widget? _usedIn(LibraryItem it) {
+  Widget? _usedIn(BuildContext context, LibraryItem it) {
     final List<int> slots = <int>[
       for (final MapEntry<int, String> e in links.entries)
         if (e.value == it.name) e.key + 1,
     ]..sort();
     return slots.isEmpty
         ? null
-        : Text('In slot${slots.length > 1 ? 's' : ''} ${slots.join(', ')}');
+        : Text(
+            slots.length > 1
+                ? context.l10n.inSlots(slots: slots.join(', '))
+                : context.l10n.inSlot(slots: slots.join(', ')),
+          );
   }
 
   Widget _slotsPanel(BuildContext context, ThemeData theme, bool amp) {
@@ -295,20 +303,24 @@ class LibraryPage extends StatelessWidget {
       children: <Widget>[
         _heading(
           theme,
-          'On the pedal',
+          context.l10n.onThePedal,
           OutlinedButton.icon(
             onPressed: canUsePedal && !busy ? onReadNames : null,
             icon: const Icon(Icons.refresh),
-            label: Text(n == null ? 'Read from pedal' : 'Read again'),
+            label: Text(
+              n == null
+                  ? context.l10n.readFromPedal
+                  : context.l10n.readAgainShort,
+            ),
           ),
         ),
         if (n == null)
           EmptyState(
             icon: Icons.speaker_group_outlined,
-            title: amp ? 'AMP slots' : 'CAB slots',
+            title: amp ? context.l10n.ampSlots : context.l10n.cabSlots,
             message: canUsePedal
-                ? 'Read the slot names from the pedal to start.'
-                : 'Connect the pedal to see its $block slots.',
+                ? context.l10n.readSlotNamesHint
+                : context.l10n.connectToSeeSlots(block: block),
           )
         else
           Card.outlined(
@@ -333,17 +345,17 @@ class LibraryPage extends StatelessWidget {
                     title: Text(n[i]),
                     subtitle: links[i] == null
                         ? null
-                        : Text('From your library: ${links[i]}'),
+                        : Text(context.l10n.fromYourLibrary(name: links[i]!)),
                     // The label would take most of a phone's row.
                     trailing: MediaQuery.sizeOf(context).width < 600
                         ? IconButton(
-                            tooltip: 'Load from library…',
+                            tooltip: context.l10n.loadFromLibrary,
                             onPressed: canLoad ? () => onLoadSlot(i) : null,
                             icon: const Icon(Icons.upload_file_outlined),
                           )
                         : TextButton(
                             onPressed: canLoad ? () => onLoadSlot(i) : null,
-                            child: const Text('Load from library…'),
+                            child: Text(context.l10n.loadFromLibrary),
                           ),
                   ),
                 ],
@@ -365,14 +377,14 @@ Future<int?> chooseSlot(
 ) => showDialog<int>(
   context: context,
   builder: (BuildContext context) => SimpleDialog(
-    title: Text('Send "$file" to which $block slot?'),
+    title: Text(context.l10n.sendToWhichSlot(file: file, block: block)),
     children: <Widget>[
       for (int i = 0; i < names.length; i++)
         SimpleDialogOption(
           onPressed: () => Navigator.pop(context, i),
           child: Text(
             '${i + 1}.  ${names[i]}'
-            '${links[i] == null ? '' : '  (from ${links[i]})'}',
+            '${links[i] == null ? '' : '  ${context.l10n.fromNameParen(name: links[i]!)}'}',
           ),
         ),
     ],
@@ -388,7 +400,7 @@ Future<LibraryItem?> chooseItem(
 ) => showDialog<LibraryItem>(
   context: context,
   builder: (BuildContext context) => SimpleDialog(
-    title: Text('Put which file in $block slot ${slot + 1}?'),
+    title: Text(context.l10n.putWhichFile(block: block, slot: slot + 1)),
     children: <Widget>[
       for (final LibraryItem it in items)
         SimpleDialogOption(
@@ -406,8 +418,6 @@ Future<String?> confirmSlotUpload(
   String current,
   String suggested, {
   String block = 'CAB',
-  String what = 'IRs',
-  String plays = 'IR',
 }) {
   final TextEditingController name = TextEditingController(
     text: sanitizeIrName(suggested),
@@ -416,22 +426,22 @@ Future<String?> confirmSlotUpload(
     context: context,
     builder: (BuildContext context) => AlertDialog(
       icon: const Icon(Icons.warning_amber_rounded),
-      title: Text('Replace $block slot ${slot + 1}?'),
+      title: Text(context.l10n.replaceSlotTitle(block: block, slot: slot + 1)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            '"$current" is replaced for good: the app cannot read $what back '
-            'from the pedal. Presets that use this slot will play the new '
-            '$plays.',
+            block == 'AMP'
+                ? context.l10n.replaceWarnAmp(current: current)
+                : context.l10n.replaceWarnCab(current: current),
           ),
           const SizedBox(height: 16),
           TextField(
             controller: name,
             maxLength: irNameMaxLength,
-            decoration: const InputDecoration(
-              labelText: 'Name on the pedal',
+            decoration: InputDecoration(
+              labelText: context.l10n.nameOnPedal,
               border: OutlineInputBorder(),
             ),
           ),
@@ -440,7 +450,7 @@ Future<String?> confirmSlotUpload(
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         ValueListenableBuilder<TextEditingValue>(
           valueListenable: name,
@@ -449,7 +459,7 @@ Future<String?> confirmSlotUpload(
                 onPressed: sanitizeIrName(v.text).trim().isEmpty
                     ? null
                     : () => Navigator.pop(context, sanitizeIrName(v.text)),
-                child: const Text('Replace'),
+                child: Text(context.l10n.replaceAction),
               ),
         ),
       ],
@@ -463,12 +473,12 @@ Future<String?> askRename(BuildContext context, String current) {
   return showDialog<String>(
     context: context,
     builder: (BuildContext context) => AlertDialog(
-      title: const Text('Rename'),
+      title: Text(context.l10n.renameAction),
       content: TextField(
         controller: name,
         autofocus: true,
-        decoration: const InputDecoration(
-          labelText: 'Name in the library',
+        decoration: InputDecoration(
+          labelText: context.l10n.nameInLibrary,
           border: OutlineInputBorder(),
         ),
         onSubmitted: (String v) => Navigator.pop(context, v),
@@ -476,11 +486,11 @@ Future<String?> askRename(BuildContext context, String current) {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, name.text),
-          child: const Text('Rename'),
+          child: Text(context.l10n.renameAction),
         ),
       ],
     ),
@@ -492,19 +502,16 @@ Future<bool> confirmDelete(BuildContext context, String name) async =>
     await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: Text('Delete "$name" from the library?'),
-        content: const Text(
-          'The file is deleted from this computer. Pedal slots that have it '
-          'keep playing it.',
-        ),
+        title: Text(context.l10n.deleteFromLibraryTitle(name: name)),
+        content: Text(context.l10n.deleteFromLibraryWarn),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(context.l10n.deleteAction),
           ),
         ],
       ),
