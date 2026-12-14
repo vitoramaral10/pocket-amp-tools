@@ -68,24 +68,27 @@ void main() {
     expect(await lib.links(LibraryKind.amp), isEmpty);
   });
 
-  test('a .nam of the wrong shape is refused, not thrown as a TypeError', () async {
-    for (final String json in <String>[
-      '{"architecture":"SlimmableContainer","config":{"submodels":[1]}}',
-      '{"architecture":"SlimmableContainer","config":{"submodels":'
-          '[{"max_value":"x","model":{}}]}}',
-      '{"architecture":"SlimmableContainer","config":5}',
-    ]) {
-      await expectLater(
-        lib.import(
-          LibraryKind.amp,
-          'x.nam',
-          Uint8List.fromList(json.codeUnits),
-        ),
-        throwsA(isA<InvalidNamFile>()),
-        reason: json,
-      );
-    }
-  });
+  test(
+    'a .nam of the wrong shape is refused, not thrown as a TypeError',
+    () async {
+      for (final String json in <String>[
+        '{"architecture":"SlimmableContainer","config":{"submodels":[1]}}',
+        '{"architecture":"SlimmableContainer","config":{"submodels":'
+            '[{"max_value":"x","model":{}}]}}',
+        '{"architecture":"SlimmableContainer","config":5}',
+      ]) {
+        await expectLater(
+          lib.import(
+            LibraryKind.amp,
+            'x.nam',
+            Uint8List.fromList(json.codeUnits),
+          ),
+          throwsA(isA<InvalidNamFile>()),
+          reason: json,
+        );
+      }
+    },
+  );
 
   test('links edited at the same time are all kept', () async {
     final LibraryItem a = await lib.import(LibraryKind.amp, 'A.nam', nam);
