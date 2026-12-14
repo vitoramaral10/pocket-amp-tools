@@ -454,5 +454,149 @@
         "type": "int"
       }
     }
-  }
+  },
+  "libraryTitle": "Biblioteca",
+  "libraryAmpHint": "Tus capturas de ampli: archivos .nam A2 de TONE3000. El pedal reproduce su modelo pequeño (Lite).",
+  "libraryCabHint": "Tus IR: archivos WAV, convertidos a lo que reproduce el pedal (44,1 kHz, mono, {samples} muestras).",
+  "@libraryCabHint": {
+    "placeholders": {
+      "samples": {
+        "type": "int"
+      }
+    }
+  },
+  "ampsTab": "Amplis",
+  "cabsTab": "Pantallas",
+  "yourFiles": "Tus archivos",
+  "yourFilesN": "Tus archivos ({count})",
+  "@yourFilesN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addNamFiles": "Añadir archivos .nam…",
+  "addWavFiles": "Añadir archivos WAV…",
+  "getCapturesFull": "Obtener capturas de TONE3000",
+  "getIrsFull": "Obtener IR de TONE3000",
+  "getCapturesFrom": "Obtener capturas de",
+  "getIrsFrom": "Obtener IR de",
+  "noCapturesYet": "Aún no hay capturas",
+  "noIrsYet": "Aún no hay IR",
+  "addNamHint": "Añade los archivos .nam que descargaste; se copian a la biblioteca, así que puedes borrar los originales.",
+  "addWavHint": "Añade tus archivos WAV; se copian a la biblioteca, así que puedes borrar los originales.",
+  "sendToPedal": "Enviar al pedal…",
+  "renameMenu": "Renombrar…",
+  "deleteFromLibraryMenu": "Eliminar de la biblioteca…",
+  "inSlot": "En el slot {slots}",
+  "@inSlot": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "inSlots": "En los slots {slots}",
+  "@inSlots": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "onThePedal": "En el pedal",
+  "readFromPedal": "Leer del pedal",
+  "readAgainShort": "Leer otra vez",
+  "ampSlots": "Slots de AMP",
+  "cabSlots": "Slots de CAB",
+  "readSlotNamesHint": "Lee los nombres de los slots del pedal para empezar.",
+  "connectToSeeSlots": "Conecta el pedal para ver sus slots de {block}.",
+  "@connectToSeeSlots": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "fromYourLibrary": "De tu biblioteca: {name}",
+  "@fromYourLibrary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loadFromLibrary": "Cargar desde la biblioteca…",
+  "sendToWhichSlot": "¿A qué slot de {block} enviar \"{file}\"?",
+  "@sendToWhichSlot": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "fromNameParen": "(de {name})",
+  "@fromNameParen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "putWhichFile": "¿Qué archivo poner en el slot {slot} de {block}?",
+  "@putWhichFile": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceSlotTitle": "¿Reemplazar el slot {slot} de {block}?",
+  "@replaceSlotTitle": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceWarnAmp": "\"{current}\" se reemplaza para siempre: la app no puede leer los modelos de vuelta del pedal. Los presets que usan este slot sonarán con el modelo nuevo.",
+  "@replaceWarnAmp": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "replaceWarnCab": "\"{current}\" se reemplaza para siempre: la app no puede leer las IR de vuelta del pedal. Los presets que usan este slot sonarán con la IR nueva.",
+  "@replaceWarnCab": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "nameOnPedal": "Nombre en el pedal",
+  "replaceAction": "Reemplazar",
+  "renameAction": "Renombrar",
+  "nameInLibrary": "Nombre en la biblioteca",
+  "deleteFromLibraryTitle": "¿Eliminar \"{name}\" de la biblioteca?",
+  "@deleteFromLibraryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteFromLibraryWarn": "El archivo se elimina de este equipo. Los slots del pedal que lo tienen siguen reproduciéndolo.",
+  "deleteAction": "Eliminar"
 }

@@ -1083,6 +1083,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any value within a group, every group at once. {shown} of {total} presets match.'**
   String filterExplain({required int shown, required int total});
+
+  /// No description provided for @libraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get libraryTitle;
+
+  /// No description provided for @libraryAmpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your amp captures: A2 .nam files from TONE3000. The pedal plays their small (Lite) model.'**
+  String get libraryAmpHint;
+
+  /// No description provided for @libraryCabHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your IRs: WAV files, converted to what the pedal plays (44.1 kHz, mono, {samples} samples).'**
+  String libraryCabHint({required int samples});
+
+  /// No description provided for @ampsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Amps'**
+  String get ampsTab;
+
+  /// No description provided for @cabsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Cabinets'**
+  String get cabsTab;
+
+  /// No description provided for @yourFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Your files'**
+  String get yourFiles;
+
+  /// No description provided for @yourFilesN.
+  ///
+  /// In en, this message translates to:
+  /// **'Your files ({count})'**
+  String yourFilesN({required int count});
+
+  /// No description provided for @addNamFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Add .nam files…'**
+  String get addNamFiles;
+
+  /// No description provided for @addWavFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Add WAV files…'**
+  String get addWavFiles;
+
+  /// No description provided for @getCapturesFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Get captures from TONE3000'**
+  String get getCapturesFull;
+
+  /// No description provided for @getIrsFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Get IRs from TONE3000'**
+  String get getIrsFull;
+
+  /// No description provided for @getCapturesFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Get captures from'**
+  String get getCapturesFrom;
+
+  /// No description provided for @getIrsFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Get IRs from'**
+  String get getIrsFrom;
+
+  /// No description provided for @noCapturesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No captures yet'**
+  String get noCapturesYet;
+
+  /// No description provided for @noIrsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No IRs yet'**
+  String get noIrsYet;
+
+  /// No description provided for @addNamHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the .nam files you downloaded; they are copied into the library, so the originals can go.'**
+  String get addNamHint;
+
+  /// No description provided for @addWavHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your WAV files; they are copied into the library, so the originals can go.'**
+  String get addWavHint;
+
+  /// No description provided for @sendToPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to pedal…'**
+  String get sendToPedal;
+
+  /// No description provided for @renameMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename…'**
+  String get renameMenu;
+
+  /// No description provided for @deleteFromLibraryMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete from library…'**
+  String get deleteFromLibraryMenu;
+
+  /// No description provided for @inSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'In slot {slots}'**
+  String inSlot({required String slots});
+
+  /// No description provided for @inSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'In slots {slots}'**
+  String inSlots({required String slots});
+
+  /// No description provided for @onThePedal.
+  ///
+  /// In en, this message translates to:
+  /// **'On the pedal'**
+  String get onThePedal;
+
+  /// No description provided for @readFromPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from pedal'**
+  String get readFromPedal;
+
+  /// No description provided for @readAgainShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get readAgainShort;
+
+  /// No description provided for @ampSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'AMP slots'**
+  String get ampSlots;
+
+  /// No description provided for @cabSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'CAB slots'**
+  String get cabSlots;
+
+  /// No description provided for @readSlotNamesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the slot names from the pedal to start.'**
+  String get readSlotNamesHint;
+
+  /// No description provided for @connectToSeeSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the pedal to see its {block} slots.'**
+  String connectToSeeSlots({required String block});
+
+  /// No description provided for @fromYourLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'From your library: {name}'**
+  String fromYourLibrary({required String name});
+
+  /// No description provided for @loadFromLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Load from library…'**
+  String get loadFromLibrary;
+
+  /// No description provided for @sendToWhichSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Send \"{file}\" to which {block} slot?'**
+  String sendToWhichSlot({required String file, required String block});
+
+  /// No description provided for @fromNameParen.
+  ///
+  /// In en, this message translates to:
+  /// **'(from {name})'**
+  String fromNameParen({required String name});
+
+  /// No description provided for @putWhichFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Put which file in {block} slot {slot}?'**
+  String putWhichFile({required String block, required int slot});
+
+  /// No description provided for @replaceSlotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace {block} slot {slot}?'**
+  String replaceSlotTitle({required String block, required int slot});
+
+  /// No description provided for @replaceWarnAmp.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{current}\" is replaced for good: the app cannot read models back from the pedal. Presets that use this slot will play the new model.'**
+  String replaceWarnAmp({required String current});
+
+  /// No description provided for @replaceWarnCab.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{current}\" is replaced for good: the app cannot read IRs back from the pedal. Presets that use this slot will play the new IR.'**
+  String replaceWarnCab({required String current});
+
+  /// No description provided for @nameOnPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Name on the pedal'**
+  String get nameOnPedal;
+
+  /// No description provided for @replaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replaceAction;
+
+  /// No description provided for @renameAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get renameAction;
+
+  /// No description provided for @nameInLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Name in the library'**
+  String get nameInLibrary;
+
+  /// No description provided for @deleteFromLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\" from the library?'**
+  String deleteFromLibraryTitle({required String name});
+
+  /// No description provided for @deleteFromLibraryWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is deleted from this computer. Pedal slots that have it keep playing it.'**
+  String get deleteFromLibraryWarn;
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAction;
 }
 
 class _AppLocalizationsDelegate

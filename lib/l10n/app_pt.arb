@@ -454,5 +454,149 @@
         "type": "int"
       }
     }
-  }
+  },
+  "libraryTitle": "Biblioteca",
+  "libraryAmpHint": "Suas capturas de amp: arquivos .nam A2 do TONE3000. O pedal toca o modelo pequeno (Lite) delas.",
+  "libraryCabHint": "Suas IRs: arquivos WAV, convertidos para o que o pedal toca (44,1 kHz, mono, {samples} amostras).",
+  "@libraryCabHint": {
+    "placeholders": {
+      "samples": {
+        "type": "int"
+      }
+    }
+  },
+  "ampsTab": "Amps",
+  "cabsTab": "Gabinetes",
+  "yourFiles": "Seus arquivos",
+  "yourFilesN": "Seus arquivos ({count})",
+  "@yourFilesN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addNamFiles": "Adicionar arquivos .nam…",
+  "addWavFiles": "Adicionar arquivos WAV…",
+  "getCapturesFull": "Baixar capturas do TONE3000",
+  "getIrsFull": "Baixar IRs do TONE3000",
+  "getCapturesFrom": "Baixar capturas do",
+  "getIrsFrom": "Baixar IRs do",
+  "noCapturesYet": "Nenhuma captura ainda",
+  "noIrsYet": "Nenhuma IR ainda",
+  "addNamHint": "Adicione os arquivos .nam que você baixou; eles são copiados para a biblioteca, então os originais podem ir embora.",
+  "addWavHint": "Adicione seus arquivos WAV; eles são copiados para a biblioteca, então os originais podem ir embora.",
+  "sendToPedal": "Enviar ao pedal…",
+  "renameMenu": "Renomear…",
+  "deleteFromLibraryMenu": "Excluir da biblioteca…",
+  "inSlot": "No slot {slots}",
+  "@inSlot": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "inSlots": "Nos slots {slots}",
+  "@inSlots": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "onThePedal": "No pedal",
+  "readFromPedal": "Ler do pedal",
+  "readAgainShort": "Ler de novo",
+  "ampSlots": "Slots de AMP",
+  "cabSlots": "Slots de CAB",
+  "readSlotNamesHint": "Leia os nomes dos slots do pedal para começar.",
+  "connectToSeeSlots": "Conecte o pedal para ver os slots de {block}.",
+  "@connectToSeeSlots": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "fromYourLibrary": "Da sua biblioteca: {name}",
+  "@fromYourLibrary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loadFromLibrary": "Carregar da biblioteca…",
+  "sendToWhichSlot": "Enviar \"{file}\" para qual slot de {block}?",
+  "@sendToWhichSlot": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "fromNameParen": "(de {name})",
+  "@fromNameParen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "putWhichFile": "Qual arquivo colocar no slot {slot} de {block}?",
+  "@putWhichFile": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceSlotTitle": "Substituir o slot {slot} de {block}?",
+  "@replaceSlotTitle": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceWarnAmp": "\"{current}\" é substituído de vez: o app não consegue ler os modelos de volta do pedal. Presets que usam este slot vão tocar o modelo novo.",
+  "@replaceWarnAmp": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "replaceWarnCab": "\"{current}\" é substituída de vez: o app não consegue ler as IRs de volta do pedal. Presets que usam este slot vão tocar a IR nova.",
+  "@replaceWarnCab": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "nameOnPedal": "Nome no pedal",
+  "replaceAction": "Substituir",
+  "renameAction": "Renomear",
+  "nameInLibrary": "Nome na biblioteca",
+  "deleteFromLibraryTitle": "Excluir \"{name}\" da biblioteca?",
+  "@deleteFromLibraryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteFromLibraryWarn": "O arquivo é excluído deste computador. Slots do pedal que o têm continuam tocando.",
+  "deleteAction": "Excluir"
 }

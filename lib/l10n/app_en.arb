@@ -454,5 +454,149 @@
         "type": "int"
       }
     }
-  }
+  },
+  "libraryTitle": "Library",
+  "libraryAmpHint": "Your amp captures: A2 .nam files from TONE3000. The pedal plays their small (Lite) model.",
+  "libraryCabHint": "Your IRs: WAV files, converted to what the pedal plays (44.1 kHz, mono, {samples} samples).",
+  "@libraryCabHint": {
+    "placeholders": {
+      "samples": {
+        "type": "int"
+      }
+    }
+  },
+  "ampsTab": "Amps",
+  "cabsTab": "Cabinets",
+  "yourFiles": "Your files",
+  "yourFilesN": "Your files ({count})",
+  "@yourFilesN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addNamFiles": "Add .nam files…",
+  "addWavFiles": "Add WAV files…",
+  "getCapturesFull": "Get captures from TONE3000",
+  "getIrsFull": "Get IRs from TONE3000",
+  "getCapturesFrom": "Get captures from",
+  "getIrsFrom": "Get IRs from",
+  "noCapturesYet": "No captures yet",
+  "noIrsYet": "No IRs yet",
+  "addNamHint": "Add the .nam files you downloaded; they are copied into the library, so the originals can go.",
+  "addWavHint": "Add your WAV files; they are copied into the library, so the originals can go.",
+  "sendToPedal": "Send to pedal…",
+  "renameMenu": "Rename…",
+  "deleteFromLibraryMenu": "Delete from library…",
+  "inSlot": "In slot {slots}",
+  "@inSlot": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "inSlots": "In slots {slots}",
+  "@inSlots": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "onThePedal": "On the pedal",
+  "readFromPedal": "Read from pedal",
+  "readAgainShort": "Read again",
+  "ampSlots": "AMP slots",
+  "cabSlots": "CAB slots",
+  "readSlotNamesHint": "Read the slot names from the pedal to start.",
+  "connectToSeeSlots": "Connect the pedal to see its {block} slots.",
+  "@connectToSeeSlots": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "fromYourLibrary": "From your library: {name}",
+  "@fromYourLibrary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loadFromLibrary": "Load from library…",
+  "sendToWhichSlot": "Send \"{file}\" to which {block} slot?",
+  "@sendToWhichSlot": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "fromNameParen": "(from {name})",
+  "@fromNameParen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "putWhichFile": "Put which file in {block} slot {slot}?",
+  "@putWhichFile": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceSlotTitle": "Replace {block} slot {slot}?",
+  "@replaceSlotTitle": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceWarnAmp": "\"{current}\" is replaced for good: the app cannot read models back from the pedal. Presets that use this slot will play the new model.",
+  "@replaceWarnAmp": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "replaceWarnCab": "\"{current}\" is replaced for good: the app cannot read IRs back from the pedal. Presets that use this slot will play the new IR.",
+  "@replaceWarnCab": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "nameOnPedal": "Name on the pedal",
+  "replaceAction": "Replace",
+  "renameAction": "Rename",
+  "nameInLibrary": "Name in the library",
+  "deleteFromLibraryTitle": "Delete \"{name}\" from the library?",
+  "@deleteFromLibraryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteFromLibraryWarn": "The file is deleted from this computer. Pedal slots that have it keep playing it.",
+  "deleteAction": "Delete"
 }

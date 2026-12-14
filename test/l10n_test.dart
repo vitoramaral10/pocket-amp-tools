@@ -8,10 +8,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pocket_amp_tools/l10n/l10n.dart';
+import 'package:pocket_amp_tools/src/library/library.dart';
 import 'package:pocket_amp_tools/src/presets/mefcs.dart';
 import 'package:pocket_amp_tools/src/presets/preset_backup.dart';
 import 'package:pocket_amp_tools/src/presets/setlist.dart';
 import 'package:pocket_amp_tools/src/ui/editor_settings.dart';
+import 'package:pocket_amp_tools/src/ui/library_page.dart';
 import 'package:pocket_amp_tools/src/ui/presets_page.dart';
 
 import 'support/fake_pedal.dart';
@@ -245,6 +247,54 @@ void main() {
           expect(tester.takeException(), isNull);
         });
       }
+
+      testWidgets('the Library page speaks $lang', (WidgetTester tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(lang),
+            localizationsDelegates: const <LocalizationsDelegate<Object>>[
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: LibraryPage(
+                kind: LibraryKind.cab,
+                onKind: (_) {},
+                items: const <LibraryItem>[],
+                links: const <int, String>{},
+                names: null,
+                canUsePedal: false,
+                busy: false,
+                task: null,
+                fraction: null,
+                message: null,
+                messageIsError: false,
+                onReadNames: () {},
+                onImport: () {},
+                onRename: (_) {},
+                onDelete: (_) {},
+                onSendItem: (_) {},
+                onLoadSlot: (_) {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Biblioteca'), findsOneWidget);
+        expect(find.text('Library'), findsNothing);
+        expect(
+          find.text(lang == 'pt' ? 'Gabinetes' : 'Pantallas'),
+          findsOneWidget,
+        );
+        expect(
+          find.text(lang == 'pt' ? 'Nenhuma IR ainda' : 'Aún no hay IR'),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      });
 
       testWidgets('on a phone the $lang texts do not overflow', (
         WidgetTester tester,
