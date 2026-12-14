@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../presets/mefcs.dart';
 import '../presets/preset_backup.dart';
 import '../presets/preset_meta.dart';
@@ -56,7 +57,7 @@ class _SetlistEditorState extends State<_SetlistEditor> {
     if (_lists.length >= maxSetlists) {
       return;
     }
-    _lists.add(Setlist('Setlist ${_lists.length + 1}'));
+    _lists.add(Setlist(context.l10n.setlistDefaultName(n: _lists.length + 1)));
     _open = _lists.length - 1;
     _changed();
   }
@@ -110,7 +111,10 @@ class _SetlistEditorState extends State<_SetlistEditor> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Text('Setlists', style: theme.textTheme.headlineSmall),
+              Text(
+                context.l10n.setlistsTitle,
+                style: theme.textTheme.headlineSmall,
+              ),
               const SizedBox(height: 12),
               Flexible(
                 child: SingleChildScrollView(
@@ -121,7 +125,7 @@ class _SetlistEditorState extends State<_SetlistEditor> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Done'),
+                  child: Text(context.l10n.done),
                 ),
               ),
             ],
@@ -141,7 +145,7 @@ class _SetlistEditorState extends State<_SetlistEditor> {
             children: <Widget>[
               Expanded(
                 child: _lists.isEmpty
-                    ? const Text('No setlists yet.')
+                    ? Text(context.l10n.noSetlistsYet)
                     : DropdownButton<int>(
                         isExpanded: true,
                         value: _open,
@@ -159,12 +163,12 @@ class _SetlistEditorState extends State<_SetlistEditor> {
                       ),
               ),
               IconButton(
-                tooltip: 'New setlist',
+                tooltip: context.l10n.newSetlist,
                 onPressed: _lists.length < maxSetlists ? _create : null,
                 icon: const Icon(Icons.add),
               ),
               IconButton(
-                tooltip: 'Remove this setlist',
+                tooltip: context.l10n.removeSetlist,
                 onPressed: l == null ? null : _remove,
                 icon: const Icon(Icons.delete_outline),
               ),
@@ -175,7 +179,7 @@ class _SetlistEditorState extends State<_SetlistEditor> {
               key: ObjectKey(l),
               initialValue: l.name,
               maxLength: maxSetlistName,
-              decoration: const InputDecoration(labelText: 'Name'),
+              decoration: InputDecoration(labelText: context.l10n.nameLabel),
               onChanged: (String v) {
                 if (v.trim().isNotEmpty) {
                   l.name = v.trim();
@@ -186,7 +190,7 @@ class _SetlistEditorState extends State<_SetlistEditor> {
             const SizedBox(height: 8),
             if (l.entries.isEmpty)
               Text(
-                'Add the presets in the order you play them.',
+                context.l10n.addPresetsHint,
                 style: theme.textTheme.bodySmall,
               ),
             ConstrainedBox(
@@ -211,8 +215,8 @@ class _SetlistEditorState extends State<_SetlistEditor> {
                       subtitle: TextFormField(
                         initialValue: e.note,
                         maxLength: maxSetlistNote,
-                        decoration: const InputDecoration(
-                          hintText: 'Note (key, tempo, cue…)',
+                        decoration: InputDecoration(
+                          hintText: context.l10n.noteHint,
                           counterText: '',
                         ),
                         onChanged: (String v) {
@@ -223,7 +227,7 @@ class _SetlistEditorState extends State<_SetlistEditor> {
                       trailing: Padding(
                         padding: const EdgeInsets.only(right: 32),
                         child: IconButton(
-                          tooltip: 'Remove from the setlist',
+                          tooltip: context.l10n.removeFromSetlist,
                           onPressed: () {
                             l.entries.remove(e);
                             _changed();
@@ -245,18 +249,18 @@ class _SetlistEditorState extends State<_SetlistEditor> {
                     onChanged: (_) => setState(() {}),
                     onSubmitted: (_) => typed == null ? null : _add(typed),
                     decoration: InputDecoration(
-                      labelText: 'Preset number',
-                      hintText: '1 to $count',
+                      labelText: context.l10n.presetNumber,
+                      hintText: context.l10n.rangeHint(count: count),
                       errorText: _slot.text.trim().isEmpty || typed != null
                           ? null
-                          : 'From 1 to $count',
+                          : context.l10n.rangeError(count: count),
                     ),
                   ),
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
                   onPressed: typed == null ? null : () => _add(typed),
-                  child: const Text('Add'),
+                  child: Text(context.l10n.add),
                 ),
               ],
             ),
@@ -265,12 +269,13 @@ class _SetlistEditorState extends State<_SetlistEditor> {
                   ? null
                   : () => _add(widget.workspace.selected),
               child: Text(
-                'Add the open preset (${slotName(widget.workspace.selected)})',
+                context.l10n.addOpenPreset(
+                  slot: slotName(widget.workspace.selected),
+                ),
               ),
             ),
             Text(
-              'A song points to a slot, not to a sound: if the slot is '
-              'written again, the song plays the new one.',
+              context.l10n.setlistPointsToSlot,
               style: theme.textTheme.bodySmall,
             ),
           ],

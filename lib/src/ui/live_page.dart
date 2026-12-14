@@ -69,16 +69,14 @@ class LivePage extends StatelessWidget {
         if (draft == null) {
           return EmptyState(
             icon: Icons.music_note,
-            title: 'Play your presets',
+            title: context.l10n.liveEmptyTitle,
             message: canUsePedal
-                ? 'Read the presets from the pedal to switch between them '
-                      'here with large buttons.'
-                : 'Connect the pedal and read its presets to switch between '
-                      'them here with large buttons.',
+                ? context.l10n.liveEmptyConnected
+                : context.l10n.liveEmptyDisconnected,
             action: FilledButton.icon(
               onPressed: !busy && canUsePedal ? onRead : null,
               icon: const Icon(Icons.download_for_offline_outlined),
-              label: const Text('Read presets from the pedal'),
+              label: Text(context.l10n.readPresetsFromPedal),
             ),
           );
         }
@@ -132,7 +130,7 @@ class LivePage extends StatelessWidget {
                               ? Padding(
                                   padding: const EdgeInsets.all(16),
                                   child: Text(
-                                    'No preset matches the filter.',
+                                    context.l10n.noPresetMatchesFilter,
                                     style: quiet,
                                   ),
                                 )
@@ -212,19 +210,26 @@ class _LiveFilterBar extends StatelessWidget {
                       label: Text(l),
                       labelStyle: chipText,
                       onDeleted: () => details.setFilter(c, l, false),
-                      deleteButtonTooltipMessage: 'Remove $l',
+                      deleteButtonTooltipMessage: context.l10n.removeLabel(
+                        label: l,
+                      ),
                     ),
                 if (details.minRating > 0)
                   InputChip(
-                    label: Text('${details.minRating}+ stars'),
+                    label: Text(
+                      context.l10n.minStars(stars: details.minRating),
+                    ),
                     labelStyle: chipText,
                     onDeleted: () => details.setMinRating(0),
-                    deleteButtonTooltipMessage: 'Remove the rating',
+                    deleteButtonTooltipMessage: context.l10n.removeRating,
                   ),
                 Text(
                   details.filtering
-                      ? '${shown.length} of ${draft.usableCount} presets'
-                      : '${draft.usableCount} presets',
+                      ? context.l10n.presetCountFiltered(
+                          shown: shown.length,
+                          total: draft.usableCount,
+                        )
+                      : context.l10n.presetCount(count: draft.usableCount),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -234,19 +239,19 @@ class _LiveFilterBar extends StatelessWidget {
           ),
           if (details.filtering)
             IconButton(
-              tooltip: 'Clear the filter',
+              tooltip: context.l10n.clearFilter,
               onPressed: details.clearFilter,
               icon: const Icon(Icons.filter_list_off),
             ),
           FilterButton(details: details, count: draft.usableCount),
           _SetlistMenu(workspace: workspace),
           IconButton(
-            tooltip: 'Smaller buttons',
+            tooltip: context.l10n.smallerButtons,
             onPressed: size > 0 ? () => workspace.setLiveSize(size - 1) : null,
             icon: const Icon(Icons.remove),
           ),
           IconButton(
-            tooltip: 'Larger buttons',
+            tooltip: context.l10n.largerButtons,
             onPressed: size < LivePage.sizes.length - 1
                 ? () => workspace.setLiveSize(size + 1)
                 : null,
@@ -309,7 +314,7 @@ class _OnPedal extends StatelessWidget {
             if (meta.rating > 0) ...<Widget>[
               const SizedBox(width: 12),
               Semantics(
-                label: '${meta.rating} of 5 stars',
+                label: context.l10n.starsOfFive(stars: meta.rating),
                 child: ExcludeSemantics(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -332,7 +337,7 @@ class _OnPedal extends StatelessWidget {
             TextButton.icon(
               onPressed: onEdit,
               icon: const Icon(Icons.edit_outlined),
-              label: const Text('Edit'),
+              label: Text(context.l10n.edit),
             ),
           ],
         ),
@@ -366,7 +371,9 @@ class _OnPedal extends StatelessWidget {
                           // here either.
                           ? _ChainChip(
                               name: 'EQ',
-                              model: draft.eqAtHead(id) ? 'Head' : 'Tail',
+                              model: draft.eqAtHead(id)
+                                  ? context.l10n.eqHead
+                                  : context.l10n.eqTail,
                               on: draft.eqOn(id),
                               selected: false,
                               onTap: null,
@@ -376,7 +383,7 @@ class _OnPedal extends StatelessWidget {
                           : _ChainChip(
                               name: b < blockNames.length
                                   ? blockNames[b]
-                                  : 'Block $b',
+                                  : context.l10n.blockN(n: b),
                               model: b < blockNames.length
                                   ? workspace.modelLabel(
                                       blockNames[b],
@@ -461,7 +468,7 @@ class _PresetButton extends StatelessWidget {
                           ? '${slotName(id)}  ★ ${meta.rating}'
                           : slotName(id),
                       semanticsLabel: meta.rating > 0
-                          ? '${slotName(id)}, ${meta.rating} of 5 stars'
+                          ? '${slotName(id)}, ${context.l10n.starsOfFive(stars: meta.rating)}'
                           : null,
                       maxLines: 1,
                       style: theme.textTheme.labelLarge?.copyWith(
@@ -503,7 +510,7 @@ class _SetlistMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final PresetDetails details = workspace.details;
     return PopupMenuButton<int>(
-      tooltip: 'Setlist',
+      tooltip: context.l10n.setlistTooltip,
       icon: Icon(
         Icons.queue_music,
         color: workspace.activeSetlist == null
@@ -522,7 +529,7 @@ class _SetlistMenu extends StatelessWidget {
         CheckedPopupMenuItem<int>(
           value: _none,
           checked: workspace.activeSetlist == null,
-          child: const Text('All presets (filter)'),
+          child: Text(context.l10n.allPresetsFilter),
         ),
         for (final (int i, Setlist l) in details.setlists.indexed)
           CheckedPopupMenuItem<int>(
@@ -531,7 +538,10 @@ class _SetlistMenu extends StatelessWidget {
             child: Text(l.name),
           ),
         const PopupMenuDivider(),
-        const PopupMenuItem<int>(value: _edit, child: Text('Edit setlists…')),
+        PopupMenuItem<int>(
+          value: _edit,
+          child: Text(context.l10n.editSetlists),
+        ),
       ],
     );
   }
@@ -559,7 +569,7 @@ class _SetlistView extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.all(16),
         child: Text(
-          '"${setlist.name}" has no songs yet. Add some with Edit setlists….',
+          context.l10n.setlistNoSongs(name: setlist.name),
           style: theme.textTheme.bodyLarge?.copyWith(color: c.onSurfaceVariant),
         ),
       );
@@ -602,7 +612,7 @@ class _SetlistView extends StatelessWidget {
                     title: Text(
                       here
                           ? _presetName(workspace, draft, e.slot)
-                          : '${slotName(e.slot)} is not on this pedal',
+                          : context.l10n.songNotOnPedal(slot: slotName(e.slot)),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.titleLarge,
@@ -631,7 +641,7 @@ class _SetlistView extends StatelessWidget {
                 child: FilledButton.tonalIcon(
                   onPressed: pos > 0 ? () => workspace.playSong(pos - 1) : null,
                   icon: const Icon(Icons.skip_previous),
-                  label: const Text('Previous'),
+                  label: Text(context.l10n.previous),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(56),
                   ),
@@ -644,7 +654,7 @@ class _SetlistView extends StatelessWidget {
                       ? () => workspace.playSong(pos + 1)
                       : null,
                   icon: const Icon(Icons.skip_next),
-                  label: const Text('Next'),
+                  label: Text(context.l10n.next),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(56),
                   ),

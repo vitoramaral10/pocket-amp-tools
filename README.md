@@ -232,7 +232,7 @@ This is a community project and the next step depends on owners of the pedal:
 - **Windows and macOS testers, especially with an M-VAVE Pocket AMP.** So far only pedals of other brands have been updated on those systems. Open the app with your pedal connected and [tell us what you see](../../issues/new?template=hardware_report.yml). Detection alone is already useful.
 - **Bug reports** with the log from **⋮ → Settings → Copy for a bug report** ([form](../../issues/new?template=bug_report.yml)).
 - **Questions, tips and other pedals** go to [Discussions](../../discussions).
-- **Code and docs**: see [CONTRIBUTING.md](CONTRIBUTING.md). Translations of this README are welcome.
+- **Code and docs**: see [CONTRIBUTING.md](CONTRIBUTING.md). Translations of this README are welcome. The app itself is being translated, one section at a time, into Portuguese (Brazil) and Spanish; **Settings → Language** changes it, and the system language is the default.
 
 If the app helped you, a ⭐ makes it easier for other Pocket AMP owners to find it.
 

@@ -1,0 +1,8 @@
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-dir: lib/l10n
+# Without a localizations delegate (in tests, say) `AppLocalizations.of`
+# returns null and `context.l10n` falls back to English.
+nullable-getter: true
+use-named-parameters: true

@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../l10n/l10n.dart';
+
 /// Whether writing the editor's presets over what was read from the pedal
 /// asks first (a backup restored over presets the app has not read always
 /// asks), and how large the whole app is drawn.
@@ -51,6 +53,33 @@ abstract final class EditorSettings {
     } on Exception {
       // no file yet: normal size
     }
+  }
+
+  /// The language chosen in Settings: a language code (`en`, `pt`, `es`), or
+  /// null to follow the system.
+  static final ValueNotifier<String?> language = ValueNotifier<String?>(null);
+
+  static const List<String> languages = <String>['en', 'pt', 'es'];
+
+  static Future<void> loadLanguage() async {
+    try {
+      final Object? j = jsonDecode(
+        await (await _file('language.json')).readAsString(),
+      );
+      if (j is Map<String, Object?> && languages.contains(j['language'])) {
+        language.value = j['language']! as String;
+      }
+    } on Exception {
+      // no file yet: follow the system
+    }
+  }
+
+  /// Applies [code] at once (null follows the system), then saves it.
+  static Future<void> setLanguage(String? code) async {
+    language.value = code;
+    final File f = await _file('language.json');
+    await f.parent.create(recursive: true);
+    await f.writeAsString(jsonEncode(<String, Object?>{'language': ?code}));
   }
 
   /// Applies [z] at once, then saves it.
@@ -159,7 +188,7 @@ class _ZoomSettingsCardState extends State<ZoomSettingsCard> {
     } on Exception catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not save the setting: $e')),
+          SnackBar(content: Text(context.l10n.settingSaveFailed(error: '$e'))),
         );
       }
     }
@@ -185,15 +214,17 @@ class _ZoomSettingsCardState extends State<ZoomSettingsCard> {
                     const Icon(Icons.zoom_in),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text('Zoom', style: theme.textTheme.titleMedium),
+                      child: Text(
+                        context.l10n.zoomTitle,
+                        style: theme.textTheme.titleMedium,
+                      ),
                     ),
                     Text(percent, style: theme.textTheme.titleMedium),
                   ],
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Draws text and graphics larger, to read the screen from a '
-                  'distance.',
+                  context.l10n.zoomHelp,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -245,7 +276,7 @@ class _EditorSettingsCardState extends State<EditorSettingsCard> {
       if (mounted) {
         setState(() => _confirm = !v);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not save the setting: $e')),
+          SnackBar(content: Text(context.l10n.settingSaveFailed(error: '$e'))),
         );
       }
     }
@@ -265,7 +296,10 @@ class _EditorSettingsCardState extends State<EditorSettingsCard> {
               children: <Widget>[
                 const Icon(Icons.tune),
                 const SizedBox(width: 12),
-                Text('Preset editor', style: theme.textTheme.titleMedium),
+                Text(
+                  context.l10n.editorSettingsTitle,
+                  style: theme.textTheme.titleMedium,
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -273,14 +307,87 @@ class _EditorSettingsCardState extends State<EditorSettingsCard> {
               contentPadding: EdgeInsets.zero,
               value: _confirm ?? true,
               onChanged: _confirm == null ? null : _set,
-              title: const Text('Ask before writing to the pedal'),
-              subtitle: const Text(
-                'Off: Write to pedal and Ctrl+S write your edits at once. '
-                'Restoring a backup over presets not read from the pedal '
-                'always asks.',
-              ),
+              title: Text(context.l10n.confirmWriteTitle),
+              subtitle: Text(context.l10n.confirmWriteHelp),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The language of the app: the system's, or one of those it is translated to.
+class LanguageSettingsCard extends StatelessWidget {
+  const LanguageSettingsCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final AppLocalizations t = context.l10n;
+    return Card.outlined(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: ValueListenableBuilder<String?>(
+          valueListenable: EditorSettings.language,
+          builder: (BuildContext context, String? code, _) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  const Icon(Icons.language),
+                  const SizedBox(width: 12),
+                  Text(t.languageTitle, style: theme.textTheme.titleMedium),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                t.languageHelp,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 12),
+              DropdownMenu<String?>(
+                key: ValueKey<String?>(code),
+                initialSelection: code,
+                expandedInsets: EdgeInsets.zero,
+                requestFocusOnTap: false,
+                dropdownMenuEntries: <DropdownMenuEntry<String?>>[
+                  DropdownMenuEntry<String?>(
+                    value: null,
+                    label: t.languageSystem,
+                  ),
+                  DropdownMenuEntry<String?>(
+                    value: 'en',
+                    label: t.languageEnglish,
+                  ),
+                  DropdownMenuEntry<String?>(
+                    value: 'pt',
+                    label: t.languagePortuguese,
+                  ),
+                  DropdownMenuEntry<String?>(
+                    value: 'es',
+                    label: t.languageSpanish,
+                  ),
+                ],
+                onSelected: (String? v) async {
+                  try {
+                    await EditorSettings.setLanguage(v);
+                  } on Exception catch (e) {
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(t.settingSaveFailed(error: '$e')),
+                        ),
+                      );
+                    }
+                  }
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

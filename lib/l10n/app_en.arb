@@ -1,0 +1,156 @@
+{
+  "@@locale": "en",
+  "sectionPresets": "Presets",
+  "sectionLibrary": "Library",
+  "sectionFirmware": "Firmware",
+  "sectionBackups": "Backups",
+  "sectionLive": "Live",
+  "settingsTitle": "Settings",
+  "settingSaveFailed": "Could not save the setting: {error}",
+  "@settingSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "zoomTitle": "Zoom",
+  "zoomHelp": "Draws text and graphics larger, to read the screen from a distance.",
+  "editorSettingsTitle": "Preset editor",
+  "confirmWriteTitle": "Ask before writing to the pedal",
+  "confirmWriteHelp": "Off: Write to pedal and Ctrl+S write your edits at once. Restoring a backup over presets not read from the pedal always asks.",
+  "languageTitle": "Language",
+  "languageHelp": "Applies at once. Some texts, such as error messages and the bug report, are not translated yet.",
+  "languageSystem": "Same as the system",
+  "languageEnglish": "English",
+  "languagePortuguese": "Portuguese (Brazil)",
+  "liveEmptyTitle": "Play your presets",
+  "liveEmptyConnected": "Read the presets from the pedal to switch between them here with large buttons.",
+  "liveEmptyDisconnected": "Connect the pedal and read its presets to switch between them here with large buttons.",
+  "readPresetsFromPedal": "Read presets from the pedal",
+  "noPresetMatchesFilter": "No preset matches the filter.",
+  "removeLabel": "Remove {label}",
+  "@removeLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "minStars": "{stars}+ stars",
+  "@minStars": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "removeRating": "Remove the rating",
+  "presetCount": "{count, plural, =1{1 preset} other{{count} presets}}",
+  "@presetCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "presetCountFiltered": "{shown} of {total} presets",
+  "@presetCountFiltered": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "clearFilter": "Clear the filter",
+  "smallerButtons": "Smaller buttons",
+  "largerButtons": "Larger buttons",
+  "starsOfFive": "{stars} of 5 stars",
+  "@starsOfFive": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "edit": "Edit",
+  "eqHead": "Head",
+  "eqTail": "Tail",
+  "blockN": "Block {n}",
+  "@blockN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setlistTooltip": "Setlist",
+  "allPresetsFilter": "All presets (filter)",
+  "editSetlists": "Edit setlists…",
+  "setlistNoSongs": "\"{name}\" has no songs yet. Add some with Edit setlists….",
+  "@setlistNoSongs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "songNotOnPedal": "{slot} is not on this pedal",
+  "@songNotOnPedal": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "previous": "Previous",
+  "next": "Next",
+  "setlistsTitle": "Setlists",
+  "done": "Done",
+  "noSetlistsYet": "No setlists yet.",
+  "newSetlist": "New setlist",
+  "removeSetlist": "Remove this setlist",
+  "setlistDefaultName": "Setlist {n}",
+  "@setlistDefaultName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nameLabel": "Name",
+  "addPresetsHint": "Add the presets in the order you play them.",
+  "noteHint": "Note (key, tempo, cue…)",
+  "removeFromSetlist": "Remove from the setlist",
+  "presetNumber": "Preset number",
+  "rangeHint": "1 to {count}",
+  "@rangeHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rangeError": "From 1 to {count}",
+  "@rangeError": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "add": "Add",
+  "addOpenPreset": "Add the open preset ({slot})",
+  "@addOpenPreset": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "setlistPointsToSlot": "A song points to a slot, not to a sound: if the slot is written again, the song plays the new one.",
+  "languageSpanish": "Español"
+}
