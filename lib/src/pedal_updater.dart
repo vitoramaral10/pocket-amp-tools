@@ -8,6 +8,9 @@ import 'dart:async';
 import 'dart:collection';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart' show Locale;
+
+import '../l10n/l10n.dart';
 import 'firmware_package.dart';
 import 'presets/preset_backup.dart';
 import 'presets/preset_session.dart';
@@ -205,7 +208,14 @@ class PedalUpdater {
     this.timings = const UpdateTimings(),
     this.trustedLoaders = const <String>{knownLoaderSha256},
     void Function(String line)? log,
+    this.texts,
   }) : _log = log ?? ((String _) {});
+
+  /// The language of the messages for the user; English when null.
+  final AppLocalizations Function()? texts;
+
+  AppLocalizations get _l =>
+      texts?.call() ?? lookupAppLocalizations(const Locale('en'));
 
   final MidiBackend backend;
   final UpdateTimings timings;
@@ -353,24 +363,18 @@ class PedalUpdater {
   /// Reasons the update must not start, or empty when it may.
   List<String> blockers(FirmwarePackage pkg, DetectedPedal pedal) {
     return <String>[
-      if (pedal.port.bluetooth)
-        'The pedal is connected over Bluetooth. Firmware updates need the '
-            'USB cable.',
+      if (pedal.port.bluetooth) _l.updBlockBluetooth,
       if (!pkg.isSupportedProduct)
-        'This package is for "${reportedFamilyOf(pkg.product)}", which this tool does not support.',
-      if (!trustedLoaders.contains(pkg.loaderSha256))
-        'The package carries an unknown update loader; refusing to use it.',
+        _l.updBlockUnsupported(family: reportedFamilyOf(pkg.product)),
+      if (!trustedLoaders.contains(pkg.loaderSha256)) _l.updBlockLoader,
       if (pedal.presetsOnly)
-        '"${pedal.family}" is not on the list of pedals confirmed to be a '
-            'Pocket AMP. Its presets can be used, but its firmware is not '
-            'updated: a different pedal on the same chip would be bricked.'
+        _l.updBlockPresetsOnly(family: pedal.family)
       else if (pedal.family != pkg.productFamily)
-        'The pedal is a "${pedal.family}" but the package is for "${pkg.productFamily}".',
+        _l.updBlockFamily(pedal: pedal.family, package: pkg.productFamily),
       // Measured on a Pocket AMP 1.05: after reading the package it stops
       // asking for data instead of installing the version it already runs.
       if (!pedal.inLoader && pedal.identity == pkg.product)
-        'The pedal already runs version ${pkg.version}. It does not reinstall '
-            'the version it already has.',
+        _l.updBlockSameVersion(version: pkg.version),
     ];
   }
 
@@ -405,10 +409,7 @@ class PedalUpdater {
     // With two pedals plugged in, port ids can move to the other one while
     // this one reboots (Windows numbers them by position): refuse.
     if (otherPedals.isNotEmpty) {
-      throw const UpdateException(
-        'Another pedal is connected. Unplug it and keep only the pedal to '
-        'update.',
-      );
+      throw UpdateException(_l.updAnotherPedal);
     }
     OtaLink link = OtaLink(await backend.open(pedal.port));
     try {
@@ -416,9 +417,10 @@ class PedalUpdater {
       // Exactly the pedal the user confirmed, not just one of its family.
       if (name != pedal.identity) {
         throw UpdateException(
-          'The pedal did not confirm its identity (expected '
-          '"${pedal.identity}", got ${name == null ? 'nothing' : '"$name"'}). '
-          'Click Detect again.',
+          _l.updIdentityNotConfirmed(
+            expected: pedal.identity,
+            got: name == null ? _l.updNothing : '"$name"',
+          ),
         );
       }
       _log('Pedal "$name" -> package "${pkg.product}" (sha256 ${pkg.sha256})');
@@ -472,8 +474,7 @@ class PedalUpdater {
       _log('Pedal is back as "$result"');
       if (result != pkg.product) {
         throw UpdateException(
-          'The pedal restarted as "$result", not "${pkg.product}". '
-          'The new firmware may not have been accepted; try the update again.',
+          _l.updWrongResult(result: result, expected: pkg.product),
         );
       }
       onProgress(const UpdateProgress(UpdatePhase.done, 1));
@@ -504,10 +505,7 @@ class PedalUpdater {
       }
       await Future<void>.delayed(timings.rescanEvery);
     }
-    throw const UpdateException(
-      'The pedal did not come back. Do not unplug it: reconnect it, open this '
-      'app again and run the update once more; it resumes from update mode.',
-    );
+    throw UpdateException(_l.updDidNotReturn);
   }
 
   Future<void> _serve(
@@ -541,8 +539,7 @@ class PedalUpdater {
         );
         throw UpdateException(
           phase == UpdatePhase.loader && total < 64 * 1024
-              ? 'The pedal stopped after reading the start of the update and '
-                    'did not accept it. Its firmware was not changed.'
+              ? _l.updStoppedAfterStart
               : '${phase.name}: the pedal stopped asking for data.',
         );
       }

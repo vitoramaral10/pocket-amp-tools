@@ -1847,4 +1847,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String updateCardHelp({required String version}) {
     return 'You have version $version. Once a day the app asks GitHub which version is the latest; nothing about you is sent.';
   }
+
+  @override
+  String get updBlockBluetooth =>
+      'The pedal is connected over Bluetooth. Firmware updates need the USB cable.';
+
+  @override
+  String updBlockUnsupported({required String family}) {
+    return 'This package is for \"$family\", which this tool does not support.';
+  }
+
+  @override
+  String get updBlockLoader =>
+      'The package carries an unknown update loader; refusing to use it.';
+
+  @override
+  String updBlockPresetsOnly({required String family}) {
+    return '\"$family\" is not on the list of pedals confirmed to be a Pocket AMP. Its presets can be used, but its firmware is not updated: a different pedal on the same chip would be bricked.';
+  }
+
+  @override
+  String updBlockFamily({required String pedal, required String package}) {
+    return 'The pedal is a \"$pedal\" but the package is for \"$package\".';
+  }
+
+  @override
+  String updBlockSameVersion({required String version}) {
+    return 'The pedal already runs version $version. It does not reinstall the version it already has.';
+  }
+
+  @override
+  String get updAnotherPedal =>
+      'Another pedal is connected. Unplug it and keep only the pedal to update.';
+
+  @override
+  String updIdentityNotConfirmed({
+    required String expected,
+    required String got,
+  }) {
+    return 'The pedal did not confirm its identity (expected \"$expected\", got $got). Click Detect again.';
+  }
+
+  @override
+  String get updNothing => 'nothing';
+
+  @override
+  String updWrongResult({required String result, required String expected}) {
+    return 'The pedal restarted as \"$result\", not \"$expected\". The new firmware may not have been accepted; try the update again.';
+  }
+
+  @override
+  String get updDidNotReturn =>
+      'The pedal did not come back. Do not unplug it: reconnect it, open this app again and run the update once more; it resumes from update mode.';
+
+  @override
+  String get updStoppedAfterStart =>
+      'The pedal stopped after reading the start of the update and did not accept it. Its firmware was not changed.';
 }

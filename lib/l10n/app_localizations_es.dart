@@ -1859,4 +1859,60 @@ class AppLocalizationsEs extends AppLocalizations {
   String updateCardHelp({required String version}) {
     return 'Tienes la versión $version. Una vez al día la app pregunta a GitHub cuál es la última versión; no se envía nada sobre ti.';
   }
+
+  @override
+  String get updBlockBluetooth =>
+      'El pedal está conectado por Bluetooth. Las actualizaciones de firmware necesitan el cable USB.';
+
+  @override
+  String updBlockUnsupported({required String family}) {
+    return 'Este paquete es para \"$family\", que esta herramienta no admite.';
+  }
+
+  @override
+  String get updBlockLoader =>
+      'El paquete lleva un cargador de actualización desconocido; se rechaza.';
+
+  @override
+  String updBlockPresetsOnly({required String family}) {
+    return '\"$family\" no está en la lista de pedales confirmados como Pocket AMP. Se pueden usar sus presets, pero su firmware no se actualiza: un pedal distinto con el mismo chip quedaría inutilizado.';
+  }
+
+  @override
+  String updBlockFamily({required String pedal, required String package}) {
+    return 'El pedal es un \"$pedal\" pero el paquete es para \"$package\".';
+  }
+
+  @override
+  String updBlockSameVersion({required String version}) {
+    return 'El pedal ya funciona con la versión $version. No reinstala la versión que ya tiene.';
+  }
+
+  @override
+  String get updAnotherPedal =>
+      'Hay otro pedal conectado. Desconéctalo y deja solo el pedal que vas a actualizar.';
+
+  @override
+  String updIdentityNotConfirmed({
+    required String expected,
+    required String got,
+  }) {
+    return 'El pedal no confirmó su identidad (se esperaba \"$expected\", se recibió $got). Pulsa Detectar otra vez.';
+  }
+
+  @override
+  String get updNothing => 'nada';
+
+  @override
+  String updWrongResult({required String result, required String expected}) {
+    return 'El pedal se reinició como \"$result\", no como \"$expected\". Puede que no se aceptara el firmware nuevo; prueba la actualización otra vez.';
+  }
+
+  @override
+  String get updDidNotReturn =>
+      'El pedal no volvió. No lo desconectes: vuelve a conectarlo, abre esta app otra vez y ejecuta la actualización una vez más; se reanuda desde el modo de actualización.';
+
+  @override
+  String get updStoppedAfterStart =>
+      'El pedal se detuvo tras leer el inicio de la actualización y no la aceptó. Su firmware no se cambió.';
 }

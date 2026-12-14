@@ -126,7 +126,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
   void initState() {
     super.initState();
     final MidiBackend backend = widget.backend ?? MidiBackend.forPlatform();
-    _updater = PedalUpdater(backend, log: _addLog);
+    _updater = PedalUpdater(backend, log: _addLog, texts: () => _l);
     _presets = PresetService(backend);
     _lifecycle = AppLifecycleListener(onExitRequested: _onExitRequested);
     _workspace.details.open();

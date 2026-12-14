@@ -1373,5 +1373,68 @@
         "type": "String"
       }
     }
-  }
+  },
+  "updBlockBluetooth": "The pedal is connected over Bluetooth. Firmware updates need the USB cable.",
+  "updBlockUnsupported": "This package is for \"{family}\", which this tool does not support.",
+  "@updBlockUnsupported": {
+    "placeholders": {
+      "family": {
+        "type": "String"
+      }
+    }
+  },
+  "updBlockLoader": "The package carries an unknown update loader; refusing to use it.",
+  "updBlockPresetsOnly": "\"{family}\" is not on the list of pedals confirmed to be a Pocket AMP. Its presets can be used, but its firmware is not updated: a different pedal on the same chip would be bricked.",
+  "@updBlockPresetsOnly": {
+    "placeholders": {
+      "family": {
+        "type": "String"
+      }
+    }
+  },
+  "updBlockFamily": "The pedal is a \"{pedal}\" but the package is for \"{package}\".",
+  "@updBlockFamily": {
+    "placeholders": {
+      "pedal": {
+        "type": "String"
+      },
+      "package": {
+        "type": "String"
+      }
+    }
+  },
+  "updBlockSameVersion": "The pedal already runs version {version}. It does not reinstall the version it already has.",
+  "@updBlockSameVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updAnotherPedal": "Another pedal is connected. Unplug it and keep only the pedal to update.",
+  "updIdentityNotConfirmed": "The pedal did not confirm its identity (expected \"{expected}\", got {got}). Click Detect again.",
+  "@updIdentityNotConfirmed": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      },
+      "got": {
+        "type": "String"
+      }
+    }
+  },
+  "updNothing": "nothing",
+  "updWrongResult": "The pedal restarted as \"{result}\", not \"{expected}\". The new firmware may not have been accepted; try the update again.",
+  "@updWrongResult": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "updDidNotReturn": "The pedal did not come back. Do not unplug it: reconnect it, open this app again and run the update once more; it resumes from update mode.",
+  "updStoppedAfterStart": "The pedal stopped after reading the start of the update and did not accept it. Its firmware was not changed."
 }

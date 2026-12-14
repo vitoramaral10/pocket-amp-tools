@@ -3100,6 +3100,81 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have version {version}. Once a day the app asks GitHub which version is the latest; nothing about you is sent.'**
   String updateCardHelp({required String version});
+
+  /// No description provided for @updBlockBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal is connected over Bluetooth. Firmware updates need the USB cable.'**
+  String get updBlockBluetooth;
+
+  /// No description provided for @updBlockUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This package is for \"{family}\", which this tool does not support.'**
+  String updBlockUnsupported({required String family});
+
+  /// No description provided for @updBlockLoader.
+  ///
+  /// In en, this message translates to:
+  /// **'The package carries an unknown update loader; refusing to use it.'**
+  String get updBlockLoader;
+
+  /// No description provided for @updBlockPresetsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{family}\" is not on the list of pedals confirmed to be a Pocket AMP. Its presets can be used, but its firmware is not updated: a different pedal on the same chip would be bricked.'**
+  String updBlockPresetsOnly({required String family});
+
+  /// No description provided for @updBlockFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal is a \"{pedal}\" but the package is for \"{package}\".'**
+  String updBlockFamily({required String pedal, required String package});
+
+  /// No description provided for @updBlockSameVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal already runs version {version}. It does not reinstall the version it already has.'**
+  String updBlockSameVersion({required String version});
+
+  /// No description provided for @updAnotherPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Another pedal is connected. Unplug it and keep only the pedal to update.'**
+  String get updAnotherPedal;
+
+  /// No description provided for @updIdentityNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal did not confirm its identity (expected \"{expected}\", got {got}). Click Detect again.'**
+  String updIdentityNotConfirmed({
+    required String expected,
+    required String got,
+  });
+
+  /// No description provided for @updNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing'**
+  String get updNothing;
+
+  /// No description provided for @updWrongResult.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal restarted as \"{result}\", not \"{expected}\". The new firmware may not have been accepted; try the update again.'**
+  String updWrongResult({required String result, required String expected});
+
+  /// No description provided for @updDidNotReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal did not come back. Do not unplug it: reconnect it, open this app again and run the update once more; it resumes from update mode.'**
+  String get updDidNotReturn;
+
+  /// No description provided for @updStoppedAfterStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal stopped after reading the start of the update and did not accept it. Its firmware was not changed.'**
+  String get updStoppedAfterStart;
 }
 
 class _AppLocalizationsDelegate
