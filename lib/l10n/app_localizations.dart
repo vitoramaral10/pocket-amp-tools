@@ -1899,6 +1899,865 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mine'**
   String get listMine;
+
+  /// No description provided for @closeTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the app?'**
+  String get closeTheApp;
+
+  /// No description provided for @pedalBeingUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal is being updated'**
+  String get pedalBeingUpdated;
+
+  /// No description provided for @appBusyWithPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is busy with the pedal ({task})'**
+  String appBusyWithPedal({required String task});
+
+  /// No description provided for @closingBrick.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing now can leave the pedal unusable. Wait until the app says it is done.'**
+  String get closingBrick;
+
+  /// No description provided for @closingHalfWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing now can leave a write half done. Wait until the app says it is done.'**
+  String get closingHalfWrite;
+
+  /// No description provided for @closeAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Close anyway'**
+  String get closeAnyway;
+
+  /// No description provided for @keepItOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it open'**
+  String get keepItOpen;
+
+  /// No description provided for @unsavedEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 edited preset is not written or saved. Write it to the pedal, or save it to a file, to keep it.} other{{count} edited presets are not written or saved. Write them to the pedal, or save them to a file, to keep them.}}'**
+  String unsavedEdits({required int count});
+
+  /// No description provided for @discardMyEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard my edits'**
+  String get discardMyEdits;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @sendErrorReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send error reports?'**
+  String get sendErrorReports;
+
+  /// No description provided for @dontSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t send'**
+  String get dontSend;
+
+  /// No description provided for @keepSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep sending'**
+  String get keepSending;
+
+  /// No description provided for @sendReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reports'**
+  String get sendReports;
+
+  /// No description provided for @pedalDisconnectedEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal was disconnected. Edits stay here; connect it again and detect it to go on.'**
+  String get pedalDisconnectedEdits;
+
+  /// No description provided for @readPresetsAgainQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the presets again?'**
+  String get readPresetsAgainQ;
+
+  /// No description provided for @taskReadingPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading presets'**
+  String get taskReadingPresets;
+
+  /// No description provided for @readFromAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from {identity} at {time}'**
+  String readFromAt({required String identity, required String time});
+
+  /// No description provided for @readOldFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Read P01-P79. This firmware has no EQ and cannot read P80, so both are left out; its presets are only shown, not edited. Raw copy kept at {path}.'**
+  String readOldFirmware({required String path});
+
+  /// No description provided for @presetsWrongLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets are not in the Pocket AMP layout ({reason}). Raw copy kept at {path}.'**
+  String presetsWrongLayout({required String reason, required String path});
+
+  /// No description provided for @readAllPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Read all 80 presets and their EQ.'**
+  String get readAllPresets;
+
+  /// No description provided for @openAnotherFileQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Open another file?'**
+  String get openAnotherFileQ;
+
+  /// No description provided for @presetBackupType.
+  ///
+  /// In en, this message translates to:
+  /// **'Preset backup'**
+  String get presetBackupType;
+
+  /// No description provided for @notValidBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid backup: {reason}'**
+  String notValidBackup({required String reason});
+
+  /// No description provided for @useFileDetailsQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the preset details in this file?'**
+  String get useFileDetailsQ;
+
+  /// No description provided for @useFileDetailsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The file also has preset names, descriptions, labels and ratings. Replace the ones in the app with them? This applies to every preset, not only the ones you edit.'**
+  String get useFileDetailsHelp;
+
+  /// No description provided for @keepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get keepMine;
+
+  /// No description provided for @taskSavingFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving a file'**
+  String get taskSavingFile;
+
+  /// No description provided for @notSavedNoFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved (no file chosen).'**
+  String get notSavedNoFile;
+
+  /// No description provided for @savedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as {name}.'**
+  String savedAs({required String name});
+
+  /// No description provided for @savedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}.'**
+  String savedTo({required String path});
+
+  /// No description provided for @taskBackingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up'**
+  String get taskBackingUp;
+
+  /// No description provided for @backupKeptAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup kept at {path}.'**
+  String backupKeptAt({required String path});
+
+  /// No description provided for @taskReadingNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading names'**
+  String get taskReadingNames;
+
+  /// No description provided for @readSlotNames20.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the names of the 20 AMP and 20 CAB slots.'**
+  String get readSlotNames20;
+
+  /// No description provided for @appUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket AMP Tools {version} is out; you have {current}. Get it where you got this one: the releases page, or your package manager.'**
+  String appUpdateAvailable({required String version, required String current});
+
+  /// No description provided for @skipThisVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this version'**
+  String get skipThisVersion;
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @getIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it'**
+  String get getIt;
+
+  /// No description provided for @namCaptureType.
+  ///
+  /// In en, this message translates to:
+  /// **'NAM capture (A2)'**
+  String get namCaptureType;
+
+  /// No description provided for @impulseResponseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Impulse response'**
+  String get impulseResponseType;
+
+  /// No description provided for @addedFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Added 1 file to the library.} other{Added {count} files to the library.}}'**
+  String addedFiles({required int count});
+
+  /// No description provided for @libraryFolderUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The library folder cannot be read: {reason}'**
+  String libraryFolderUnreadable({required String reason});
+
+  /// No description provided for @taskSendingModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending the model'**
+  String get taskSendingModel;
+
+  /// No description provided for @taskSendingIr.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending the IR'**
+  String get taskSendingIr;
+
+  /// No description provided for @storedInSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{file}\" stored in {block} slot {slot} as \"{name}\".'**
+  String storedInSlot({
+    required String file,
+    required String block,
+    required String name,
+    required int slot,
+  });
+
+  /// No description provided for @holdsCabNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{stored} It holds its cabinet, so the CAB block was turned off in {presets}; write the presets to keep it.'**
+  String holdsCabNote({required String stored, required String presets});
+
+  /// No description provided for @openThisBackupQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this backup?'**
+  String get openThisBackupQ;
+
+  /// No description provided for @fromTheEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'the editor'**
+  String get fromTheEditor;
+
+  /// No description provided for @restorePresetsQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore presets?'**
+  String get restorePresetsQ;
+
+  /// No description provided for @writePresetsToPedalQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Write presets to the pedal?'**
+  String get writePresetsToPedalQ;
+
+  /// No description provided for @overwriteOnPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets and EQ that differ from {from} ({identity}, {when}) will be overwritten on the pedal. Presets that already match are left alone.'**
+  String overwriteOnPedal({
+    required String from,
+    required String identity,
+    required String when,
+  });
+
+  /// No description provided for @restoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreAction;
+
+  /// No description provided for @writeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get writeAction;
+
+  /// No description provided for @taskRestoringPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring presets'**
+  String get taskRestoringPresets;
+
+  /// No description provided for @eqKeptNote.
+  ///
+  /// In en, this message translates to:
+  /// **' The EQ of {presets} was left as on the pedal: it is stored in a form this app cannot write.'**
+  String eqKeptNote({required String presets});
+
+  /// No description provided for @nothingToWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to write: the pedal already matches.'**
+  String get nothingToWrite;
+
+  /// No description provided for @writtenChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Written and checked: {diff}.'**
+  String writtenChecked({required String diff});
+
+  /// No description provided for @restoreOldFirmwareQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore presets from older firmware?'**
+  String get restoreOldFirmwareQ;
+
+  /// No description provided for @restoreOldHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'P01 to P79 that differ from {from} ({identity}) will be overwritten on the pedal. P80 could not be read on that firmware and its EQ did not exist, so P80 and the EQ of every preset stay as they are.'**
+  String restoreOldHelp({required String from, required String identity});
+
+  /// No description provided for @couldNotReadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read {name}: {reason}'**
+  String couldNotReadFile({required String name, required String reason});
+
+  /// No description provided for @detectPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect pedal'**
+  String get detectPedal;
+
+  /// No description provided for @detectAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect again'**
+  String get detectAgain;
+
+  /// No description provided for @lookingForPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the pedal…'**
+  String get lookingForPedal;
+
+  /// No description provided for @noPedalConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'No pedal connected'**
+  String get noPedalConnected;
+
+  /// No description provided for @connectItHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect it by USB (or pair it by Bluetooth) and close other MIDI apps'**
+  String get connectItHint;
+
+  /// No description provided for @bluetoothNoUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth · no firmware updates'**
+  String get bluetoothNoUpdates;
+
+  /// No description provided for @firmwarePresetsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware {version} · presets only'**
+  String firmwarePresetsOnly({required String version});
+
+  /// No description provided for @inUpdateMode.
+  ///
+  /// In en, this message translates to:
+  /// **'In update mode'**
+  String get inUpdateMode;
+
+  /// No description provided for @firmwareVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware {version}'**
+  String firmwareVersion({required String version});
+
+  /// No description provided for @hideAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the assistant'**
+  String get hideAssistant;
+
+  /// No description provided for @assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get assistant;
+
+  /// No description provided for @pairOverBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair over Bluetooth'**
+  String get pairOverBluetooth;
+
+  /// No description provided for @syncDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync devices'**
+  String get syncDevices;
+
+  /// No description provided for @errorReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Error reports'**
+  String get errorReports;
+
+  /// No description provided for @aboutLegalese.
+  ///
+  /// In en, this message translates to:
+  /// **'Community tool, not affiliated with M-VAVE.\nGPL-3.0. Update protocol from M-VAVE\'s FM1 Open project.'**
+  String get aboutLegalese;
+
+  /// No description provided for @restoreBeforeUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore my presets from before the update'**
+  String get restoreBeforeUpdate;
+
+  /// No description provided for @fromBackupBeforeUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'the backup taken before the update'**
+  String get fromBackupBeforeUpdate;
+
+  /// No description provided for @fromRawBeforeUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'the raw copy taken before the update'**
+  String get fromRawBeforeUpdate;
+
+  /// No description provided for @checkingNewerFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for a newer firmware…'**
+  String get checkingNewerFirmware;
+
+  /// No description provided for @taskEllipsis.
+  ///
+  /// In en, this message translates to:
+  /// **'{task}…'**
+  String taskEllipsis({required String task});
+
+  /// No description provided for @resumeUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume update'**
+  String get resumeUpdate;
+
+  /// No description provided for @updateFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Update firmware'**
+  String get updateFirmware;
+
+  /// No description provided for @firmwareFileStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware file'**
+  String get firmwareFileStep;
+
+  /// No description provided for @rowProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get rowProduct;
+
+  /// No description provided for @rowVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get rowVersion;
+
+  /// No description provided for @rowSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get rowSource;
+
+  /// No description provided for @rowPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Package'**
+  String get rowPackage;
+
+  /// No description provided for @notKnownOfficialPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'not a known official package'**
+  String get notKnownOfficialPackage;
+
+  /// No description provided for @rowLoader.
+  ///
+  /// In en, this message translates to:
+  /// **'Loader'**
+  String get rowLoader;
+
+  /// No description provided for @loaderKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'known, verified'**
+  String get loaderKnown;
+
+  /// No description provided for @loaderUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'UNKNOWN (refused)'**
+  String get loaderUnknown;
+
+  /// No description provided for @notValidPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid package: {reason}'**
+  String notValidPackage({required String reason});
+
+  /// No description provided for @useOfficialFwsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the official .fwsc file from M-VAVE. Download it here or open one you already have.'**
+  String get useOfficialFwsc;
+
+  /// No description provided for @downloadFromMvave.
+  ///
+  /// In en, this message translates to:
+  /// **'Download from M-VAVE'**
+  String get downloadFromMvave;
+
+  /// No description provided for @openFwsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Open .fwsc file…'**
+  String get openFwsc;
+
+  /// No description provided for @pedalStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Pedal'**
+  String get pedalStep;
+
+  /// No description provided for @rowModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get rowModel;
+
+  /// No description provided for @rowInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get rowInstalled;
+
+  /// No description provided for @notKnownOverBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'not known over Bluetooth'**
+  String get notKnownOverBluetooth;
+
+  /// No description provided for @updateModeLower.
+  ///
+  /// In en, this message translates to:
+  /// **'update mode'**
+  String get updateModeLower;
+
+  /// No description provided for @rowPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get rowPort;
+
+  /// No description provided for @waitingInUpdateMode.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal is waiting in update mode, probably from an interrupted update. Updating again will finish the job.'**
+  String get waitingInUpdateMode;
+
+  /// No description provided for @noPocketAmpFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Pocket AMP found. Connect it with a USB data cable, turn it on, close the M-VAVE app and try again.'**
+  String get noPocketAmpFound;
+
+  /// No description provided for @connectByUsbHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the pedal by USB, turn it on and close any other app that uses MIDI.'**
+  String get connectByUsbHint;
+
+  /// No description provided for @warnBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'A firmware update can overwrite some presets and their EQ. When it can read them, the app backs up all 80 first and offers to restore them when it is done.'**
+  String get warnBackup;
+
+  /// No description provided for @warnCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge the battery and use a reliable USB data cable.'**
+  String get warnCharge;
+
+  /// No description provided for @warnDontUnplug.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not unplug, turn off or let the computer sleep until the app says it is done (about 2 minutes).'**
+  String get warnDontUnplug;
+
+  /// No description provided for @warnOwnRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at your own risk. This is a community tool, not affiliated with M-VAVE.'**
+  String get warnOwnRisk;
+
+  /// No description provided for @beforeYouUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you update'**
+  String get beforeYouUpdate;
+
+  /// No description provided for @pedalUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pedal is up to date'**
+  String get pedalUpToDate;
+
+  /// No description provided for @runsLatestOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'It runs {version}, the latest firmware from M-VAVE.'**
+  String runsLatestOfficial({required String version});
+
+  /// No description provided for @runsFileVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'It runs {version}, the version in this file.'**
+  String runsFileVersion({required String version});
+
+  /// No description provided for @alreadyOnVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Already on this version'**
+  String get alreadyOnVersion;
+
+  /// No description provided for @updateReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Update ready'**
+  String get updateReady;
+
+  /// No description provided for @fromVersionToVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'From version {from} to {to}'**
+  String fromVersionToVersion({required String from, required String to});
+
+  /// No description provided for @phaseBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up your presets'**
+  String get phaseBackup;
+
+  /// No description provided for @phasePreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the pedal'**
+  String get phasePreparing;
+
+  /// No description provided for @phaseLoader.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending the update loader'**
+  String get phaseLoader;
+
+  /// No description provided for @phaseWaitingLoader.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for update mode'**
+  String get phaseWaitingLoader;
+
+  /// No description provided for @phaseFlash.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing the firmware'**
+  String get phaseFlash;
+
+  /// No description provided for @phaseRebooting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the pedal to restart'**
+  String get phaseRebooting;
+
+  /// No description provided for @updating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating…'**
+  String get updating;
+
+  /// No description provided for @doNotUnplug.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not unplug or turn off the pedal.'**
+  String get doNotUnplug;
+
+  /// No description provided for @updateFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Update finished'**
+  String get updateFinished;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Update failed'**
+  String get updateFailed;
+
+  /// No description provided for @dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismiss;
+
+  /// No description provided for @writeNewFirmwareQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Write new firmware?'**
+  String get writeNewFirmwareQ;
+
+  /// No description provided for @interruptedUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'An interrupted update can leave the pedal unusable. Keep it connected and powered until the app says it is done.'**
+  String get interruptedUpdate;
+
+  /// No description provided for @rebrandWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a {rebrand}, sold as a rebranded {family}. This writes the {family} firmware: afterwards the pedal reports itself as a {family}, and this app cannot put the {rebrand} firmware back. {evidence} If its hardware differs, the pedal may stop working.'**
+  String rebrandWarning({
+    required String rebrand,
+    required String family,
+    required String evidence,
+  });
+
+  /// No description provided for @noUnitUpdatedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No unit has been updated this way yet.'**
+  String get noUnitUpdatedYet;
+
+  /// No description provided for @turnRebrandInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn my {rebrand} into a {family}. I accept it may brick the pedal.'**
+  String turnRebrandInto({required String rebrand, required String family});
+
+  /// No description provided for @unknownPackageWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a firmware package this app knows. It may be a newer official release, or a modified file: only the update loader inside it was checked. Write it only if it came from M-VAVE\'s own site.'**
+  String get unknownPackageWarning;
+
+  /// No description provided for @iTrustFile.
+  ///
+  /// In en, this message translates to:
+  /// **'I trust where this file came from.'**
+  String get iTrustFile;
+
+  /// No description provided for @iBackedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'I backed up my presets and accept the risk.'**
+  String get iBackedUp;
+
+  /// No description provided for @updateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateAction;
+
+  /// No description provided for @presetsPartBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets can only be backed up in part'**
+  String get presetsPartBackup;
+
+  /// No description provided for @presetsNoBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets cannot be backed up'**
+  String get presetsNoBackup;
+
+  /// No description provided for @oldLayoutBackupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This firmware keeps presets in an older layout. A raw copy was saved to:\n{path}\n\nAfter the update, P01 to P79 can be restored from it. P80 cannot be read on this firmware and will be lost.\n\nNothing has been written to the pedal yet.'**
+  String oldLayoutBackupHelp({required String path});
+
+  /// No description provided for @otherLayoutBackupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This pedal\'s presets are not in the Pocket AMP layout, so they cannot be restored on the new firmware. A raw copy was saved to:\n{path}\n\nNothing has been written to the pedal yet. If you continue, its current presets may be lost for good.'**
+  String otherLayoutBackupHelp({required String path});
+
+  /// No description provided for @updateWithoutBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Update without a backup'**
+  String get updateWithoutBackup;
 }
 
 class _AppLocalizationsDelegate

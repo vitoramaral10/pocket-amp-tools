@@ -1127,4 +1127,539 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get listMine => 'Míos';
+
+  @override
+  String get closeTheApp => '¿Cerrar la app?';
+
+  @override
+  String get pedalBeingUpdated => 'El pedal se está actualizando';
+
+  @override
+  String appBusyWithPedal({required String task}) {
+    return 'La app está ocupada con el pedal ($task)';
+  }
+
+  @override
+  String get closingBrick =>
+      'Cerrar ahora puede dejar el pedal inservible. Espera a que la app avise de que ha terminado.';
+
+  @override
+  String get closingHalfWrite =>
+      'Cerrar ahora puede dejar una escritura a medias. Espera a que la app avise de que ha terminado.';
+
+  @override
+  String get closeAnyway => 'Cerrar de todos modos';
+
+  @override
+  String get keepItOpen => 'Mantenerla abierta';
+
+  @override
+  String unsavedEdits({required int count}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count presets editados no se han escrito ni guardado. Escríbelos en el pedal, o guárdalos en un archivo, para conservarlos.',
+      one: '1 preset editado no se ha escrito ni guardado. Escríbelo en el pedal, o guárdalo en un archivo, para conservarlo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discardMyEdits => 'Descartar mis ediciones';
+
+  @override
+  String get keepEditing => 'Seguir editando';
+
+  @override
+  String get sendErrorReports => '¿Enviar informes de errores?';
+
+  @override
+  String get dontSend => 'No enviar';
+
+  @override
+  String get keepSending => 'Seguir enviando';
+
+  @override
+  String get sendReports => 'Enviar informes';
+
+  @override
+  String get pedalDisconnectedEdits =>
+      'Se desconectó el pedal. Las ediciones se quedan aquí; conéctalo otra vez y detéctalo para seguir.';
+
+  @override
+  String get readPresetsAgainQ => '¿Volver a leer los presets?';
+
+  @override
+  String get taskReadingPresets => 'Leyendo los presets';
+
+  @override
+  String readFromAt({required String identity, required String time}) {
+    return 'Leído de $identity a las $time';
+  }
+
+  @override
+  String readOldFirmware({required String path}) {
+    return 'Leídos P01-P79. Este firmware no tiene EQ y no puede leer P80, así que ambos se dejan fuera; sus presets solo se muestran, no se editan. Copia en bruto guardada en $path.';
+  }
+
+  @override
+  String presetsWrongLayout({required String reason, required String path}) {
+    return 'Los presets no están en el formato del Pocket AMP ($reason). Copia en bruto guardada en $path.';
+  }
+
+  @override
+  String get readAllPresets => 'Leídos los 80 presets y su EQ.';
+
+  @override
+  String get openAnotherFileQ => '¿Abrir otro archivo?';
+
+  @override
+  String get presetBackupType => 'Copia de presets';
+
+  @override
+  String notValidBackup({required String reason}) {
+    return 'Copia no válida: $reason';
+  }
+
+  @override
+  String get useFileDetailsQ =>
+      '¿Usar los detalles de los presets de este archivo?';
+
+  @override
+  String get useFileDetailsHelp =>
+      'El archivo también tiene nombres, descripciones, etiquetas y valoraciones de los presets. ¿Reemplazar los de la app por ellos? Se aplica a todos los presets, no solo a los que editas.';
+
+  @override
+  String get keepMine => 'Conservar los míos';
+
+  @override
+  String get taskSavingFile => 'Guardando un archivo';
+
+  @override
+  String get notSavedNoFile => 'No se guardó (no se eligió archivo).';
+
+  @override
+  String savedAs({required String name}) {
+    return 'Guardado como $name.';
+  }
+
+  @override
+  String savedTo({required String path}) {
+    return 'Guardado en $path.';
+  }
+
+  @override
+  String get taskBackingUp => 'Haciendo copia';
+
+  @override
+  String backupKeptAt({required String path}) {
+    return 'Copia guardada en $path.';
+  }
+
+  @override
+  String get taskReadingNames => 'Leyendo los nombres';
+
+  @override
+  String get readSlotNames20 =>
+      'Leídos los nombres de los 20 slots de AMP y los 20 de CAB.';
+
+  @override
+  String appUpdateAvailable({
+    required String version,
+    required String current,
+  }) {
+    return 'Ya salió Pocket AMP Tools $version; tienes la $current. Descárgala de donde bajaste esta: la página de releases o tu gestor de paquetes.';
+  }
+
+  @override
+  String get skipThisVersion => 'Omitir esta versión';
+
+  @override
+  String get later => 'Más tarde';
+
+  @override
+  String get getIt => 'Obtenerla';
+
+  @override
+  String get namCaptureType => 'Captura NAM (A2)';
+
+  @override
+  String get impulseResponseType => 'Respuesta al impulso';
+
+  @override
+  String addedFiles({required int count}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count archivos añadidos a la biblioteca.',
+      one: '1 archivo añadido a la biblioteca.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryFolderUnreadable({required String reason}) {
+    return 'No se puede leer la carpeta de la biblioteca: $reason';
+  }
+
+  @override
+  String get taskSendingModel => 'Enviando el modelo';
+
+  @override
+  String get taskSendingIr => 'Enviando la IR';
+
+  @override
+  String storedInSlot({
+    required String file,
+    required String block,
+    required String name,
+    required int slot,
+  }) {
+    return '\"$file\" guardado en el slot $slot de $block como \"$name\".';
+  }
+
+  @override
+  String holdsCabNote({required String stored, required String presets}) {
+    return '$stored Incluye su pantalla, así que el bloque CAB se apagó en $presets; escribe los presets para conservarlo.';
+  }
+
+  @override
+  String get openThisBackupQ => '¿Abrir esta copia?';
+
+  @override
+  String get fromTheEditor => 'el editor';
+
+  @override
+  String get restorePresetsQ => '¿Restaurar los presets?';
+
+  @override
+  String get writePresetsToPedalQ => '¿Escribir los presets en el pedal?';
+
+  @override
+  String overwriteOnPedal({
+    required String from,
+    required String identity,
+    required String when,
+  }) {
+    return 'Los presets y el EQ que difieran de $from ($identity, $when) se sobrescribirán en el pedal. Los presets que ya coinciden se dejan como están.';
+  }
+
+  @override
+  String get restoreAction => 'Restaurar';
+
+  @override
+  String get writeAction => 'Escribir';
+
+  @override
+  String get taskRestoringPresets => 'Restaurando los presets';
+
+  @override
+  String eqKeptNote({required String presets}) {
+    return ' El EQ de $presets se dejó como está en el pedal: está guardado de una forma que esta app no puede escribir.';
+  }
+
+  @override
+  String get nothingToWrite => 'Nada que escribir: el pedal ya coincide.';
+
+  @override
+  String writtenChecked({required String diff}) {
+    return 'Escrito y comprobado: $diff.';
+  }
+
+  @override
+  String get restoreOldFirmwareQ =>
+      '¿Restaurar presets de un firmware antiguo?';
+
+  @override
+  String restoreOldHelp({required String from, required String identity}) {
+    return 'Los P01 a P79 que difieran de $from ($identity) se sobrescribirán en el pedal. P80 no se pudo leer en ese firmware y el EQ no existía, así que P80 y el EQ de todos los presets se quedan como están.';
+  }
+
+  @override
+  String couldNotReadFile({required String name, required String reason}) {
+    return 'No se pudo leer $name: $reason';
+  }
+
+  @override
+  String get detectPedal => 'Detectar pedal';
+
+  @override
+  String get detectAgain => 'Detectar otra vez';
+
+  @override
+  String get lookingForPedal => 'Buscando el pedal…';
+
+  @override
+  String get noPedalConnected => 'Ningún pedal conectado';
+
+  @override
+  String get connectItHint =>
+      'Conéctalo por USB (o empárejalo por Bluetooth) y cierra otras apps de MIDI';
+
+  @override
+  String get bluetoothNoUpdates =>
+      'Bluetooth · sin actualizaciones de firmware';
+
+  @override
+  String firmwarePresetsOnly({required String version}) {
+    return 'Firmware $version · solo presets';
+  }
+
+  @override
+  String get inUpdateMode => 'En modo de actualización';
+
+  @override
+  String firmwareVersion({required String version}) {
+    return 'Firmware $version';
+  }
+
+  @override
+  String get hideAssistant => 'Ocultar el asistente';
+
+  @override
+  String get assistant => 'Asistente';
+
+  @override
+  String get pairOverBluetooth => 'Emparejar por Bluetooth';
+
+  @override
+  String get syncDevices => 'Sincronizar dispositivos';
+
+  @override
+  String get errorReports => 'Informes de errores';
+
+  @override
+  String get aboutLegalese =>
+      'Herramienta de la comunidad, sin relación con M-VAVE.\nGPL-3.0. Protocolo de actualización del proyecto FM1 Open de M-VAVE.';
+
+  @override
+  String get restoreBeforeUpdate =>
+      'Restaurar mis presets de antes de la actualización';
+
+  @override
+  String get fromBackupBeforeUpdate =>
+      'la copia hecha antes de la actualización';
+
+  @override
+  String get fromRawBeforeUpdate =>
+      'la copia en bruto hecha antes de la actualización';
+
+  @override
+  String get checkingNewerFirmware => 'Buscando un firmware más reciente…';
+
+  @override
+  String taskEllipsis({required String task}) {
+    return '$task…';
+  }
+
+  @override
+  String get resumeUpdate => 'Reanudar la actualización';
+
+  @override
+  String get updateFirmware => 'Actualizar el firmware';
+
+  @override
+  String get firmwareFileStep => 'Archivo de firmware';
+
+  @override
+  String get rowProduct => 'Producto';
+
+  @override
+  String get rowVersion => 'Versión';
+
+  @override
+  String get rowSource => 'Origen';
+
+  @override
+  String get rowPackage => 'Paquete';
+
+  @override
+  String get notKnownOfficialPackage => 'no es un paquete oficial conocido';
+
+  @override
+  String get rowLoader => 'Cargador';
+
+  @override
+  String get loaderKnown => 'conocido, verificado';
+
+  @override
+  String get loaderUnknown => 'DESCONOCIDO (rechazado)';
+
+  @override
+  String notValidPackage({required String reason}) {
+    return 'Paquete no válido: $reason';
+  }
+
+  @override
+  String get useOfficialFwsc =>
+      'Usa el archivo .fwsc oficial de M-VAVE. Descárgalo aquí o abre uno que ya tengas.';
+
+  @override
+  String get downloadFromMvave => 'Descargar de M-VAVE';
+
+  @override
+  String get openFwsc => 'Abrir archivo .fwsc…';
+
+  @override
+  String get pedalStep => 'Pedal';
+
+  @override
+  String get rowModel => 'Modelo';
+
+  @override
+  String get rowInstalled => 'Instalado';
+
+  @override
+  String get notKnownOverBluetooth => 'no se conoce por Bluetooth';
+
+  @override
+  String get updateModeLower => 'modo de actualización';
+
+  @override
+  String get rowPort => 'Puerto';
+
+  @override
+  String get waitingInUpdateMode =>
+      'El pedal está esperando en modo de actualización, probablemente por una actualización interrumpida. Actualizar otra vez terminará el trabajo.';
+
+  @override
+  String get noPocketAmpFound =>
+      'No se encontró ningún Pocket AMP. Conéctalo con un cable USB de datos, enciéndelo, cierra la app de M-VAVE y vuelve a intentarlo.';
+
+  @override
+  String get connectByUsbHint =>
+      'Conecta el pedal por USB, enciéndelo y cierra cualquier otra app que use MIDI.';
+
+  @override
+  String get warnBackup =>
+      'Una actualización de firmware puede sobrescribir algunos presets y su EQ. Cuando puede leerlos, la app copia los 80 antes y ofrece restaurarlos al terminar.';
+
+  @override
+  String get warnCharge =>
+      'Carga la batería y usa un cable USB de datos fiable.';
+
+  @override
+  String get warnDontUnplug =>
+      'No desconectes, no apagues ni dejes que el ordenador se suspenda hasta que la app avise de que ha terminado (unos 2 minutos).';
+
+  @override
+  String get warnOwnRisk =>
+      'Úsalo bajo tu propia responsabilidad. Es una herramienta de la comunidad, sin relación con M-VAVE.';
+
+  @override
+  String get beforeYouUpdate => 'Antes de actualizar';
+
+  @override
+  String get pedalUpToDate => 'Tu pedal está actualizado';
+
+  @override
+  String runsLatestOfficial({required String version}) {
+    return 'Funciona con la $version, el firmware más reciente de M-VAVE.';
+  }
+
+  @override
+  String runsFileVersion({required String version}) {
+    return 'Funciona con la $version, la versión de este archivo.';
+  }
+
+  @override
+  String get alreadyOnVersion => 'Ya está en esta versión';
+
+  @override
+  String get updateReady => 'Actualización lista';
+
+  @override
+  String fromVersionToVersion({required String from, required String to}) {
+    return 'De la versión $from a la $to';
+  }
+
+  @override
+  String get phaseBackup => 'Copiando tus presets';
+
+  @override
+  String get phasePreparing => 'Comprobando el pedal';
+
+  @override
+  String get phaseLoader => 'Enviando el cargador de actualización';
+
+  @override
+  String get phaseWaitingLoader => 'Esperando el modo de actualización';
+
+  @override
+  String get phaseFlash => 'Escribiendo el firmware';
+
+  @override
+  String get phaseRebooting => 'Esperando a que el pedal se reinicie';
+
+  @override
+  String get updating => 'Actualizando…';
+
+  @override
+  String get doNotUnplug => 'No desconectes ni apagues el pedal.';
+
+  @override
+  String get updateFinished => 'Actualización terminada';
+
+  @override
+  String get updateFailed => 'Falló la actualización';
+
+  @override
+  String get dismiss => 'Descartar';
+
+  @override
+  String get writeNewFirmwareQ => '¿Escribir el nuevo firmware?';
+
+  @override
+  String get interruptedUpdate =>
+      'Una actualización interrumpida puede dejar el pedal inservible. Mantenlo conectado y encendido hasta que la app avise de que ha terminado.';
+
+  @override
+  String rebrandWarning({
+    required String rebrand,
+    required String family,
+    required String evidence,
+  }) {
+    return 'Este es un $rebrand, vendido como un $family de otra marca. Esto escribe el firmware del $family: después el pedal se identifica como $family, y esta app no puede volver a poner el firmware del $rebrand. $evidence Si su hardware es distinto, el pedal puede dejar de funcionar.';
+  }
+
+  @override
+  String get noUnitUpdatedYet => 'Aún no se ha actualizado ninguna unidad así.';
+
+  @override
+  String turnRebrandInto({required String rebrand, required String family}) {
+    return 'Convertir mi $rebrand en un $family. Acepto que puede inutilizar el pedal.';
+  }
+
+  @override
+  String get unknownPackageWarning =>
+      'Este no es un paquete de firmware que la app conozca. Puede ser una versión oficial más reciente o un archivo modificado: solo se comprobó el cargador de actualización que lleva dentro. Escríbelo solo si viene del sitio de M-VAVE.';
+
+  @override
+  String get iTrustFile => 'Confío en el origen de este archivo.';
+
+  @override
+  String get iBackedUp => 'Copié mis presets y acepto el riesgo.';
+
+  @override
+  String get updateAction => 'Actualizar';
+
+  @override
+  String get presetsPartBackup => 'Los presets solo se pueden copiar en parte';
+
+  @override
+  String get presetsNoBackup => 'Los presets no se pueden copiar';
+
+  @override
+  String oldLayoutBackupHelp({required String path}) {
+    return 'Este firmware guarda los presets en un formato antiguo. Se guardó una copia en bruto en:\n$path\n\nTras la actualización se pueden restaurar P01 a P79 desde ella. P80 no se puede leer en este firmware y se perderá.\n\nTodavía no se ha escrito nada en el pedal.';
+  }
+
+  @override
+  String otherLayoutBackupHelp({required String path}) {
+    return 'Los presets de este pedal no están en el formato del Pocket AMP, así que no se pueden restaurar en el firmware nuevo. Se guardó una copia en bruto en:\n$path\n\nTodavía no se ha escrito nada en el pedal. Si continúas, sus presets actuales pueden perderse para siempre.';
+  }
+
+  @override
+  String get updateWithoutBackup => 'Actualizar sin copia';
 }

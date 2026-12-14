@@ -170,6 +170,10 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
   @override
   PresetWorkspace get workspace => _workspace;
 
+  /// The texts in the language in use; English once the page is gone.
+  AppLocalizations get _l =>
+      mounted ? context.l10n : lookupAppLocalizations(const Locale('en'));
+
   @override
   String? get pedal {
     final DetectedPedal? p = _pedal;
@@ -242,7 +246,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       if (_workspace.unsaved.isEmpty) {
         return AppExitResponse.exit;
       }
-      return await _confirmDiscard('Close the app?')
+      return await _confirmDiscard(_l.closeTheApp)
           ? AppExitResponse.exit
           : AppExitResponse.cancel;
     }
@@ -252,24 +256,22 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
         icon: const Icon(Icons.warning_amber_rounded),
         title: Text(
           _stage == _Stage.updating
-              ? 'The pedal is being updated'
-              : 'The app is busy with the pedal ($_presetTask)',
+              ? context.l10n.pedalBeingUpdated
+              : context.l10n.appBusyWithPedal(task: '$_presetTask'),
         ),
         content: Text(
           _stage == _Stage.updating
-              ? 'Closing now can leave the pedal unusable. Wait until the app '
-                    'says it is done.'
-              : 'Closing now can leave a write half done. Wait until the app '
-                    'says it is done.',
+              ? context.l10n.closingBrick
+              : context.l10n.closingHalfWrite,
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Close anyway'),
+            child: Text(context.l10n.closeAnyway),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep it open'),
+            child: Text(context.l10n.keepItOpen),
           ),
         ],
       ),
@@ -287,18 +289,15 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text(title),
-        content: Text(
-          '$n edited preset${n == 1 ? ' is' : 's are'} not written or saved. '
-          'Write them to the pedal, or save them to a file, to keep them.',
-        ),
+        content: Text(context.l10n.unsavedEdits(count: n)),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Discard my edits'),
+            child: Text(context.l10n.discardMyEdits),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep editing'),
+            child: Text(context.l10n.keepEditing),
           ),
         ],
       ),
@@ -442,16 +441,20 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     final bool? yes = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Send error reports?'),
+        title: Text(context.l10n.sendErrorReports),
         content: const Text(reportsExplained),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text("Don't send"),
+            child: Text(context.l10n.dontSend),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(Telemetry.on ? 'Keep sending' : 'Send reports'),
+            child: Text(
+              Telemetry.on
+                  ? context.l10n.keepSending
+                  : context.l10n.sendReports,
+            ),
           ),
         ],
       ),
@@ -756,9 +759,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     if (mounted) {
       setState(() {
         _pedal = null;
-        _presetMessage =
-            'The pedal was disconnected. Edits stay here; connect it again '
-            'and detect it to go on.';
+        _presetMessage = _l.pedalDisconnectedEdits;
         _presetError = true;
       });
     }
@@ -789,63 +790,70 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
   }
 
   Future<void> _readPresets() async {
-    if (await _confirmDiscard('Read the presets again?')) {
+    if (await _confirmDiscard(_l.readPresetsAgainQ)) {
       await _readPresetsNow();
     }
   }
 
-  Future<void> _readPresetsNow() => _runPresetTask('Reading presets', () async {
-    PresetBackup b;
-    try {
-      b = await _presets.backup(
-        _pedal!,
-        onProgress: (double f) => setState(() => _presetFraction = f),
-      );
-    } on UnknownPresetLayout catch (e) {
-      final File raw = await PresetService.keepRaw(_pedal!.identity, e.area);
-      if (isOldPresetArea(e.area)) {
-        b = PresetBackup.oldLayout(_pedal!.identity, e.area);
-        _workspace.load(
-          b,
-          'Read from ${_pedal!.identity} at '
-          '${b.created.toLocal().toString().substring(11, 16)}',
-          fromPedal: true,
+  Future<void> _readPresetsNow() => _runPresetTask(
+    _l.taskReadingPresets,
+    () async {
+      PresetBackup b;
+      try {
+        b = await _presets.backup(
+          _pedal!,
+          onProgress: (double f) => setState(() => _presetFraction = f),
         );
-        return 'Read P01-P79. This firmware has no EQ and cannot read P80, '
-            'so both are left out; its presets are only shown, not edited. '
-            'Raw copy kept at ${raw.path}.';
+      } on UnknownPresetLayout catch (e) {
+        final File raw = await PresetService.keepRaw(_pedal!.identity, e.area);
+        if (isOldPresetArea(e.area)) {
+          b = PresetBackup.oldLayout(_pedal!.identity, e.area);
+          _workspace.load(
+            b,
+            _l.readFromAt(
+              identity: _pedal!.identity,
+              time: b.created.toLocal().toString().substring(11, 16),
+            ),
+            fromPedal: true,
+          );
+          return _l.readOldFirmware(path: raw.path);
+        }
+        throw PresetIoException(
+          _l.presetsWrongLayout(reason: e.message, path: raw.path),
+        );
       }
-      throw PresetIoException(
-        'Presets are not in the Pocket AMP layout (${e.message}). '
-        'Raw copy kept at ${raw.path}.',
+      try {
+        final (List<String> amp, List<String> cab) = await _presets.readNames(
+          _pedal!,
+        );
+        _workspace
+          ..ampNames = amp
+          ..cabNames = cab;
+      } catch (e) {
+        _addLog('Model names not read: $e');
+      }
+      _workspace.load(
+        b,
+        _l.readFromAt(
+          identity: _pedal!.identity,
+          time: b.created.toLocal().toString().substring(11, 16),
+        ),
+        fromPedal: true,
       );
-    }
-    try {
-      final (List<String> amp, List<String> cab) = await _presets.readNames(
-        _pedal!,
-      );
-      _workspace
-        ..ampNames = amp
-        ..cabNames = cab;
-    } catch (e) {
-      _addLog('Model names not read: $e');
-    }
-    _workspace.load(
-      b,
-      'Read from ${_pedal!.identity} at '
-      '${b.created.toLocal().toString().substring(11, 16)}',
-      fromPedal: true,
-    );
-    return 'Read all 80 presets and their EQ.';
-  });
+      return _l.readAllPresets;
+    },
+  );
 
   Future<void> _openPresetFile() async {
-    if (!await _confirmDiscard('Open another file?')) {
+    if (!await _confirmDiscard(_l.openAnotherFileQ)) {
       return;
     }
     final XFile? file = await openFile(
-      acceptedTypeGroups: const <XTypeGroup>[
-        XTypeGroup(label: 'Preset backup', extensions: <String>['json']),
+      acceptedTypeGroups: <XTypeGroup>[
+        XTypeGroup(
+          label: _l.presetBackupType,
+          extensions: const <String>['json'],
+        ),
       ],
     );
     if (file == null) {
@@ -862,7 +870,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       await _offerDetails(b);
     } catch (e) {
       setState(() {
-        _presetMessage = 'Not a valid backup: $e';
+        _presetMessage = _l.notValidBackup(reason: '$e');
         _presetError = true;
       });
     }
@@ -880,20 +888,16 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     final bool? replace = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Use the preset details in this file?'),
-        content: const Text(
-          'The file also has preset names, descriptions, labels and ratings. '
-          'Replace the ones in the app with them? This applies to every '
-          'preset, not only the ones you edit.',
-        ),
+        title: Text(context.l10n.useFileDetailsQ),
+        content: Text(context.l10n.useFileDetailsHelp),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep mine'),
+            child: Text(context.l10n.keepMine),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Replace'),
+            child: Text(context.l10n.replaceAction),
           ),
         ],
       ),
@@ -905,7 +909,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     }
   }
 
-  Future<void> _savePresetFile() => _runPresetTask('Saving a file', () async {
+  Future<void> _savePresetFile() => _runPresetTask(_l.taskSavingFile, () async {
     final PresetBackup b = _workspace.draft!
       ..details = _workspace.details.toJson();
     if (Platform.isAndroid) {
@@ -917,44 +921,47 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
             'text': b.toJson(),
           });
       if (uri == null) {
-        return 'Not saved (no file chosen).';
+        return _l.notSavedNoFile;
       }
       _workspace.saved();
-      return 'Saved as ${b.suggestedFileName}.';
+      return _l.savedAs(name: b.suggestedFileName);
     }
     final FileSaveLocation? where = await getSaveLocation(
       suggestedName: b.suggestedFileName,
-      acceptedTypeGroups: const <XTypeGroup>[
-        XTypeGroup(label: 'Preset backup', extensions: <String>['json']),
+      acceptedTypeGroups: <XTypeGroup>[
+        XTypeGroup(
+          label: _l.presetBackupType,
+          extensions: const <String>['json'],
+        ),
       ],
     );
     if (where == null) {
-      return 'Not saved (no file chosen).';
+      return _l.notSavedNoFile;
     }
     await File(where.path).writeAsString(b.toJson());
     _workspace.saved();
-    return 'Saved to ${where.path}.';
+    return _l.savedTo(path: where.path);
   });
 
   /// Backs up the pedal into the app's backup folder.
-  Future<void> _backupNow() => _runPresetTask('Backing up', () async {
+  Future<void> _backupNow() => _runPresetTask(_l.taskBackingUp, () async {
     final PresetBackup b = await _presets.backup(
       _pedal!,
       onProgress: (double f) => setState(() => _presetFraction = f),
     );
     b.details = _workspace.details.toJson();
     final File f = await PresetService.keepCopy(b);
-    return 'Backup kept at ${f.path}.';
+    return _l.backupKeptAt(path: f.path);
   });
 
-  Future<void> _readNames() => _runPresetTask('Reading names', () async {
+  Future<void> _readNames() => _runPresetTask(_l.taskReadingNames, () async {
     final (List<String> amp, List<String> cab) = await _presets.readNames(
       _pedal!,
     );
     _workspace
       ..ampNames = amp
       ..cabNames = cab;
-    return 'Read the names of the 20 AMP and 20 CAB slots.';
+    return _l.readSlotNames20;
   });
 
   // --- library --------------------------------------------------------------
@@ -1054,9 +1061,10 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       MaterialBanner(
         leading: const Icon(Icons.system_update_outlined),
         content: Text(
-          'Pocket AMP Tools ${r.version} is out; you have $appVersion. '
-          'Get it where you got this one: the releases page, or your '
-          'package manager.',
+          context.l10n.appUpdateAvailable(
+            version: r.version,
+            current: appVersion,
+          ),
         ),
         actions: <Widget>[
           TextButton(
@@ -1064,18 +1072,18 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
               m.hideCurrentMaterialBanner();
               unawaited(u.skip(r.version));
             },
-            child: const Text('Skip this version'),
+            child: Text(context.l10n.skipThisVersion),
           ),
           TextButton(
             onPressed: m.hideCurrentMaterialBanner,
-            child: const Text('Later'),
+            child: Text(context.l10n.later),
           ),
           FilledButton.tonal(
             onPressed: () {
               m.hideCurrentMaterialBanner();
               unawaited(openInBrowser(r.url));
             },
-            child: const Text('Get it'),
+            child: Text(context.l10n.getIt),
           ),
         ],
       ),
@@ -1119,7 +1127,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       }
       setState(() {
         _libItems = <LibraryItem>[];
-        _presetMessage = 'The library folder cannot be read: $e';
+        _presetMessage = _l.libraryFolderUnreadable(reason: '$e');
         _presetError = true;
       });
     }
@@ -1145,14 +1153,11 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     final List<XFile> files = await openFiles(
       acceptedTypeGroups: <XTypeGroup>[
         if (k == LibraryKind.amp)
-          const XTypeGroup(
-            label: 'NAM capture (A2)',
-            extensions: <String>['nam'],
-          )
+          XTypeGroup(label: _l.namCaptureType, extensions: <String>['nam'])
         else
-          const XTypeGroup(
-            label: 'Impulse response',
-            extensions: <String>['wav'],
+          XTypeGroup(
+            label: _l.impulseResponseType,
+            extensions: const <String>['wav'],
           ),
       ],
     );
@@ -1182,8 +1187,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     }
     setState(() {
       _presetMessage = <String>[
-        if (added > 0)
-          'Added $added file${added == 1 ? '' : 's'} to the library.',
+        if (added > 0) _l.addedFiles(count: added),
         ...failed,
       ].join('\n');
       _presetError = failed.isNotEmpty;
@@ -1333,49 +1337,56 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       bytes = await it.file.readAsBytes();
       Library.check(it.kind, bytes); // the file may have changed on disk
     }
-    final String? done = await _runPresetTask(amp ? 'Sending the model' : 'Sending the IR', () async {
-      void progress(double f) => setState(() => _presetFraction = f);
-      if (amp) {
-        _workspace.ampNames = await _presets.uploadAmp(
-          _pedal!,
-          slot,
-          namFileToImage(utf8.decode(bytes), name),
-          onProgress: progress,
+    final String? done = await _runPresetTask(
+      amp ? _l.taskSendingModel : _l.taskSendingIr,
+      () async {
+        void progress(double f) => setState(() => _presetFraction = f);
+        if (amp) {
+          _workspace.ampNames = await _presets.uploadAmp(
+            _pedal!,
+            slot,
+            namFileToImage(utf8.decode(bytes), name),
+            onProgress: progress,
+          );
+        } else {
+          _workspace.cabNames = await _presets.uploadIr(
+            _pedal!,
+            slot,
+            name,
+            parseIrWav(bytes),
+            onProgress: progress,
+          );
+        }
+        final Library lib = await _lib();
+        await lib.link(it.kind, slot, it);
+        final String stored = _l.storedInSlot(
+          file: it.name,
+          block: amp ? 'AMP' : 'CAB',
+          slot: slot + 1,
+          name: name,
         );
-      } else {
-        _workspace.cabNames = await _presets.uploadIr(
-          _pedal!,
-          slot,
-          name,
-          parseIrWav(bytes),
-          onProgress: progress,
-        );
-      }
-      final Library lib = await _lib();
-      await lib.link(it.kind, slot, it);
-      final String stored =
-          '"${it.name}" stored in ${amp ? 'AMP' : 'CAB'} slot ${slot + 1} '
-          'as "$name".';
-      if (!amp) {
-        return stored;
-      }
-      _workspace.ampWithCab = await lib.ampSlotsWithCab();
-      if (!_workspace.ampWithCab.contains(slot)) {
-        return stored;
-      }
-      final List<int> off = _workspace.cabOffForAmp(slot);
-      return off.isEmpty
-          ? stored
-          : '$stored It holds its cabinet, so the CAB block was turned off '
-                'in ${off.map((int id) => 'P${(id + 1).toString().padLeft(2, '0')}').join(', ')}; write the presets to '
-                'keep it.';
-    });
+        if (!amp) {
+          return stored;
+        }
+        _workspace.ampWithCab = await lib.ampSlotsWithCab();
+        if (!_workspace.ampWithCab.contains(slot)) {
+          return stored;
+        }
+        final List<int> off = _workspace.cabOffForAmp(slot);
+        return off.isEmpty
+            ? stored
+            : _l.holdsCabNote(
+                stored: stored,
+                presets: off.map((int id) => slotName(id)).join(', '),
+              );
+      },
+    );
     await _loadLibrary();
     return done;
   }
 
   Future<void> _editBackup(PresetBackup b, String name) async {
-    if (!await _confirmDiscard('Open this backup?')) {
+    if (!await _confirmDiscard(_l.openThisBackupQ)) {
       return;
     }
     _workspace.load(b, name, fromBackup: true);
@@ -1401,7 +1412,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     }
     await _restore(
       _workspace.draft!.copy(),
-      'the editor',
+      _l.fromTheEditor,
       then: _workspace.written,
       expected: pedal,
     );
@@ -1417,22 +1428,29 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text(
-          expected == null ? 'Restore presets?' : 'Write presets to the pedal?',
+          expected == null
+              ? context.l10n.restorePresetsQ
+              : context.l10n.writePresetsToPedalQ,
         ),
         content: Text(
-          'Presets and EQ that differ from $from '
-          '(${b.identity}, ${b.created.toLocal().toString().substring(0, 16)}) '
-          'will be overwritten on the pedal. Presets that already match are '
-          'left alone.',
+          context.l10n.overwriteOnPedal(
+            from: from,
+            identity: b.identity,
+            when: b.created.toLocal().toString().substring(0, 16),
+          ),
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(expected == null ? 'Restore' : 'Write'),
+            child: Text(
+              expected == null
+                  ? context.l10n.restoreAction
+                  : context.l10n.writeAction,
+            ),
           ),
         ],
       ),
@@ -1449,7 +1467,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     PresetBackup b, {
     void Function(PresetBackup written)? then,
     PresetBackup? expected,
-  }) => _runPresetTask('Restoring presets', () async {
+  }) => _runPresetTask(_l.taskRestoringPresets, () async {
     final PresetDiff d = await _presets.restore(
       _pedal!,
       b,
@@ -1466,12 +1484,12 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     }
     final String kept = d.skippedEq.isEmpty
         ? ''
-        : ' The EQ of ${d.skippedEq.map((int i) => 'P${i + 1}').join(', ')} '
-              'was left as on the pedal: it is stored in a form this app '
-              'cannot write.';
+        : _l.eqKeptNote(
+            presets: d.skippedEq.map((int i) => slotName(i)).join(', '),
+          );
     return d.isEmpty
-        ? 'Nothing to write: the pedal already matches.$kept'
-        : 'Written and checked: $d.$kept';
+        ? '${_l.nothingToWrite}$kept'
+        : '${_l.writtenChecked(diff: '$d')}$kept';
   });
 
   /// Restores P01..P79 from the raw copy [area] of a pedal that was on older
@@ -1480,20 +1498,18 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     final bool? go = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Restore presets from older firmware?'),
+        title: Text(context.l10n.restoreOldFirmwareQ),
         content: Text(
-          'P01 to P79 that differ from $from ($identity) will be overwritten '
-          'on the pedal. P80 could not be read on that firmware and its EQ '
-          'did not exist, so P80 and the EQ of every preset stay as they are.',
+          context.l10n.restoreOldHelp(from: from, identity: identity),
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Restore'),
+            child: Text(context.l10n.restoreAction),
           ),
         ],
       ),
@@ -1501,7 +1517,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     if (go != true) {
       return;
     }
-    await _runPresetTask('Restoring presets', () async {
+    await _runPresetTask(_l.taskRestoringPresets, () async {
       final (PresetDiff d, PresetBackup b) = await _presets.restoreOld(
         _pedal!,
         identity,
@@ -1514,9 +1530,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       if (_workspace.onPedal != null) {
         _workspace.written(b);
       }
-      return d.isEmpty
-          ? 'Nothing to write: the pedal already matches.'
-          : 'Written and checked: $d.';
+      return d.isEmpty ? _l.nothingToWrite : _l.writtenChecked(diff: '$d');
     });
   }
 
@@ -1639,7 +1653,10 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
             area = await f.readAsBytes();
           } on FileSystemException catch (e) {
             setState(() {
-              _presetMessage = 'Could not read $name: ${e.message}';
+              _presetMessage = _l.couldNotReadFile(
+                name: name,
+                reason: e.message,
+              );
               _presetError = true;
             });
             return;
@@ -1713,21 +1730,22 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
   PreferredSizeWidget _pedalBar(ThemeData theme) {
     final DetectedPedal? p = _pedal;
     final bool compact = MediaQuery.sizeOf(context).width < 600;
-    final String detectLabel = p == null ? 'Detect pedal' : 'Detect again';
+    final AppLocalizations l = context.l10n;
+    final String detectLabel = p == null ? l.detectPedal : l.detectAgain;
     final String title = p == null
-        ? (_detecting ? 'Looking for the pedal…' : 'No pedal connected')
+        ? (_detecting ? l.lookingForPedal : l.noPedalConnected)
         : p.rebrand == null
         ? p.family
         : '${p.rebrand} (${p.family})';
     final String subtitle = p == null
-        ? 'Connect it by USB (or pair it by Bluetooth) and close other MIDI apps'
+        ? l.connectItHint
         : p.port.bluetooth
-        ? 'Bluetooth · no firmware updates'
+        ? l.bluetoothNoUpdates
         : p.presetsOnly
-        ? 'Firmware ${p.version} · presets only'
+        ? l.firmwarePresetsOnly(version: p.version)
         : p.inLoader
-        ? 'In update mode'
-        : 'Firmware ${p.version}';
+        ? l.inUpdateMode
+        : l.firmwareVersion(version: p.version);
     return AppBar(
       titleSpacing: 16,
       title: Row(
@@ -1777,7 +1795,9 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
           ListenableBuilder(
             listenable: _workspace,
             builder: (BuildContext context, _) => IconButton(
-              tooltip: _assistantOpen ? 'Hide the assistant' : 'Assistant',
+              tooltip: _assistantOpen
+                  ? context.l10n.hideAssistant
+                  : context.l10n.assistant,
               isSelected: _assistantOpen,
               icon: const Icon(Icons.auto_awesome),
               onPressed: () => setState(() => _assistantOpen = !_assistantOpen),
@@ -1792,13 +1812,13 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
           ),
           if (Platform.isAndroid)
             IconButton(
-              tooltip: 'Pair over Bluetooth',
+              tooltip: l.pairOverBluetooth,
               onPressed: _busy ? null : _pairBluetooth,
               icon: const Icon(Icons.bluetooth_searching),
             ),
           if (_sync != null)
             IconButton(
-              tooltip: 'Sync devices',
+              tooltip: l.syncDevices,
               onPressed: _openSync,
               icon: const Icon(Icons.devices),
             ),
@@ -1806,7 +1826,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
         ],
         if (Telemetry.available)
           IconButton(
-            tooltip: 'Error reports',
+            tooltip: l.errorReports,
             icon: const Icon(Icons.bug_report_outlined),
             onPressed: _askReports,
           ),
@@ -1830,13 +1850,13 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
                     MenuItemButton(
                       leadingIcon: const Icon(Icons.bluetooth_searching),
                       onPressed: _busy ? null : _pairBluetooth,
-                      child: const Text('Pair over Bluetooth'),
+                      child: Text(l.pairOverBluetooth),
                     ),
                   if (_sync != null)
                     MenuItemButton(
                       leadingIcon: const Icon(Icons.devices),
                       onPressed: _openSync,
-                      child: const Text('Sync devices'),
+                      child: Text(l.syncDevices),
                     ),
                 ]
               : const <Widget>[],
@@ -1844,10 +1864,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
             context: context,
             applicationName: 'Pocket AMP Tools',
             applicationVersion: appVersion,
-            applicationLegalese:
-                'Community tool, not affiliated with M-VAVE.\n'
-                'GPL-3.0. Update protocol from M-VAVE\'s FM1 Open '
-                'project.',
+            applicationLegalese: l.aboutLegalese,
           ),
           presetActions: _section == 0,
         ),
@@ -1880,18 +1897,16 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
                           !_busy
                       ? FilledButton.icon(
                           icon: const Icon(Icons.history),
-                          label: const Text(
-                            'Restore my presets from before the update',
-                          ),
+                          label: Text(context.l10n.restoreBeforeUpdate),
                           onPressed: () => _preUpdateBackup != null
                               ? _restore(
                                   _preUpdateBackup!,
-                                  'the backup taken before the update',
+                                  context.l10n.fromBackupBeforeUpdate,
                                 )
                               : _restoreRaw(
                                   _preUpdateRaw!.$1,
                                   _preUpdateRaw!.$2,
-                                  'the raw copy taken before the update',
+                                  context.l10n.fromRawBeforeUpdate,
                                 ),
                         )
                       : null,
@@ -1909,13 +1924,13 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
                 _VersionBanner(from: _pedal!.version, to: _package!.version),
                 const SizedBox(height: 12),
               ] else if (_loadingPackage && _pedal != null) ...<Widget>[
-                const Card(
+                Card(
                   child: ListTile(
-                    leading: SizedBox.square(
+                    leading: const SizedBox.square(
                       dimension: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
-                    title: Text('Checking for a newer firmware…'),
+                    title: Text(context.l10n.checkingNewerFirmware),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -1941,7 +1956,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
               if (_presetTask != null && _stage == _Stage.idle)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
-                  child: Text('$_presetTask…'),
+                  child: Text(context.l10n.taskEllipsis(task: '$_presetTask')),
                 ),
               if (!_upToDate)
                 FilledButton.icon(
@@ -1949,8 +1964,8 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
                   icon: const Icon(Icons.system_update_alt),
                   label: Text(
                     _pedal?.inLoader == true
-                        ? 'Resume update'
-                        : 'Update firmware',
+                        ? context.l10n.resumeUpdate
+                        : context.l10n.updateFirmware,
                   ),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
@@ -1967,32 +1982,42 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     final FirmwarePackage? p = _package;
     return _StepCard(
       number: 1,
-      title: 'Firmware file',
+      title: context.l10n.firmwareFileStep,
       done: p != null,
       children: <Widget>[
         if (p != null) ...<Widget>[
           _InfoRow(
-            'Product',
+            context.l10n.rowProduct,
             reportedFamilyOf(p.product),
             Icons.category_outlined,
           ),
-          _InfoRow('Version', p.version, Icons.new_releases_outlined),
-          _InfoRow('Source', _packageSource ?? '', Icons.cloud_done_outlined),
+          _InfoRow(
+            context.l10n.rowVersion,
+            p.version,
+            Icons.new_releases_outlined,
+          ),
+          _InfoRow(
+            context.l10n.rowSource,
+            _packageSource ?? '',
+            Icons.cloud_done_outlined,
+          ),
           _InfoRow(
             'SHA-256',
             '${p.sha256.substring(0, 16)}…',
             Icons.fingerprint,
           ),
           _InfoRow(
-            'Package',
-            p.officialName ?? 'not a known official package',
+            context.l10n.rowPackage,
+            p.officialName ?? context.l10n.notKnownOfficialPackage,
             p.officialName != null
                 ? Icons.verified_outlined
                 : Icons.help_outline,
           ),
           _InfoRow(
-            'Loader',
-            p.hasKnownLoader ? 'known, verified' : 'UNKNOWN (refused)',
+            context.l10n.rowLoader,
+            p.hasKnownLoader
+                ? context.l10n.loaderKnown
+                : context.l10n.loaderUnknown,
             p.hasKnownLoader
                 ? Icons.verified_user_outlined
                 : Icons.gpp_bad_outlined,
@@ -2000,23 +2025,18 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
           const SizedBox(height: 8),
         ] else if (_packageError != null) ...<Widget>[
           Text(
-            'Not a valid package: $_packageError',
+            context.l10n.notValidPackage(reason: '$_packageError'),
             style: TextStyle(color: theme.colorScheme.error),
           ),
           const SizedBox(height: 8),
         ] else
-          const Padding(
-            padding: EdgeInsets.only(bottom: 12),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
             child: Row(
               children: <Widget>[
-                IconBadge(Icons.cloud_download_outlined),
-                SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    'Use the official .fwsc file from M-VAVE. Download it '
-                    'here or open one you already have.',
-                  ),
-                ),
+                const IconBadge(Icons.cloud_download_outlined),
+                const SizedBox(width: 12),
+                Expanded(child: Text(context.l10n.useOfficialFwsc)),
               ],
             ),
           ),
@@ -2027,12 +2047,12 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
             FilledButton.tonalIcon(
               onPressed: _busy ? null : _download,
               icon: const Icon(Icons.cloud_download_outlined),
-              label: const Text('Download from M-VAVE'),
+              label: Text(context.l10n.downloadFromMvave),
             ),
             OutlinedButton.icon(
               onPressed: _busy ? null : _openFile,
               icon: const Icon(Icons.folder_open),
-              label: const Text('Open .fwsc file…'),
+              label: Text(context.l10n.openFwsc),
             ),
             if (_loadingPackage)
               const Padding(
@@ -2052,26 +2072,26 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     final DetectedPedal? p = _pedal;
     return _StepCard(
       number: 2,
-      title: 'Pedal',
+      title: context.l10n.pedalStep,
       done: p != null,
       children: <Widget>[
         if (p != null) ...<Widget>[
           _InfoRow(
-            'Model',
+            context.l10n.rowModel,
             p.rebrand == null ? p.family : '${p.rebrand} (${p.family})',
             Icons.speaker_outlined,
           ),
           _InfoRow(
-            'Installed',
+            context.l10n.rowInstalled,
             p.port.bluetooth
-                ? 'not known over Bluetooth'
+                ? context.l10n.notKnownOverBluetooth
                 : p.inLoader
-                ? 'update mode'
+                ? context.l10n.updateModeLower
                 : p.version,
             Icons.memory,
           ),
           _InfoRow(
-            'Port',
+            context.l10n.rowPort,
             p.port.name,
             p.port.bluetooth ? Icons.bluetooth : Icons.usb,
           ),
@@ -2079,8 +2099,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'The pedal is waiting in update mode, probably from an '
-                'interrupted update. Updating again will finish the job.',
+                context.l10n.waitingInUpdateMode,
                 style: TextStyle(color: theme.colorScheme.tertiary),
               ),
             ),
@@ -2094,10 +2113,8 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
                 Expanded(
                   child: Text(
                     _detectedOnce
-                        ? 'No Pocket AMP found. Connect it with a USB data cable, '
-                              'turn it on, close the M-VAVE app and try again.'
-                        : 'Connect the pedal by USB, turn it on and close any other '
-                              'app that uses MIDI.',
+                        ? context.l10n.noPocketAmpFound
+                        : context.l10n.connectByUsbHint,
                   ),
                 ),
               ],
@@ -2194,28 +2211,13 @@ class _InfoRow extends StatelessWidget {
 class _WarningCard extends StatelessWidget {
   const _WarningCard();
 
-  static const List<(IconData, String)> _points = <(IconData, String)>[
-    (
-      Icons.save_outlined,
-      'A firmware update can overwrite some presets and their EQ. When it can '
-          'read them, the app backs up all 80 first and offers to restore them '
-          'when it is done.',
-    ),
-    (
-      Icons.battery_charging_full,
-      'Charge the battery and use a reliable USB data cable.',
-    ),
-    (
-      Icons.power_off_outlined,
-      'Do not unplug, turn off or let the computer sleep until the app says '
-          'it is done (about 2 minutes).',
-    ),
-    (
-      Icons.info_outline,
-      'Use at your own risk. This is a community tool, not affiliated with '
-          'M-VAVE.',
-    ),
-  ];
+  static List<(IconData, String)> _points(AppLocalizations l) =>
+      <(IconData, String)>[
+        (Icons.save_outlined, l.warnBackup),
+        (Icons.battery_charging_full, l.warnCharge),
+        (Icons.power_off_outlined, l.warnDontUnplug),
+        (Icons.info_outline, l.warnOwnRisk),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -2234,14 +2236,14 @@ class _WarningCard extends StatelessWidget {
                 children: <Widget>[
                   Icon(Icons.warning_amber_rounded, color: on),
                   const SizedBox(width: 8),
-                  const Text(
-                    'Before you update',
+                  Text(
+                    context.l10n.beforeYouUpdate,
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
               const SizedBox(height: 12),
-              for (final (IconData icon, String text) in _points)
+              for (final (IconData icon, String text) in _points(context.l10n))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Row(
@@ -2325,7 +2327,7 @@ class _UpToDateBanner extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    'Your pedal is up to date',
+                    context.l10n.pedalUpToDate,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: c.onSecondaryContainer,
                     ),
@@ -2333,8 +2335,8 @@ class _UpToDateBanner extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     official
-                        ? 'It runs $version, the latest firmware from M-VAVE.'
-                        : 'It runs $version, the version in this file.',
+                        ? context.l10n.runsLatestOfficial(version: version)
+                        : context.l10n.runsFileVersion(version: version),
                     style: theme.textTheme.bodyLarge?.copyWith(
                       color: c.onSecondaryContainer,
                     ),
@@ -2371,7 +2373,9 @@ class _VersionBanner extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    from == to ? 'Already on this version' : 'Update ready',
+                    from == to
+                        ? context.l10n.alreadyOnVersion
+                        : context.l10n.updateReady,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: c.onPrimaryContainer,
                     ),
@@ -2400,7 +2404,10 @@ class _VersionBanner extends StatelessWidget {
                         ),
                       ],
                     ),
-                    semanticsLabel: 'From version $from to $to',
+                    semanticsLabel: context.l10n.fromVersionToVersion(
+                      from: from,
+                      to: to,
+                    ),
                     style: theme.textTheme.headlineMedium?.copyWith(
                       color: c.onPrimaryContainer,
                     ),
@@ -2419,14 +2426,15 @@ class _ProgressCard extends StatelessWidget {
   const _ProgressCard({required this.progress});
   final UpdateProgress? progress;
 
-  static const List<(UpdatePhase, String)> _steps = <(UpdatePhase, String)>[
-    (UpdatePhase.backup, 'Backing up your presets'),
-    (UpdatePhase.preparing, 'Checking the pedal'),
-    (UpdatePhase.loader, 'Sending the update loader'),
-    (UpdatePhase.waitingLoader, 'Waiting for update mode'),
-    (UpdatePhase.flash, 'Writing the firmware'),
-    (UpdatePhase.rebooting, 'Waiting for the pedal to restart'),
-  ];
+  static List<(UpdatePhase, String)> _steps(AppLocalizations l) =>
+      <(UpdatePhase, String)>[
+        (UpdatePhase.backup, l.phaseBackup),
+        (UpdatePhase.preparing, l.phasePreparing),
+        (UpdatePhase.loader, l.phaseLoader),
+        (UpdatePhase.waitingLoader, l.phaseWaitingLoader),
+        (UpdatePhase.flash, l.phaseFlash),
+        (UpdatePhase.rebooting, l.phaseRebooting),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -2438,17 +2446,19 @@ class _ProgressCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('Updating…', style: theme.textTheme.headlineSmall),
+            Text(context.l10n.updating, style: theme.textTheme.headlineSmall),
             const SizedBox(height: 4),
             Text(
-              'Do not unplug or turn off the pedal.',
+              context.l10n.doNotUnplug,
               style: TextStyle(
                 color: theme.colorScheme.error,
                 fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 16),
-            for (final (UpdatePhase phase, String label) in _steps)
+            for (final (UpdatePhase phase, String label) in _steps(
+              context.l10n,
+            ))
               _phaseRow(theme, phase, label, current),
           ],
         ),
@@ -2534,12 +2544,14 @@ class _ResultCard extends StatelessWidget {
                 color: fg,
               ),
               title: Text(
-                success ? 'Update finished' : 'Update failed',
+                success
+                    ? context.l10n.updateFinished
+                    : context.l10n.updateFailed,
                 style: TextStyle(color: fg, fontWeight: FontWeight.w600),
               ),
               subtitle: Text(message, style: TextStyle(color: fg)),
               trailing: IconButton(
-                tooltip: 'Dismiss',
+                tooltip: context.l10n.dismiss,
                 icon: Icon(Icons.close, color: fg),
                 onPressed: onDismiss,
               ),
@@ -2597,26 +2609,23 @@ class ConfirmUpdateDialogState extends State<ConfirmUpdateDialog> {
     return AlertDialog(
       scrollable: true,
       icon: const Icon(Icons.warning_amber_rounded),
-      title: const Text('Write new firmware?'),
+      title: Text(context.l10n.writeNewFirmwareQ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text('${widget.from}  →  ${widget.to}'),
           const SizedBox(height: 12),
-          const Text(
-            'An interrupted update can leave the pedal unusable. Keep it '
-            'connected and powered until the app says it is done.',
-          ),
+          Text(context.l10n.interruptedUpdate),
           if (rebrand != null) ...<Widget>[
             const SizedBox(height: 12),
             Text(
-              'This is a $rebrand, sold as a rebranded ${widget.family}. This '
-              'writes the ${widget.family} firmware: afterwards the pedal '
-              'reports itself as a ${widget.family}, and this app cannot put '
-              'the $rebrand firmware back. '
-              '${rebrandEvidence[rebrand] ?? 'No unit has been updated this way yet.'} '
-              'If its hardware differs, the pedal may stop working.',
+              context.l10n.rebrandWarning(
+                rebrand: rebrand,
+                family: widget.family,
+                evidence:
+                    rebrandEvidence[rebrand] ?? context.l10n.noUnitUpdatedYet,
+              ),
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
             CheckboxListTile(
@@ -2625,8 +2634,10 @@ class ConfirmUpdateDialogState extends State<ConfirmUpdateDialog> {
               onChanged: (bool? v) =>
                   setState(() => _rebrandUnderstood = v ?? false),
               title: Text(
-                'Turn my $rebrand into a ${widget.family}. I accept it may '
-                'brick the pedal.',
+                context.l10n.turnRebrandInto(
+                  rebrand: rebrand,
+                  family: widget.family,
+                ),
               ),
               controlAffinity: ListTileControlAffinity.leading,
             ),
@@ -2634,10 +2645,7 @@ class ConfirmUpdateDialogState extends State<ConfirmUpdateDialog> {
           if (!widget.official) ...<Widget>[
             const SizedBox(height: 12),
             Text(
-              'This is not a firmware package this app knows. It may be a '
-              'newer official release, or a modified file: only the update '
-              'loader inside it was checked. Write it only if it came from '
-              "M-VAVE's own site.",
+              context.l10n.unknownPackageWarning,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
             CheckboxListTile(
@@ -2645,7 +2653,7 @@ class ConfirmUpdateDialogState extends State<ConfirmUpdateDialog> {
               value: _unknownUnderstood,
               onChanged: (bool? v) =>
                   setState(() => _unknownUnderstood = v ?? false),
-              title: const Text('I trust where this file came from.'),
+              title: Text(context.l10n.iTrustFile),
               controlAffinity: ListTileControlAffinity.leading,
             ),
           ],
@@ -2654,7 +2662,7 @@ class ConfirmUpdateDialogState extends State<ConfirmUpdateDialog> {
             contentPadding: EdgeInsets.zero,
             value: _understood,
             onChanged: (bool? v) => setState(() => _understood = v ?? false),
-            title: const Text('I backed up my presets and accept the risk.'),
+            title: Text(context.l10n.iBackedUp),
             controlAffinity: ListTileControlAffinity.leading,
           ),
         ],
@@ -2662,11 +2670,11 @@ class ConfirmUpdateDialogState extends State<ConfirmUpdateDialog> {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed: _canGo ? () => Navigator.pop(context, true) : null,
-          child: const Text('Update'),
+          child: Text(context.l10n.updateAction),
         ),
       ],
     );
@@ -2687,30 +2695,22 @@ Future<bool> confirmUpdateWithoutBackup(
       icon: const Icon(Icons.warning_amber_rounded),
       title: Text(
         oldPresets
-            ? 'Presets can only be backed up in part'
-            : 'Presets cannot be backed up',
+            ? context.l10n.presetsPartBackup
+            : context.l10n.presetsNoBackup,
       ),
       content: Text(
         oldPresets
-            ? 'This firmware keeps presets in an older layout. A raw copy was '
-                  'saved to:\n$rawPath\n\n'
-                  'After the update, P01 to P79 can be restored from it. P80 '
-                  'cannot be read on this firmware and will be lost.\n\n'
-                  'Nothing has been written to the pedal yet.'
-            : "This pedal's presets are not in the Pocket AMP layout, so they "
-                  'cannot be restored on the new firmware. A raw copy was '
-                  'saved to:\n$rawPath\n\n'
-                  'Nothing has been written to the pedal yet. If you continue, '
-                  'its current presets may be lost for good.',
+            ? context.l10n.oldLayoutBackupHelp(path: rawPath)
+            : context.l10n.otherLayoutBackupHelp(path: rawPath),
       ),
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Update without a backup'),
+          child: Text(context.l10n.updateWithoutBackup),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
       ],
     ),

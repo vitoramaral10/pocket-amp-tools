@@ -882,5 +882,401 @@
   "listLatest": "Recentes",
   "listFavorites": "Favoritos",
   "listDownloaded": "Baixados",
-  "listMine": "Meus"
+  "listMine": "Meus",
+  "closeTheApp": "Fechar o app?",
+  "pedalBeingUpdated": "O pedal está sendo atualizado",
+  "appBusyWithPedal": "O app está ocupado com o pedal ({task})",
+  "@appBusyWithPedal": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "closingBrick": "Fechar agora pode deixar o pedal inutilizável. Espere o app avisar que terminou.",
+  "closingHalfWrite": "Fechar agora pode deixar uma gravação pela metade. Espere o app avisar que terminou.",
+  "closeAnyway": "Fechar mesmo assim",
+  "keepItOpen": "Manter aberto",
+  "unsavedEdits": "{count, plural, =1{1 preset editado não foi gravado nem salvo. Grave-o no pedal ou salve em arquivo para guardá-lo.} other{{count} presets editados não foram gravados nem salvos. Grave-os no pedal ou salve em arquivo para guardá-los.}}",
+  "@unsavedEdits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discardMyEdits": "Descartar minhas edições",
+  "keepEditing": "Continuar editando",
+  "sendErrorReports": "Enviar relatórios de erro?",
+  "dontSend": "Não enviar",
+  "keepSending": "Continuar enviando",
+  "sendReports": "Enviar relatórios",
+  "pedalDisconnectedEdits": "O pedal foi desconectado. As edições ficam aqui; conecte-o de novo e detecte-o para continuar.",
+  "readPresetsAgainQ": "Ler os presets de novo?",
+  "taskReadingPresets": "Lendo os presets",
+  "readFromAt": "Lido de {identity} às {time}",
+  "@readFromAt": {
+    "placeholders": {
+      "identity": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "readOldFirmware": "P01-P79 lidos. Este firmware não tem EQ e não consegue ler o P80, então os dois ficam de fora; os presets dele só são mostrados, não editados. Cópia bruta guardada em {path}.",
+  "@readOldFirmware": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "presetsWrongLayout": "Os presets não estão no formato do Pocket AMP ({reason}). Cópia bruta guardada em {path}.",
+  "@presetsWrongLayout": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "readAllPresets": "Lidos os 80 presets e o EQ deles.",
+  "openAnotherFileQ": "Abrir outro arquivo?",
+  "presetBackupType": "Backup de presets",
+  "notValidBackup": "Backup inválido: {reason}",
+  "@notValidBackup": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "useFileDetailsQ": "Usar os detalhes dos presets deste arquivo?",
+  "useFileDetailsHelp": "O arquivo também tem nomes, descrições, etiquetas e notas dos presets. Substituir os do app por eles? Isso vale para todos os presets, não só os que você edita.",
+  "keepMine": "Manter os meus",
+  "taskSavingFile": "Salvando um arquivo",
+  "notSavedNoFile": "Não salvo (nenhum arquivo escolhido).",
+  "savedAs": "Salvo como {name}.",
+  "@savedAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedTo": "Salvo em {path}.",
+  "@savedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "taskBackingUp": "Fazendo backup",
+  "backupKeptAt": "Backup guardado em {path}.",
+  "@backupKeptAt": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "taskReadingNames": "Lendo os nomes",
+  "readSlotNames20": "Lidos os nomes dos 20 slots de AMP e dos 20 de CAB.",
+  "appUpdateAvailable": "O Pocket AMP Tools {version} saiu; você tem o {current}. Baixe onde baixou este: a página de releases ou seu gerenciador de pacotes.",
+  "@appUpdateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "skipThisVersion": "Pular esta versão",
+  "later": "Depois",
+  "getIt": "Baixar",
+  "namCaptureType": "Captura NAM (A2)",
+  "impulseResponseType": "Resposta ao impulso",
+  "addedFiles": "{count, plural, =1{1 arquivo adicionado à biblioteca.} other{{count} arquivos adicionados à biblioteca.}}",
+  "@addedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryFolderUnreadable": "Não foi possível ler a pasta da biblioteca: {reason}",
+  "@libraryFolderUnreadable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "taskSendingModel": "Enviando o modelo",
+  "taskSendingIr": "Enviando a IR",
+  "storedInSlot": "\"{file}\" guardado no slot {slot} de {block} como \"{name}\".",
+  "@storedInSlot": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "block": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "holdsCabNote": "{stored} Ele já traz o gabinete, então o bloco CAB foi desligado em {presets}; grave os presets para manter.",
+  "@holdsCabNote": {
+    "placeholders": {
+      "stored": {
+        "type": "String"
+      },
+      "presets": {
+        "type": "String"
+      }
+    }
+  },
+  "openThisBackupQ": "Abrir este backup?",
+  "fromTheEditor": "o editor",
+  "restorePresetsQ": "Restaurar os presets?",
+  "writePresetsToPedalQ": "Gravar os presets no pedal?",
+  "overwriteOnPedal": "Presets e EQ que diferem de {from} ({identity}, {when}) serão sobrescritos no pedal. Presets que já são iguais ficam como estão.",
+  "@overwriteOnPedal": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "identity": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreAction": "Restaurar",
+  "writeAction": "Gravar",
+  "taskRestoringPresets": "Restaurando os presets",
+  "eqKeptNote": " O EQ de {presets} ficou como está no pedal: ele está guardado num formato que este app não consegue gravar.",
+  "@eqKeptNote": {
+    "placeholders": {
+      "presets": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToWrite": "Nada para gravar: o pedal já está igual.",
+  "writtenChecked": "Gravado e conferido: {diff}.",
+  "@writtenChecked": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreOldFirmwareQ": "Restaurar presets de um firmware antigo?",
+  "restoreOldHelp": "Os P01 a P79 que diferem de {from} ({identity}) serão sobrescritos no pedal. O P80 não pôde ser lido nesse firmware e o EQ não existia, então o P80 e o EQ de todos os presets ficam como estão.",
+  "@restoreOldHelp": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "identity": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotReadFile": "Não foi possível ler {name}: {reason}",
+  "@couldNotReadFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "detectPedal": "Detectar pedal",
+  "detectAgain": "Detectar de novo",
+  "lookingForPedal": "Procurando o pedal…",
+  "noPedalConnected": "Nenhum pedal conectado",
+  "connectItHint": "Conecte por USB (ou pareie por Bluetooth) e feche os outros apps de MIDI",
+  "bluetoothNoUpdates": "Bluetooth · sem atualização de firmware",
+  "firmwarePresetsOnly": "Firmware {version} · só presets",
+  "@firmwarePresetsOnly": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "inUpdateMode": "Em modo de atualização",
+  "firmwareVersion": "Firmware {version}",
+  "@firmwareVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "hideAssistant": "Esconder o assistente",
+  "assistant": "Assistente",
+  "pairOverBluetooth": "Parear por Bluetooth",
+  "syncDevices": "Sincronizar dispositivos",
+  "errorReports": "Relatórios de erro",
+  "aboutLegalese": "Ferramenta da comunidade, sem ligação com a M-VAVE.\nGPL-3.0. Protocolo de atualização do projeto FM1 Open da M-VAVE.",
+  "restoreBeforeUpdate": "Restaurar meus presets de antes da atualização",
+  "fromBackupBeforeUpdate": "o backup feito antes da atualização",
+  "fromRawBeforeUpdate": "a cópia bruta feita antes da atualização",
+  "checkingNewerFirmware": "Procurando um firmware mais novo…",
+  "taskEllipsis": "{task}…",
+  "@taskEllipsis": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "resumeUpdate": "Retomar a atualização",
+  "updateFirmware": "Atualizar o firmware",
+  "firmwareFileStep": "Arquivo de firmware",
+  "rowProduct": "Produto",
+  "rowVersion": "Versão",
+  "rowSource": "Origem",
+  "rowPackage": "Pacote",
+  "notKnownOfficialPackage": "não é um pacote oficial conhecido",
+  "rowLoader": "Loader",
+  "loaderKnown": "conhecido, verificado",
+  "loaderUnknown": "DESCONHECIDO (recusado)",
+  "notValidPackage": "Pacote inválido: {reason}",
+  "@notValidPackage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "useOfficialFwsc": "Use o arquivo .fwsc oficial da M-VAVE. Baixe aqui ou abra um que você já tenha.",
+  "downloadFromMvave": "Baixar da M-VAVE",
+  "openFwsc": "Abrir arquivo .fwsc…",
+  "pedalStep": "Pedal",
+  "rowModel": "Modelo",
+  "rowInstalled": "Instalado",
+  "notKnownOverBluetooth": "desconhecido por Bluetooth",
+  "updateModeLower": "modo de atualização",
+  "rowPort": "Porta",
+  "waitingInUpdateMode": "O pedal está esperando em modo de atualização, provavelmente de uma atualização interrompida. Atualizar de novo termina o trabalho.",
+  "noPocketAmpFound": "Nenhum Pocket AMP encontrado. Conecte com um cabo USB de dados, ligue-o, feche o app da M-VAVE e tente de novo.",
+  "connectByUsbHint": "Conecte o pedal por USB, ligue-o e feche qualquer outro app que use MIDI.",
+  "warnBackup": "Uma atualização de firmware pode sobrescrever alguns presets e o EQ deles. Quando consegue lê-los, o app faz backup dos 80 antes e oferece restaurá-los no fim.",
+  "warnCharge": "Carregue a bateria e use um cabo USB de dados confiável.",
+  "warnDontUnplug": "Não desconecte, não desligue nem deixe o computador suspender até o app avisar que terminou (cerca de 2 minutos).",
+  "warnOwnRisk": "Use por sua conta e risco. Esta é uma ferramenta da comunidade, sem ligação com a M-VAVE.",
+  "beforeYouUpdate": "Antes de atualizar",
+  "pedalUpToDate": "Seu pedal está atualizado",
+  "runsLatestOfficial": "Ele roda a {version}, o firmware mais recente da M-VAVE.",
+  "@runsLatestOfficial": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "runsFileVersion": "Ele roda a {version}, a versão deste arquivo.",
+  "@runsFileVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyOnVersion": "Já está nesta versão",
+  "updateReady": "Atualização pronta",
+  "fromVersionToVersion": "Da versão {from} para a {to}",
+  "@fromVersionToVersion": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "phaseBackup": "Fazendo backup dos seus presets",
+  "phasePreparing": "Verificando o pedal",
+  "phaseLoader": "Enviando o loader de atualização",
+  "phaseWaitingLoader": "Esperando o modo de atualização",
+  "phaseFlash": "Gravando o firmware",
+  "phaseRebooting": "Esperando o pedal reiniciar",
+  "updating": "Atualizando…",
+  "doNotUnplug": "Não desconecte nem desligue o pedal.",
+  "updateFinished": "Atualização concluída",
+  "updateFailed": "Falha na atualização",
+  "dismiss": "Dispensar",
+  "writeNewFirmwareQ": "Gravar o novo firmware?",
+  "interruptedUpdate": "Uma atualização interrompida pode deixar o pedal inutilizável. Mantenha-o conectado e ligado até o app avisar que terminou.",
+  "rebrandWarning": "Este é um {rebrand}, vendido como um {family} com outra marca. Isto grava o firmware do {family}: depois o pedal se apresenta como {family}, e este app não consegue recolocar o firmware do {rebrand}. {evidence} Se o hardware dele for diferente, o pedal pode parar de funcionar.",
+  "@rebrandWarning": {
+    "placeholders": {
+      "rebrand": {
+        "type": "String"
+      },
+      "family": {
+        "type": "String"
+      },
+      "evidence": {
+        "type": "String"
+      }
+    }
+  },
+  "noUnitUpdatedYet": "Nenhuma unidade foi atualizada assim ainda.",
+  "turnRebrandInto": "Transformar meu {rebrand} em um {family}. Aceito que isso pode inutilizar o pedal.",
+  "@turnRebrandInto": {
+    "placeholders": {
+      "rebrand": {
+        "type": "String"
+      },
+      "family": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownPackageWarning": "Este não é um pacote de firmware que o app conhece. Pode ser uma versão oficial mais nova ou um arquivo modificado: só o loader de atualização dentro dele foi verificado. Grave só se ele veio do site da própria M-VAVE.",
+  "iTrustFile": "Confio na origem deste arquivo.",
+  "iBackedUp": "Fiz backup dos meus presets e aceito o risco.",
+  "updateAction": "Atualizar",
+  "presetsPartBackup": "Os presets só podem ter backup parcial",
+  "presetsNoBackup": "Os presets não podem ter backup",
+  "oldLayoutBackupHelp": "Este firmware guarda os presets num formato antigo. Uma cópia bruta foi salva em:\n{path}\n\nDepois da atualização, dá para restaurar o P01 ao P79 a partir dela. O P80 não pode ser lido neste firmware e será perdido.\n\nNada foi gravado no pedal ainda.",
+  "@oldLayoutBackupHelp": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "otherLayoutBackupHelp": "Os presets deste pedal não estão no formato do Pocket AMP, então não podem ser restaurados no firmware novo. Uma cópia bruta foi salva em:\n{path}\n\nNada foi gravado no pedal ainda. Se continuar, os presets atuais dele podem ser perdidos para sempre.",
+  "@otherLayoutBackupHelp": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "updateWithoutBackup": "Atualizar sem backup"
 }
