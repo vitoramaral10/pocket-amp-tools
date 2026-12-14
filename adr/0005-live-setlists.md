@@ -1,6 +1,6 @@
 # ADR 0005: Setlists in the Live section
 
-- Status: Proposed
+- Status: Accepted (implemented in the setlists pull request)
 - Date: 2026-12-14
 - Effort: S-M
 
@@ -10,7 +10,9 @@ Live shows large preset buttons filtered by tags, but a gig needs an ordered lis
 
 ## Decision
 
-Add named setlists: an ordered list of preset slots with an optional note per entry. Live can show a setlist instead of the filtered grid, with next/previous. Setlists are stored beside `preset-details.json` and sync between devices through the existing sync channel (validated like any received file).
+Add named setlists: an ordered list of preset slots with an optional note per entry. Live can show a setlist instead of the filtered grid, with next/previous. Setlists are stored in `preset-details.json` itself (a `setlists` key, so one atomic file) and sync as one `setlists` item between devices through the existing sync channel (validated like any received file).
+
+In a setlist the arrows, Previous and Next step through its songs in order; a preset may appear twice. The limits are 50 setlists of 200 songs, notes of 200 characters.
 
 ## Alternatives considered
 

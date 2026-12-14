@@ -33,7 +33,15 @@ class LivePage extends StatelessWidget {
     PresetBackup draft,
     List<int> shown,
   ) {
-    void move(int by) => _move(workspace, shown, by);
+    void move(int by) {
+      if (workspace.activeSetlist != null) {
+        // In a setlist the arrows follow its order, a song at a time.
+        workspace.playSong(workspace.livePos + by);
+      } else {
+        _move(workspace, shown, by);
+      }
+    }
+
     return <ShortcutActivator, VoidCallback>{
       const SingleActivator(LogicalKeyboardKey.arrowLeft): () => move(-1),
       const SingleActivator(LogicalKeyboardKey.arrowUp): () => move(-1),
@@ -114,7 +122,13 @@ class LivePage extends StatelessWidget {
                         ),
                         const Divider(height: 1),
                         Expanded(
-                          child: shown.isEmpty
+                          child: workspace.activeSetlist != null
+                              ? _SetlistView(
+                                  workspace: workspace,
+                                  draft: draft,
+                                  setlist: workspace.activeSetlist!,
+                                )
+                              : shown.isEmpty
                               ? Padding(
                                   padding: const EdgeInsets.all(16),
                                   child: Text(
@@ -225,6 +239,7 @@ class _LiveFilterBar extends StatelessWidget {
               icon: const Icon(Icons.filter_list_off),
             ),
           FilterButton(details: details, count: draft.usableCount),
+          _SetlistMenu(workspace: workspace),
           IconButton(
             tooltip: 'Smaller buttons',
             onPressed: size > 0 ? () => workspace.setLiveSize(size - 1) : null,
@@ -473,6 +488,172 @@ class _PresetButton extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Picks the setlist Live plays, or the filtered grid, and opens the editor.
+class _SetlistMenu extends StatelessWidget {
+  const _SetlistMenu({required this.workspace});
+  final PresetWorkspace workspace;
+
+  static const int _none = -1, _edit = -2;
+
+  @override
+  Widget build(BuildContext context) {
+    final PresetDetails details = workspace.details;
+    return PopupMenuButton<int>(
+      tooltip: 'Setlist',
+      icon: Icon(
+        Icons.queue_music,
+        color: workspace.activeSetlist == null
+            ? null
+            : Theme.of(context).colorScheme.primary,
+      ),
+      onSelected: (int v) {
+        if (v == _edit) {
+          showSetlistEditor(context, workspace);
+        } else {
+          workspace.playSetlist(v == _none ? null : v);
+          workspace.playSong(0);
+        }
+      },
+      itemBuilder: (BuildContext context) => <PopupMenuEntry<int>>[
+        CheckedPopupMenuItem<int>(
+          value: _none,
+          checked: workspace.activeSetlist == null,
+          child: const Text('All presets (filter)'),
+        ),
+        for (final (int i, Setlist l) in details.setlists.indexed)
+          CheckedPopupMenuItem<int>(
+            value: i,
+            checked: workspace.liveSetlist == i,
+            child: Text(l.name),
+          ),
+        const PopupMenuDivider(),
+        const PopupMenuItem<int>(value: _edit, child: Text('Edit setlists…')),
+      ],
+    );
+  }
+}
+
+/// The songs of a setlist in order, large, with Previous and Next. A tap
+/// only puts the song's preset on the pedal.
+class _SetlistView extends StatelessWidget {
+  const _SetlistView({
+    required this.workspace,
+    required this.draft,
+    required this.setlist,
+  });
+  final PresetWorkspace workspace;
+  final PresetBackup draft;
+  final Setlist setlist;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme c = theme.colorScheme;
+    final int pos = workspace.livePos;
+    final List<SetlistEntry> songs = setlist.entries;
+    if (songs.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(
+          '"${setlist.name}" has no songs yet. Add some with Edit setlists….',
+          style: theme.textTheme.bodyLarge?.copyWith(color: c.onSurfaceVariant),
+        ),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Expanded(
+          child: ListView.builder(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            itemCount: songs.length,
+            itemBuilder: (BuildContext context, int i) {
+              final SetlistEntry e = songs[i];
+              final bool here = e.slot < draft.usableCount;
+              final bool selected = i == pos;
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Material(
+                  color: selected
+                      ? c.secondaryContainer
+                      : c.surfaceContainerHigh,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: selected
+                        ? BorderSide(color: c.primary, width: 3)
+                        : BorderSide.none,
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    selected: selected,
+                    enabled: here,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 6,
+                    ),
+                    leading: Text(
+                      '${i + 1}',
+                      style: theme.textTheme.headlineSmall,
+                    ),
+                    title: Text(
+                      here
+                          ? _presetName(workspace, draft, e.slot)
+                          : '${slotName(e.slot)} is not on this pedal',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleLarge,
+                    ),
+                    subtitle: Text(
+                      e.note.isEmpty
+                          ? slotName(e.slot)
+                          : '${slotName(e.slot)}  ·  ${e.note}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                    onTap: here ? () => workspace.playSong(i) : null,
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        const Divider(height: 1),
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  onPressed: pos > 0 ? () => workspace.playSong(pos - 1) : null,
+                  icon: const Icon(Icons.skip_previous),
+                  label: const Text('Previous'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(56),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: pos < songs.length - 1
+                      ? () => workspace.playSong(pos + 1)
+                      : null,
+                  icon: const Icon(Icons.skip_next),
+                  label: const Text('Next'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(56),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
