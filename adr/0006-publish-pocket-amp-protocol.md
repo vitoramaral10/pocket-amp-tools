@@ -1,6 +1,6 @@
 # ADR 0006: Publish the Pocket AMP protocol notes
 
-- Status: Proposed
+- Status: Accepted (implemented in the protocol notes pull request)
 - Date: 2026-12-14
 - Effort: S-M
 
@@ -10,7 +10,7 @@ Every sibling project documents its protocol (Tank-G, BlackBox, IR Box). Here on
 
 ## Decision
 
-Add `docs/protocol.md` (or `PROTOCOL.md`) covering what the app already uses: packet framing and checksum, the preset layout (92 bytes), the EQ table, live edit commands, IR and amp uploads, the BLE GATT service, and the update protocol summary. Mark each item as *measured on a Pocket AMP* or *inferred*.
+Add `PROTOCOL.md` at the repository root (`docs/` is the built website, which is replaced on every build) covering what the app already uses: packet framing and checksum, the preset layout (92 bytes), the EQ table, live edit commands, IR and amp uploads, the BLE GATT service, and the update protocol summary. Mark each item as *measured on a Pocket AMP* or *inferred*.
 
 ## Alternatives considered
 
