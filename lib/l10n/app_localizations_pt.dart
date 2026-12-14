@@ -968,4 +968,156 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pairAction => 'Parear';
+
+  @override
+  String get toneSignInAgain => 'O TONE3000 pediu que você entre de novo.';
+
+  @override
+  String get toneNoIr => 'Este tom não tem IR para baixar.';
+
+  @override
+  String get toneNoCapture => 'Este tom não tem captura A2 NAM para baixar.';
+
+  @override
+  String toneAddedToLibrary({required String name}) {
+    return '\"$name\" adicionado à sua biblioteca.';
+  }
+
+  @override
+  String get toneHoldsCab =>
+      ' Ela já traz o gabinete: presets que a tocam ficam com o bloco CAB desligado.';
+
+  @override
+  String whichIrOf({required String title}) {
+    return 'Qual IR de \"$title\"?';
+  }
+
+  @override
+  String whichCaptureOf({required String title}) {
+    return 'Qual captura de \"$title\"?';
+  }
+
+  @override
+  String get linkCopied => 'Link copiado: abra no navegador.';
+
+  @override
+  String get toneIrsTitle => 'IRs';
+
+  @override
+  String get toneCapturesTitle => 'Capturas';
+
+  @override
+  String get signOut => 'Sair';
+
+  @override
+  String get poweredBy => 'Com tecnologia TONE3000 · tone3000.com';
+
+  @override
+  String get toneWelcomeIr =>
+      'O TONE3000 hospeda capturas de amp e IRs gratuitas feitas pela comunidade. Entre com sua conta lá para ver o que está em alta, buscar e colocar IRs na sua biblioteca sem sair do app.';
+
+  @override
+  String get toneWelcomeCapture =>
+      'O TONE3000 hospeda capturas de amp e IRs gratuitas feitas pela comunidade. Entre com sua conta lá para ver o que está em alta, buscar e colocar capturas A2 na sua biblioteca sem sair do app.';
+
+  @override
+  String get toneApproveNote =>
+      'Você aprova o login em tone3000.com; o app nunca vê sua senha. Ele só lê suas listas e baixa o que você escolher.';
+
+  @override
+  String get signInWithTone => 'Entrar com o TONE3000';
+
+  @override
+  String get approveWithCode => 'Aprove o login no TONE3000 com este código:';
+
+  @override
+  String get openTone3000 => 'Abrir o TONE3000';
+
+  @override
+  String get waitingApprove =>
+      'Esperando você aprovar. Você pode usar um celular ou outro computador para isso.';
+
+  @override
+  String get toneSearchHint =>
+      'Buscar no TONE3000: um amp, um pedal, um criador…';
+
+  @override
+  String get toneNothingHere => 'Nada aqui para o pedal';
+
+  @override
+  String toneNoMatchIr({required String query}) {
+    return 'Nenhuma IR corresponde a \"$query\".';
+  }
+
+  @override
+  String toneNoMatchCapture({required String query}) {
+    return 'Nenhuma captura A2 NAM corresponde a \"$query\".';
+  }
+
+  @override
+  String get toneFavoriteIr =>
+      'Favorite um tom em tone3000.com e ele aparece aqui. O pedal aceita IRs.';
+
+  @override
+  String get toneFavoriteCapture =>
+      'Favorite um tom em tone3000.com e ele aparece aqui. O pedal aceita capturas A2 NAM.';
+
+  @override
+  String get toneEmptyListIr => 'Esta lista não tem IR no momento.';
+
+  @override
+  String get toneEmptyListCapture =>
+      'Esta lista não tem captura A2 NAM no momento.';
+
+  @override
+  String toneHiddenIrs({required int count}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count outros tons não são mostrados: aqui só aparecem IRs.',
+      one: '1 outro tom não é mostrado: aqui só aparecem IRs.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String toneHiddenCaptures({required int count}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count outros tons não são mostrados: o pedal aceita só capturas A2 NAM.',
+      one: '1 outro tom não é mostrado: o pedal aceita só capturas A2 NAM.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showMore => 'Mostrar mais';
+
+  @override
+  String byCreator({required String creator}) {
+    return 'por $creator';
+  }
+
+  @override
+  String get seeOnTone3000 => 'Ver no TONE3000';
+
+  @override
+  String get getAction => 'Baixar';
+
+  @override
+  String get listTrending => 'Em alta';
+
+  @override
+  String get listLatest => 'Recentes';
+
+  @override
+  String get listFavorites => 'Favoritos';
+
+  @override
+  String get listDownloaded => 'Baixados';
+
+  @override
+  String get listMine => 'Meus';
 }
