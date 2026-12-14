@@ -11,6 +11,7 @@ import '../app_update.dart';
 import '../app_version.dart';
 import '../assistant/assistant.dart';
 import '../assistant/providers.dart';
+import '../../l10n/l10n.dart';
 import 'editor_settings.dart';
 
 /// The app's settings, one card per subject.
@@ -23,7 +24,7 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Settings')),
+    appBar: AppBar(title: Text(context.l10n.settingsTitle)),
     body: ListView(
       padding: const EdgeInsets.all(24),
       children: <Widget>[
@@ -39,6 +40,15 @@ class SettingsPage extends StatelessWidget {
             child: const Padding(
               padding: EdgeInsets.only(top: 16),
               child: EditorSettingsCard(),
+            ),
+          ),
+        ),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: const Padding(
+              padding: EdgeInsets.only(top: 16),
+              child: LanguageSettingsCard(),
             ),
           ),
         ),

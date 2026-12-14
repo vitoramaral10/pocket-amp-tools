@@ -1,6 +1,6 @@
-# ADR 0004: Translate the app interface to Portuguese (Brazil)
+# ADR 0004: Internationalise the app, starting with Portuguese (Brazil), Spanish and English
 
-- Status: Proposed
+- Status: Accepted, in progress (infrastructure and the Live section are done; the other sections follow)
 - Date: 2026-12-14
 - Effort: M
 
@@ -10,17 +10,19 @@ The app is English only. The website already has a Portuguese version (`docs/pt-
 
 ## Decision
 
-Move all UI strings to Flutter's `gen-l10n` (ARB files), ship English and `pt_BR`, follow the system language with a setting to override. The assistant's system prompt and the pedal-knowledge text stay in English; the assistant answers in the user's language. Strings in logs and the bug-report text stay English so reports remain readable.
+Move all UI strings to Flutter's `gen-l10n` (ARB files) and make the app properly internationalised, not just translated once: English is the template, with Portuguese (Brazil, `pt`) and Spanish (`es`) first, and a new language is one more ARB file. The app follows the system language, with a **Settings → Language** choice to override it; a language the app does not have falls back to English. The assistant's system prompt and the pedal-knowledge text stay in English; the assistant answers in the user's language. Strings in logs and the bug-report text stay English so reports remain readable.
 
 ## Alternatives considered
 
 - Community translations without l10n infrastructure: not maintainable.
-- Spanish too: later, once the pipeline exists.
+- Portuguese only, Spanish later: rejected on the owner's request; the pipeline is the same, so all three start together.
+- A hand-written string table without `gen-l10n`: no plural or placeholder checking.
 
 ## Consequences
 
-- One-off cost to extract strings; every new string needs an ARB entry afterwards (add a CI check).
-- Layout tests in `test_screens/` must also run in Portuguese because strings are longer.
+- One-off cost to extract strings; every new string needs an ARB entry in each language afterwards. CI regenerates the localizations and fails if they differ from what is committed, and a test fails when a language lacks a text of English or changes its placeholders.
+- The move is done section by section, so the app is a mix until it ends. `context.l10n` falls back to English when nothing provides the delegates, so widgets under test need no change. Done: navigation, Live, setlists, the Settings page's own cards (editor, zoom, language). To do: Presets, Library, Firmware, Backups, Sync, TONE3000, the assistant, onboarding, the status messages built outside widgets, and the Settings cards not yet moved.
+- Layout tests in `test_screens/` must also run in Portuguese and Spanish because strings are longer; the converted sections are already checked at phone width in both.
 
 ## Source and licence
 

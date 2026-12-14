@@ -19,6 +19,10 @@ This app writes firmware. A bad change can leave someone's pedal unusable, so:
 - Do not loosen the safety checks (known loader hash, product name, final identity) without discussing it in an issue first.
 - Do not commit firmware files (`.fwsc`, `.bin`). They belong to M-VAVE; the app downloads them from M-VAVE's server.
 
+## Translations
+
+The app speaks English, Portuguese (Brazil) and Spanish. Texts live in `lib/l10n/app_en.arb` (the template), `app_pt.arb` and `app_es.arb`, and are read with `context.l10n.theText`. After changing an `.arb` file run `flutter gen-l10n` and commit the generated files in `lib/l10n/`; CI fails when they are out of date, and a test fails when a language lacks a text of English or changes its placeholders. A new text needs an entry in all three files. Not every screen has been moved to this yet; the rest are still plain English strings in the code, and moving one is a welcome contribution.
+
 ## Development
 
 Requires Flutter 3.47 or newer.

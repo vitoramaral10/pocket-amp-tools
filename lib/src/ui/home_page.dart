@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
+import '../../l10n/l10n.dart';
 import '../app_update.dart';
 import '../app_version.dart';
 import '../assistant/agent.dart';
@@ -1523,14 +1524,22 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
 
   // --- view -----------------------------------------------------------------
 
-  static const List<(IconData, IconData, String)> _sections =
-      <(IconData, IconData, String)>[
-        (Icons.tune_outlined, Icons.tune, 'Presets'),
-        (Icons.library_music_outlined, Icons.library_music, 'Library'),
-        (Icons.system_update_alt_outlined, Icons.system_update_alt, 'Firmware'),
-        (Icons.inventory_2_outlined, Icons.inventory_2, 'Backups'),
-        (Icons.music_note_outlined, Icons.music_note, 'Live'),
-      ];
+  static const List<(IconData, IconData)> _sections = <(IconData, IconData)>[
+    (Icons.tune_outlined, Icons.tune),
+    (Icons.library_music_outlined, Icons.library_music),
+    (Icons.system_update_alt_outlined, Icons.system_update_alt),
+    (Icons.inventory_2_outlined, Icons.inventory_2),
+    (Icons.music_note_outlined, Icons.music_note),
+  ];
+
+  /// The name of section [i] in the language in use.
+  String _sectionLabel(int i) => switch (i) {
+    0 => context.l10n.sectionPresets,
+    1 => context.l10n.sectionLibrary,
+    2 => context.l10n.sectionFirmware,
+    3 => context.l10n.sectionBackups,
+    _ => context.l10n.sectionLive,
+  };
 
   /// Firmware updates go only over USB, and on a phone the pedal is mostly
   /// on Bluetooth: there the section shows only with a pedal on the cable.
@@ -1672,12 +1681,11 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
                   onDestinationSelected: (int i) => _go(_shown[i]),
                   labelType: NavigationRailLabelType.all,
                   destinations: <NavigationRailDestination>[
-                    for (final (IconData off, IconData on, String label)
-                        in _shown.map((int i) => _sections[i]))
+                    for (final int i in _shown)
                       NavigationRailDestination(
-                        icon: Icon(off),
-                        selectedIcon: Icon(on),
-                        label: Text(label),
+                        icon: Icon(_sections[i].$1),
+                        selectedIcon: Icon(_sections[i].$2),
+                        label: Text(_sectionLabel(i)),
                       ),
                   ],
                 ),
@@ -1692,12 +1700,11 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
               selectedIndex: _shown.indexOf(_section),
               onDestinationSelected: (int i) => _go(_shown[i]),
               destinations: <NavigationDestination>[
-                for (final (IconData off, IconData on, String label)
-                    in _shown.map((int i) => _sections[i]))
+                for (final int i in _shown)
                   NavigationDestination(
-                    icon: Icon(off),
-                    selectedIcon: Icon(on),
-                    label: label,
+                    icon: Icon(_sections[i].$1),
+                    selectedIcon: Icon(_sections[i].$2),
+                    label: _sectionLabel(i),
                   ),
               ],
             ),

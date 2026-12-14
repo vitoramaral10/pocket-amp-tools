@@ -1,0 +1,156 @@
+{
+  "@@locale": "pt",
+  "sectionPresets": "Presets",
+  "sectionLibrary": "Biblioteca",
+  "sectionFirmware": "Firmware",
+  "sectionBackups": "Backups",
+  "sectionLive": "Ao vivo",
+  "settingsTitle": "Configurações",
+  "settingSaveFailed": "Não foi possível salvar a configuração: {error}",
+  "@settingSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "zoomTitle": "Zoom",
+  "zoomHelp": "Desenha textos e gráficos maiores, para ler a tela de longe.",
+  "editorSettingsTitle": "Editor de presets",
+  "confirmWriteTitle": "Perguntar antes de gravar no pedal",
+  "confirmWriteHelp": "Desligado: Gravar no pedal e Ctrl+S gravam suas edições na hora. Restaurar um backup sobre presets que não foram lidos do pedal sempre pergunta.",
+  "languageTitle": "Idioma",
+  "languageHelp": "Vale na hora. Alguns textos, como mensagens de erro e o relatório de bug, ainda não foram traduzidos.",
+  "languageSystem": "Igual ao sistema",
+  "languageEnglish": "English",
+  "languagePortuguese": "Português (Brasil)",
+  "liveEmptyTitle": "Toque seus presets",
+  "liveEmptyConnected": "Leia os presets do pedal para trocar entre eles aqui, com botões grandes.",
+  "liveEmptyDisconnected": "Conecte o pedal e leia os presets para trocar entre eles aqui, com botões grandes.",
+  "readPresetsFromPedal": "Ler os presets do pedal",
+  "noPresetMatchesFilter": "Nenhum preset corresponde ao filtro.",
+  "removeLabel": "Remover {label}",
+  "@removeLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "minStars": "{stars}+ estrelas",
+  "@minStars": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "removeRating": "Remover a nota",
+  "presetCount": "{count, plural, =1{1 preset} other{{count} presets}}",
+  "@presetCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "presetCountFiltered": "{shown} de {total} presets",
+  "@presetCountFiltered": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "clearFilter": "Limpar o filtro",
+  "smallerButtons": "Botões menores",
+  "largerButtons": "Botões maiores",
+  "starsOfFive": "{stars} de 5 estrelas",
+  "@starsOfFive": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "edit": "Editar",
+  "eqHead": "Início",
+  "eqTail": "Fim",
+  "blockN": "Bloco {n}",
+  "@blockN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setlistTooltip": "Setlist",
+  "allPresetsFilter": "Todos os presets (filtro)",
+  "editSetlists": "Editar setlists…",
+  "setlistNoSongs": "\"{name}\" ainda não tem músicas. Adicione algumas em Editar setlists….",
+  "@setlistNoSongs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "songNotOnPedal": "{slot} não existe neste pedal",
+  "@songNotOnPedal": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "previous": "Anterior",
+  "next": "Próxima",
+  "setlistsTitle": "Setlists",
+  "done": "Pronto",
+  "noSetlistsYet": "Ainda não há setlists.",
+  "newSetlist": "Nova setlist",
+  "removeSetlist": "Remover esta setlist",
+  "setlistDefaultName": "Setlist {n}",
+  "@setlistDefaultName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nameLabel": "Nome",
+  "addPresetsHint": "Adicione os presets na ordem em que você toca.",
+  "noteHint": "Nota (tom, andamento, deixa…)",
+  "removeFromSetlist": "Remover da setlist",
+  "presetNumber": "Número do preset",
+  "rangeHint": "1 a {count}",
+  "@rangeHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rangeError": "De 1 a {count}",
+  "@rangeError": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "add": "Adicionar",
+  "addOpenPreset": "Adicionar o preset aberto ({slot})",
+  "@addOpenPreset": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "setlistPointsToSlot": "Uma música aponta para um slot, não para um som: se o slot for gravado de novo, a música toca o som novo.",
+  "languageSpanish": "Español"
+}

@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'l10n/l10n.dart';
 import 'src/midi/midi_backend.dart';
 import 'src/ui/app_theme.dart';
 import 'src/ui/editor_settings.dart';
@@ -12,6 +14,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Telemetry.startIfAllowed();
   await EditorSettings.loadZoom();
+  await EditorSettings.loadLanguage();
   runApp(const PocketAmpApp());
 }
 
@@ -23,8 +26,25 @@ class PocketAmpApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<String?>(
+      valueListenable: EditorSettings.language,
+      builder: (BuildContext context, String? code, _) => _app(code),
+    );
+  }
+
+  Widget _app(String? language) {
     return MaterialApp(
       title: 'Pocket AMP Tools',
+      // Null follows the system; a language it is not translated to falls
+      // back to English.
+      locale: language == null ? null : Locale(language),
+      localizationsDelegates: const <LocalizationsDelegate<Object>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: themeFrom(lightColors),
       darkTheme: themeFrom(darkColors),
