@@ -1650,4 +1650,257 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get updateWithoutBackup => 'Atualizar sem backup';
+
+  @override
+  String get reportsExplained =>
+      'Os relatórios ajudam a corrigir falhas e mostram quais pedais atualizam bem. Eles contêm o erro, as últimas linhas do log, a versão do app, seu sistema e os nomes do pedal e do firmware. Nenhum preset, arquivo ou nome de usuário é enviado, e seu endereço IP não é guardado. Você pode mudar isso depois no botão de bug no alto.';
+
+  @override
+  String get onbWelcome => 'Bem-vindo ao Pocket AMP Tools';
+
+  @override
+  String get onbEdit =>
+      'Edite os 80 presets de um Pocket AMP, seja qual for a marca impressa nele, e ouça cada mudança no pedal';
+
+  @override
+  String get onbSend =>
+      'Envie suas próprias IRs e capturas de amp para os slots de CAB e AMP dele';
+
+  @override
+  String get onbUpdate =>
+      'Atualize o firmware dele. Seus presets passam por backup antes';
+
+  @override
+  String get onbConnect => 'Conecte o pedal';
+
+  @override
+  String get onbCharge => 'Carregue-o e ligue-o';
+
+  @override
+  String get onbCable =>
+      'Use um cabo USB de dados. Muitos cabos só carregam, e com eles o pedal não é encontrado';
+
+  @override
+  String get onbCloseApps =>
+      'Feche o app da M-VAVE, DAWs e abas do navegador com Web MIDI: só um app pode falar com o pedal por vez';
+
+  @override
+  String get onbReportsTitle => 'Enviar relatórios de erro?';
+
+  @override
+  String get onbReportsWhy =>
+      'Eles ajudam a corrigir falhas e mostram quais pedais atualizam bem';
+
+  @override
+  String get onbReportsSent =>
+      'Enviado: o erro, as últimas linhas do log, a versão do app, o sistema e os nomes do pedal e do firmware';
+
+  @override
+  String get onbReportsNever =>
+      'Nunca enviado: presets, arquivos ou seu nome de usuário. Seu endereço IP não é guardado';
+
+  @override
+  String get onbReportsLater => 'Mude depois no botão de bug no alto';
+
+  @override
+  String pageOf({required int page, required int count}) {
+    return 'Página $page de $count';
+  }
+
+  @override
+  String get back => 'Voltar';
+
+  @override
+  String get start => 'Começar';
+
+  @override
+  String get turnOnBluetooth =>
+      'Ligue o Bluetooth e permita \"Dispositivos próximos\".';
+
+  @override
+  String notPairedBle({required String reason}) {
+    return 'Não pareou: $reason';
+  }
+
+  @override
+  String get lookingForPocketAmp => 'Procurando um Pocket AMP por perto…';
+
+  @override
+  String get noUnpairedPedal =>
+      'Nenhum pedal sem pareamento ao alcance. Ligue o pedal, mantenha-o perto e procure de novo. Um pedal já pareado é encontrado por Detectar de novo.';
+
+  @override
+  String get lookAgain => 'Procurar de novo';
+
+  @override
+  String get newConversation => 'Nova conversa';
+
+  @override
+  String get chooseAiService =>
+      'Escolha o serviço de IA, o modelo e sua chave de API para começar.';
+
+  @override
+  String get openSettings => 'Abrir configurações';
+
+  @override
+  String get ideaBlues => 'Faça do P01 um blues com crunch';
+
+  @override
+  String get ideaSlapback => 'Ligue um delay slapback curto';
+
+  @override
+  String get ideaIrs => 'Que IRs eu tenho na biblioteca?';
+
+  @override
+  String get ideaCab => 'Coloque uma IR de gabinete 4x12 num slot de CAB livre';
+
+  @override
+  String get assistantIntro =>
+      'Peça um som, ou diga o que mudar: blocos, modelos, knobs, a cadeia, o EQ, os arquivos da biblioteca. Ele edita o editor e, com o pedal conectado, você ouve na hora.';
+
+  @override
+  String get declined => 'Recusado';
+
+  @override
+  String get writesPedalMemory =>
+      'Isto grava na memória do pedal e não pode ser desfeito pelo app.';
+
+  @override
+  String get decline => 'Recusar';
+
+  @override
+  String get allow => 'Permitir';
+
+  @override
+  String get askTheAssistant => 'Pergunte ao assistente…';
+
+  @override
+  String get stop => 'Parar';
+
+  @override
+  String get sendAction => 'Enviar';
+
+  @override
+  String get assistantSettingsSaved => 'Configurações do assistente salvas.';
+
+  @override
+  String couldNotSaveAssistant({required String reason}) {
+    return 'Não foi possível salvar as configurações do assistente: $reason';
+  }
+
+  @override
+  String get assistantCardHelp =>
+      'O assistente envia seu pedido e o preset a este serviço e coloca a resposta no editor.';
+
+  @override
+  String get serviceField => 'Serviço';
+
+  @override
+  String get otherOpenAi => 'Outro (endereço compatível com OpenAI)';
+
+  @override
+  String get addressField => 'Endereço';
+
+  @override
+  String get modelField => 'Modelo';
+
+  @override
+  String get apiKeyLocal => 'Chave de API (não precisa neste computador)';
+
+  @override
+  String get apiKey => 'Chave de API';
+
+  @override
+  String get keyKeptPlain => 'Guardada neste computador, em texto simples.';
+
+  @override
+  String get autoWriteTitle => 'Gravar no pedal sem perguntar';
+
+  @override
+  String get autoWriteHelp =>
+      'Desligado: o assistente pergunta antes de enviar um arquivo a um slot ou gravar presets. Ligado: ele faz isso sozinho; o slot que ele substitui é perdido para sempre.';
+
+  @override
+  String get getKeyAt => 'Pegue uma chave em ';
+
+  @override
+  String get copyAddress => 'Copiar endereço';
+
+  @override
+  String get addressCopied => 'Endereço copiado.';
+
+  @override
+  String get logTitle => 'Log';
+
+  @override
+  String logLines({required int count}) {
+    return '$count linhas de log';
+  }
+
+  @override
+  String get copyForBugReport => 'Copiar para um relatório de bug';
+
+  @override
+  String get tellMeNewVersion => 'Avise-me quando sair uma versão nova';
+
+  @override
+  String updateCardHelp({required String version}) {
+    return 'Você tem a versão $version. Uma vez por dia o app pergunta ao GitHub qual é a versão mais recente; nada sobre você é enviado.';
+  }
+
+  @override
+  String get updBlockBluetooth =>
+      'O pedal está conectado por Bluetooth. A atualização de firmware precisa do cabo USB.';
+
+  @override
+  String updBlockUnsupported({required String family}) {
+    return 'Este pacote é para \"$family\", que esta ferramenta não suporta.';
+  }
+
+  @override
+  String get updBlockLoader =>
+      'O pacote traz um loader de atualização desconhecido; recusado.';
+
+  @override
+  String updBlockPresetsOnly({required String family}) {
+    return '\"$family\" não está na lista de pedais confirmados como Pocket AMP. Os presets dele podem ser usados, mas o firmware não é atualizado: um pedal diferente com o mesmo chip seria inutilizado.';
+  }
+
+  @override
+  String updBlockFamily({required String pedal, required String package}) {
+    return 'O pedal é um \"$pedal\", mas o pacote é para \"$package\".';
+  }
+
+  @override
+  String updBlockSameVersion({required String version}) {
+    return 'O pedal já roda a versão $version. Ele não reinstala a versão que já tem.';
+  }
+
+  @override
+  String get updAnotherPedal =>
+      'Outro pedal está conectado. Desconecte-o e deixe só o pedal a atualizar.';
+
+  @override
+  String updIdentityNotConfirmed({
+    required String expected,
+    required String got,
+  }) {
+    return 'O pedal não confirmou a identidade dele (esperado \"$expected\", recebido $got). Clique em Detectar de novo.';
+  }
+
+  @override
+  String get updNothing => 'nada';
+
+  @override
+  String updWrongResult({required String result, required String expected}) {
+    return 'O pedal reiniciou como \"$result\", não como \"$expected\". O firmware novo pode não ter sido aceito; tente a atualização de novo.';
+  }
+
+  @override
+  String get updDidNotReturn =>
+      'O pedal não voltou. Não o desconecte: reconecte-o, abra este app de novo e rode a atualização mais uma vez; ela continua a partir do modo de atualização.';
+
+  @override
+  String get updStoppedAfterStart =>
+      'O pedal parou depois de ler o início da atualização e não a aceitou. O firmware dele não foi alterado.';
 }

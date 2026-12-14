@@ -161,13 +161,14 @@ class _AssistantSettingsCardState extends State<AssistantSettingsCard> {
   }
 
   Future<void> _save() async {
+    final AppLocalizations l = context.l10n;
     setState(() => _saving = true);
     String done;
     try {
       await _settings.save();
-      done = 'Assistant settings saved.';
+      done = l.assistantSettingsSaved;
     } catch (e) {
-      done = 'Could not save the assistant settings: $e';
+      done = l.couldNotSaveAssistant(reason: '$e');
     }
     if (mounted) {
       setState(() => _saving = false);
@@ -195,13 +196,15 @@ class _AssistantSettingsCardState extends State<AssistantSettingsCard> {
                     children: <Widget>[
                       const Icon(Icons.auto_awesome),
                       const SizedBox(width: 12),
-                      Text('Assistant', style: theme.textTheme.titleMedium),
+                      Text(
+                        context.l10n.assistant,
+                        style: theme.textTheme.titleMedium,
+                      ),
                     ],
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'The assistant sends your request and the preset to this '
-                    'service and puts its answer in the editor.',
+                    context.l10n.assistantCardHelp,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -209,7 +212,7 @@ class _AssistantSettingsCardState extends State<AssistantSettingsCard> {
                   const SizedBox(height: 16),
                   DropdownMenu<String>(
                     initialSelection: _provider,
-                    label: const Text('Service'),
+                    label: Text(context.l10n.serviceField),
                     expandedInsets: EdgeInsets.zero,
                     enableFilter: true,
                     requestFocusOnTap: true,
@@ -218,9 +221,9 @@ class _AssistantSettingsCardState extends State<AssistantSettingsCard> {
                     dropdownMenuEntries: <DropdownMenuEntry<String>>[
                       for (final AiProvider p in aiProviders)
                         DropdownMenuEntry<String>(value: p.id, label: p.name),
-                      const DropdownMenuEntry<String>(
+                      DropdownMenuEntry<String>(
                         value: '',
-                        label: 'Other (OpenAI-compatible address)',
+                        label: context.l10n.otherOpenAi,
                       ),
                     ],
                   ),
@@ -230,19 +233,19 @@ class _AssistantSettingsCardState extends State<AssistantSettingsCard> {
                   if (provider == null || provider.local) ...<Widget>[
                     TextField(
                       controller: _url,
-                      decoration: const InputDecoration(
-                        labelText: 'Address',
+                      decoration: InputDecoration(
+                        labelText: context.l10n.addressField,
                         hintText: 'https://…/v1',
-                        border: OutlineInputBorder(),
+                        border: const OutlineInputBorder(),
                       ),
                     ),
                     const SizedBox(height: 12),
                   ],
                   TextField(
                     controller: _model,
-                    decoration: const InputDecoration(
-                      labelText: 'Model',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: context.l10n.modelField,
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -251,9 +254,9 @@ class _AssistantSettingsCardState extends State<AssistantSettingsCard> {
                     obscureText: true,
                     decoration: InputDecoration(
                       labelText: provider?.local ?? false
-                          ? 'API key (not needed on this computer)'
-                          : 'API key',
-                      helperText: 'Kept on this computer, in plain text.',
+                          ? context.l10n.apiKeyLocal
+                          : context.l10n.apiKey,
+                      helperText: context.l10n.keyKeptPlain,
                       border: const OutlineInputBorder(),
                     ),
                   ),
@@ -264,19 +267,15 @@ class _AssistantSettingsCardState extends State<AssistantSettingsCard> {
                     contentPadding: EdgeInsets.zero,
                     value: _autoWrite,
                     onChanged: (bool v) => setState(() => _autoWrite = v),
-                    title: const Text('Write to the pedal without asking'),
-                    subtitle: const Text(
-                      'Off: the assistant asks before it sends a file to a '
-                      'slot or writes presets. On: it does them on its own; '
-                      'a slot it replaces is lost for good.',
-                    ),
+                    title: Text(context.l10n.autoWriteTitle),
+                    subtitle: Text(context.l10n.autoWriteHelp),
                   ),
                   const SizedBox(height: 16),
                   Align(
                     alignment: Alignment.centerRight,
                     child: FilledButton(
                       onPressed: _saving ? null : _save,
-                      child: const Text('Save'),
+                      child: Text(context.l10n.save),
                     ),
                   ),
                 ],
@@ -298,7 +297,7 @@ class _KeyLink extends StatelessWidget {
       padding: const EdgeInsets.only(top: 8),
       child: Row(
         children: <Widget>[
-          Text('Get a key at ', style: theme.textTheme.bodySmall),
+          Text(context.l10n.getKeyAt, style: theme.textTheme.bodySmall),
           Flexible(
             child: SelectableText(
               url,
@@ -309,14 +308,14 @@ class _KeyLink extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Copy address',
+            tooltip: context.l10n.copyAddress,
             iconSize: 18,
             visualDensity: VisualDensity.compact,
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: url));
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Address copied.')),
+                  SnackBar(content: Text(context.l10n.addressCopied)),
                 );
               }
             },
@@ -340,8 +339,8 @@ class LogCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
         initiallyExpanded: true,
-        title: const Text('Log'),
-        subtitle: Text('${lines.length} log lines'),
+        title: Text(context.l10n.logTitle),
+        subtitle: Text(context.l10n.logLines(count: lines.length)),
         children: <Widget>[
           Align(
             alignment: Alignment.centerRight,
@@ -357,7 +356,7 @@ class LogCard extends StatelessWidget {
                       ),
                     ),
               icon: const Icon(Icons.copy, size: 18),
-              label: const Text('Copy for a bug report'),
+              label: Text(context.l10n.copyForBugReport),
             ),
           ),
           Container(
@@ -428,11 +427,8 @@ class _AppUpdatesCardState extends State<AppUpdatesCard> {
     margin: EdgeInsets.zero,
     child: SwitchListTile(
       secondary: const Icon(Icons.system_update_outlined),
-      title: const Text('Tell me when a new version is out'),
-      subtitle: const Text(
-        'You have version $appVersion. Once a day the app asks GitHub which '
-        'version is the latest; nothing about you is sent.',
-      ),
+      title: Text(context.l10n.tellMeNewVersion),
+      subtitle: Text(context.l10n.updateCardHelp(version: appVersion)),
       value: _on ?? false,
       onChanged: _u == null
           ? null

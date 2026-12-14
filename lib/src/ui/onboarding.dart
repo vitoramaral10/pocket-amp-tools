@@ -3,6 +3,9 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+
+import '../../l10n/l10n.dart';
+
 import 'package:path_provider/path_provider.dart';
 
 import '../telemetry.dart';
@@ -30,14 +33,6 @@ Future<File> _seenFile() async => File(
   '${(await getApplicationSupportDirectory()).path}'
   '${Platform.pathSeparator}onboarded',
 );
-
-/// What error reports hold, shown wherever the user is asked about them.
-const String reportsExplained =
-    'Reports help fix crashes and show which pedals update well. They hold '
-    'the error, the recent log lines, the app version, your system, and the '
-    'pedal and firmware names. No presets, files or user name are sent, and '
-    'your IP address is not stored. You can change this later with the bug '
-    'button at the top.';
 
 /// The first-run introduction. With error reporting built in, its last page
 /// asks for that permission, so the answer is stored too.
@@ -71,24 +66,16 @@ typedef _Point = (IconData, String);
 class _OnboardingDialogState extends State<OnboardingDialog> {
   int _page = 0;
 
-  static final List<_Page> _pages = <_Page>[
+  List<_Page> get _pages => _buildPages(context.l10n);
+
+  static List<_Page> _buildPages(AppLocalizations l) => <_Page>[
     (
       (_) => Image.asset('assets/icon/app_icon.png', width: 96, height: 96),
-      'Welcome to Pocket AMP Tools',
+      l.onbWelcome,
       <_Point>[
-        (
-          Icons.tune,
-          'Edit the 80 presets of a Pocket AMP, whatever brand is printed '
-              'on it, and hear each change on the pedal',
-        ),
-        (
-          Icons.library_music_outlined,
-          'Send your own IRs and amp captures to its CAB and AMP slots',
-        ),
-        (
-          Icons.system_update_alt,
-          'Update its firmware. Your presets are backed up first',
-        ),
+        (Icons.tune, l.onbEdit),
+        (Icons.library_music_outlined, l.onbSend),
+        (Icons.system_update_alt, l.onbUpdate),
       ],
     ),
     (
@@ -113,19 +100,11 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
           ],
         ],
       ),
-      'Connect the pedal',
+      l.onbConnect,
       <_Point>[
-        (Icons.battery_charging_full, 'Charge it and turn it on'),
-        (
-          Icons.cable,
-          'Use a USB data cable. Many cables only charge, and the pedal is '
-              'not found with them',
-        ),
-        (
-          Icons.do_not_disturb_on_outlined,
-          'Close the M-VAVE app, DAWs and browser tabs with Web MIDI: only one '
-              'app can talk to the pedal at a time',
-        ),
+        (Icons.battery_charging_full, l.onbCharge),
+        (Icons.cable, l.onbCable),
+        (Icons.do_not_disturb_on_outlined, l.onbCloseApps),
       ],
     ),
     (
@@ -134,26 +113,12 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
         size: 72,
         color: c.onPrimaryContainer,
       ),
-      'Send error reports?',
+      l.onbReportsTitle,
       <_Point>[
-        (
-          Icons.bug_report_outlined,
-          'They help fix crashes and show which pedals update well',
-        ),
-        (
-          Icons.check_circle_outline,
-          'Sent: the error, recent log lines, app version, system, and the '
-              'pedal and firmware names',
-        ),
-        (
-          Icons.block,
-          'Never sent: presets, files or your user name. Your IP address is '
-              'not stored',
-        ),
-        (
-          Icons.settings_outlined,
-          'Change it later with the bug button at the top',
-        ),
+        (Icons.bug_report_outlined, l.onbReportsWhy),
+        (Icons.check_circle_outline, l.onbReportsSent),
+        (Icons.block, l.onbReportsNever),
+        (Icons.settings_outlined, l.onbReportsLater),
       ],
     ),
   ];
@@ -238,7 +203,10 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                     ),
                     const SizedBox(height: 8),
                     Semantics(
-                      label: 'Page ${_page + 1} of $_count',
+                      label: context.l10n.pageOf(
+                        page: _page + 1,
+                        count: _count,
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
@@ -269,30 +237,30 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                   if (_page > 0)
                     TextButton(
                       onPressed: () => setState(() => _page--),
-                      child: const Text('Back'),
+                      child: Text(context.l10n.back),
                     ),
                   const Spacer(),
                   if (_last && widget.askReports) ...<Widget>[
                     TextButton(
                       onPressed: () => Navigator.pop(context, false),
-                      child: const Text("Don't send"),
+                      child: Text(context.l10n.dontSend),
                     ),
                     const SizedBox(width: 8),
                     FilledButton(
                       onPressed: () => Navigator.pop(context, true),
-                      child: const Text('Send reports'),
+                      child: Text(context.l10n.sendReports),
                     ),
                   ] else if (_last)
                     FilledButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Start'),
+                      child: Text(context.l10n.start),
                     )
                   else
                     FilledButton.icon(
                       onPressed: () => setState(() => _page++),
                       iconAlignment: IconAlignment.end,
                       icon: const Icon(Icons.arrow_forward),
-                      label: const Text('Next'),
+                      label: Text(context.l10n.next),
                     ),
                 ],
               ),

@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pocket_amp_tools/l10n/l10n.dart';
 import 'package:pocket_amp_tools/src/firmware_package.dart';
 import 'package:pocket_amp_tools/src/midi/ble/ble_backend.dart';
 import 'package:pocket_amp_tools/src/midi/ble/gatt.dart';
@@ -188,6 +190,22 @@ void main() {
       buildFwsc(loader: Uint8List(64)),
     );
     expect(u.blockers(pkg, p).first, contains('USB cable'));
+  });
+
+  test('the reasons not to update come in the language asked for', () async {
+    final _Radio radio = _Radio(
+      FakePedal(image: Uint8List(1024), bank: demoBank()),
+      devices: const <BleDeviceInfo>[_pocket],
+    );
+    final PedalUpdater u = PedalUpdater(
+      CombinedBackend(_NoUsb(), BleBackend(client: radio)),
+      texts: () => lookupAppLocalizations(const Locale('pt')),
+    );
+    final DetectedPedal p = (await u.detect())!;
+    final FirmwarePackage pkg = FirmwarePackage.parse(
+      buildFwsc(loader: Uint8List(64)),
+    );
+    expect(u.blockers(pkg, p).first, contains('cabo USB'));
   });
 
   test('a cut-off answer does not swallow the next one', () async {

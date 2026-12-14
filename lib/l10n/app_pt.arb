@@ -1278,5 +1278,163 @@
       }
     }
   },
-  "updateWithoutBackup": "Atualizar sem backup"
+  "updateWithoutBackup": "Atualizar sem backup",
+  "reportsExplained": "Os relatórios ajudam a corrigir falhas e mostram quais pedais atualizam bem. Eles contêm o erro, as últimas linhas do log, a versão do app, seu sistema e os nomes do pedal e do firmware. Nenhum preset, arquivo ou nome de usuário é enviado, e seu endereço IP não é guardado. Você pode mudar isso depois no botão de bug no alto.",
+  "onbWelcome": "Bem-vindo ao Pocket AMP Tools",
+  "onbEdit": "Edite os 80 presets de um Pocket AMP, seja qual for a marca impressa nele, e ouça cada mudança no pedal",
+  "onbSend": "Envie suas próprias IRs e capturas de amp para os slots de CAB e AMP dele",
+  "onbUpdate": "Atualize o firmware dele. Seus presets passam por backup antes",
+  "onbConnect": "Conecte o pedal",
+  "onbCharge": "Carregue-o e ligue-o",
+  "onbCable": "Use um cabo USB de dados. Muitos cabos só carregam, e com eles o pedal não é encontrado",
+  "onbCloseApps": "Feche o app da M-VAVE, DAWs e abas do navegador com Web MIDI: só um app pode falar com o pedal por vez",
+  "onbReportsTitle": "Enviar relatórios de erro?",
+  "onbReportsWhy": "Eles ajudam a corrigir falhas e mostram quais pedais atualizam bem",
+  "onbReportsSent": "Enviado: o erro, as últimas linhas do log, a versão do app, o sistema e os nomes do pedal e do firmware",
+  "onbReportsNever": "Nunca enviado: presets, arquivos ou seu nome de usuário. Seu endereço IP não é guardado",
+  "onbReportsLater": "Mude depois no botão de bug no alto",
+  "pageOf": "Página {page} de {count}",
+  "@pageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "back": "Voltar",
+  "start": "Começar",
+  "turnOnBluetooth": "Ligue o Bluetooth e permita \"Dispositivos próximos\".",
+  "notPairedBle": "Não pareou: {reason}",
+  "@notPairedBle": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "lookingForPocketAmp": "Procurando um Pocket AMP por perto…",
+  "noUnpairedPedal": "Nenhum pedal sem pareamento ao alcance. Ligue o pedal, mantenha-o perto e procure de novo. Um pedal já pareado é encontrado por Detectar de novo.",
+  "lookAgain": "Procurar de novo",
+  "newConversation": "Nova conversa",
+  "chooseAiService": "Escolha o serviço de IA, o modelo e sua chave de API para começar.",
+  "openSettings": "Abrir configurações",
+  "ideaBlues": "Faça do P01 um blues com crunch",
+  "ideaSlapback": "Ligue um delay slapback curto",
+  "ideaIrs": "Que IRs eu tenho na biblioteca?",
+  "ideaCab": "Coloque uma IR de gabinete 4x12 num slot de CAB livre",
+  "assistantIntro": "Peça um som, ou diga o que mudar: blocos, modelos, knobs, a cadeia, o EQ, os arquivos da biblioteca. Ele edita o editor e, com o pedal conectado, você ouve na hora.",
+  "declined": "Recusado",
+  "writesPedalMemory": "Isto grava na memória do pedal e não pode ser desfeito pelo app.",
+  "decline": "Recusar",
+  "allow": "Permitir",
+  "askTheAssistant": "Pergunte ao assistente…",
+  "stop": "Parar",
+  "sendAction": "Enviar",
+  "assistantSettingsSaved": "Configurações do assistente salvas.",
+  "couldNotSaveAssistant": "Não foi possível salvar as configurações do assistente: {reason}",
+  "@couldNotSaveAssistant": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantCardHelp": "O assistente envia seu pedido e o preset a este serviço e coloca a resposta no editor.",
+  "serviceField": "Serviço",
+  "otherOpenAi": "Outro (endereço compatível com OpenAI)",
+  "addressField": "Endereço",
+  "modelField": "Modelo",
+  "apiKeyLocal": "Chave de API (não precisa neste computador)",
+  "apiKey": "Chave de API",
+  "keyKeptPlain": "Guardada neste computador, em texto simples.",
+  "autoWriteTitle": "Gravar no pedal sem perguntar",
+  "autoWriteHelp": "Desligado: o assistente pergunta antes de enviar um arquivo a um slot ou gravar presets. Ligado: ele faz isso sozinho; o slot que ele substitui é perdido para sempre.",
+  "getKeyAt": "Pegue uma chave em ",
+  "copyAddress": "Copiar endereço",
+  "addressCopied": "Endereço copiado.",
+  "logTitle": "Log",
+  "logLines": "{count} linhas de log",
+  "@logLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "copyForBugReport": "Copiar para um relatório de bug",
+  "tellMeNewVersion": "Avise-me quando sair uma versão nova",
+  "updateCardHelp": "Você tem a versão {version}. Uma vez por dia o app pergunta ao GitHub qual é a versão mais recente; nada sobre você é enviado.",
+  "@updateCardHelp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updBlockBluetooth": "O pedal está conectado por Bluetooth. A atualização de firmware precisa do cabo USB.",
+  "updBlockUnsupported": "Este pacote é para \"{family}\", que esta ferramenta não suporta.",
+  "@updBlockUnsupported": {
+    "placeholders": {
+      "family": {
+        "type": "String"
+      }
+    }
+  },
+  "updBlockLoader": "O pacote traz um loader de atualização desconhecido; recusado.",
+  "updBlockPresetsOnly": "\"{family}\" não está na lista de pedais confirmados como Pocket AMP. Os presets dele podem ser usados, mas o firmware não é atualizado: um pedal diferente com o mesmo chip seria inutilizado.",
+  "@updBlockPresetsOnly": {
+    "placeholders": {
+      "family": {
+        "type": "String"
+      }
+    }
+  },
+  "updBlockFamily": "O pedal é um \"{pedal}\", mas o pacote é para \"{package}\".",
+  "@updBlockFamily": {
+    "placeholders": {
+      "pedal": {
+        "type": "String"
+      },
+      "package": {
+        "type": "String"
+      }
+    }
+  },
+  "updBlockSameVersion": "O pedal já roda a versão {version}. Ele não reinstala a versão que já tem.",
+  "@updBlockSameVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updAnotherPedal": "Outro pedal está conectado. Desconecte-o e deixe só o pedal a atualizar.",
+  "updIdentityNotConfirmed": "O pedal não confirmou a identidade dele (esperado \"{expected}\", recebido {got}). Clique em Detectar de novo.",
+  "@updIdentityNotConfirmed": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      },
+      "got": {
+        "type": "String"
+      }
+    }
+  },
+  "updNothing": "nada",
+  "updWrongResult": "O pedal reiniciou como \"{result}\", não como \"{expected}\". O firmware novo pode não ter sido aceito; tente a atualização de novo.",
+  "@updWrongResult": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "updDidNotReturn": "O pedal não voltou. Não o desconecte: reconecte-o, abra este app de novo e rode a atualização mais uma vez; ela continua a partir do modo de atualização.",
+  "updStoppedAfterStart": "O pedal parou depois de ler o início da atualização e não a aceitou. O firmware dele não foi alterado."
 }

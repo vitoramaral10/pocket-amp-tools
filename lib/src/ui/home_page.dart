@@ -126,7 +126,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
   void initState() {
     super.initState();
     final MidiBackend backend = widget.backend ?? MidiBackend.forPlatform();
-    _updater = PedalUpdater(backend, log: _addLog);
+    _updater = PedalUpdater(backend, log: _addLog, texts: () => _l);
     _presets = PresetService(backend);
     _lifecycle = AppLifecycleListener(onExitRequested: _onExitRequested);
     _workspace.details.open();
@@ -442,7 +442,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text(context.l10n.sendErrorReports),
-        content: const Text(reportsExplained),
+        content: Text(context.l10n.reportsExplained),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
