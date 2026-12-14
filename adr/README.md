@@ -1,6 +1,6 @@
 # Architecture decision records
 
-Proposals that came out of the comparison with the other M-VAVE, Cuvave and Pocket AMP projects (see the review in the project files, `reviews/ecossistema-mvave-pocket-amp-comparativo.md`). All are **Proposed**: nothing here is decided until its status changes to *Accepted* in a pull request.
+Proposals that came out of the comparison with the other M-VAVE, Cuvave and Pocket AMP projects (see the review in the project files, `reviews/ecossistema-mvave-pocket-amp-comparativo.md`). All are **Proposed** unless marked otherwise below (0001 is **Accepted**): nothing here is decided until its status changes to *Accepted* in a pull request.
 
 Format: Context, Decision, Alternatives, Consequences, Source and licence. Number files `NNNN-title.md`.
 
