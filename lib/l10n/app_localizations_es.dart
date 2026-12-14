@@ -224,4 +224,753 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get languageSpanish => 'Español';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get close => 'Cerrar';
+
+  @override
+  String get goAction => 'Ir';
+
+  @override
+  String get presetActions => 'Acciones del preset';
+
+  @override
+  String get more => 'Más';
+
+  @override
+  String get openFile => 'Abrir archivo…';
+
+  @override
+  String get saveFile => 'Guardar archivo…';
+
+  @override
+  String get readAgain => 'Volver a leer del pedal';
+
+  @override
+  String get copyAsJson => 'Copiar preset como JSON';
+
+  @override
+  String get pasteFromJson => 'Pegar preset desde JSON';
+
+  @override
+  String get copyTo => 'Copiar a…';
+
+  @override
+  String get swapWith => 'Intercambiar con…';
+
+  @override
+  String get moveTo => 'Mover a…';
+
+  @override
+  String get keyboardShortcuts => 'Atajos de teclado';
+
+  @override
+  String get settings => 'Ajustes';
+
+  @override
+  String get aboutMenu => 'Acerca de…';
+
+  @override
+  String copiedAsJson({required String slot}) {
+    return '$slot copiado como JSON.';
+  }
+
+  @override
+  String arrangeCopyTitle({required String slot}) {
+    return 'Copiar $slot a';
+  }
+
+  @override
+  String arrangeSwapTitle({required String slot}) {
+    return 'Intercambiar $slot con';
+  }
+
+  @override
+  String arrangeMoveTitle({required String slot}) {
+    return 'Mover $slot a';
+  }
+
+  @override
+  String get pickAnother => 'Elige otro preset';
+
+  @override
+  String get replaceDetails => 'Reemplazar su nombre, etiquetas y valoración';
+
+  @override
+  String get moveShiftNote =>
+      'Los presets intermedios se desplazan una posición. Nombres, etiquetas y valoraciones van con ellos.';
+
+  @override
+  String get swapNote =>
+      'Nombres, etiquetas y valoraciones van con los presets.';
+
+  @override
+  String get copyAction => 'Copiar';
+
+  @override
+  String get swapAction => 'Intercambiar';
+
+  @override
+  String get moveAction => 'Mover';
+
+  @override
+  String pastedInto({required String slot}) {
+    return 'Pegado en $slot. Nada llega al pedal hasta que lo escribas.';
+  }
+
+  @override
+  String couldNotPaste({required String reason}) {
+    return 'No se pudo pegar: $reason';
+  }
+
+  @override
+  String couldNotReadClipboard({required String reason}) {
+    return 'No se pudo leer el portapapeles: $reason';
+  }
+
+  @override
+  String get discardChanges => 'Descartar cambios';
+
+  @override
+  String get writeOnePreset => 'Escribir 1 preset en el pedal';
+
+  @override
+  String writeNPresets({required int count}) {
+    return 'Escribir $count presets en el pedal';
+  }
+
+  @override
+  String get writeToPedal => 'Escribir en el pedal…';
+
+  @override
+  String viewingBackup({required String when}) {
+    return 'Viendo una copia de $when, no el pedal. Nada cambia en el pedal hasta que la restaures.';
+  }
+
+  @override
+  String get backToPedal => 'Volver al pedal';
+
+  @override
+  String get restoreToPedal => 'Restaurar en el pedal…';
+
+  @override
+  String get emptyTitle => 'Edita tus 80 presets';
+
+  @override
+  String get emptyWithPedal =>
+      'Léelos del pedal, cambia modelos, potenciómetros, la cadena de señal y el EQ, y escribe de vuelta solo lo que cambió. También puedes abrir un archivo de copia.';
+
+  @override
+  String get emptyNoPedal =>
+      'Conecta el pedal para leer sus presets, o abre un archivo de copia para editar sin el pedal.';
+
+  @override
+  String get goToPreset => 'Ir al preset';
+
+  @override
+  String get shPrevPreset => 'Preset anterior';
+
+  @override
+  String get shNextPreset => 'Preset siguiente';
+
+  @override
+  String get shTenPresets => '10 presets atrás o adelante';
+
+  @override
+  String get shFirstLast => 'Primer o último preset';
+
+  @override
+  String get shGoToNumber => 'Ir a un preset por número';
+
+  @override
+  String get shOpenBlock =>
+      'Abrir un bloque, contando desde la izquierda de la cadena';
+
+  @override
+  String get shToggleBlock => 'Encender o apagar el bloque abierto';
+
+  @override
+  String get shPrevNextModel =>
+      'Modelo anterior o siguiente del bloque abierto';
+
+  @override
+  String get shFilter => 'Filtrar los presets';
+
+  @override
+  String get shClearFilter => 'Borrar el filtro';
+
+  @override
+  String get shCopyJson => 'Copiar el preset como JSON';
+
+  @override
+  String get shPasteJson => 'Pegar un preset desde JSON';
+
+  @override
+  String get shOpenFile => 'Abrir un archivo';
+
+  @override
+  String get shWritePedal => 'Escribir en el pedal';
+
+  @override
+  String get shSaveFile => 'Guardar en un archivo';
+
+  @override
+  String get shDiscardAll => 'Descartar todos los cambios';
+
+  @override
+  String get shReadAgain => 'Volver a leer del pedal';
+
+  @override
+  String get shZoom => 'Acercar, alejar o volver al 100%';
+
+  @override
+  String get shShowShortcuts => 'Mostrar estos atajos';
+
+  @override
+  String get shortcutsNote =>
+      'Moverse entre presets sigue el filtro, salvo F2. Las flechas cambian de preset salvo que un potenciómetro o campo de texto tenga el foco.';
+
+  @override
+  String get differsFromPedal => 'Distinto del pedal';
+
+  @override
+  String get presetVolume => 'Volumen del preset';
+
+  @override
+  String get chainOrderHint =>
+      'El pedal mantiene FX y AMP al inicio de la cadena; los otros cuatro pueden ir en cualquier orden.';
+
+  @override
+  String keyHint({required String key}) {
+    return 'Tecla $key';
+  }
+
+  @override
+  String eqNotWritable({required String bytes}) {
+    return 'Guardado de una forma que esta app no puede escribir de vuelta ($bytes). Se queda como está.';
+  }
+
+  @override
+  String get resetEq => 'Restablecer EQ (apagado, plano)';
+
+  @override
+  String arrangedCopied({required String from, required String to}) {
+    return '$from copiado a $to';
+  }
+
+  @override
+  String arrangedSwapped({required String from, required String to}) {
+    return '$from y $to intercambiados';
+  }
+
+  @override
+  String arrangedMoved({required String from, required String to}) {
+    return '$from movido a $to';
+  }
+
+  @override
+  String arrangedDone({required String done}) {
+    return '$done. Nada llega al pedal hasta que lo escribas.';
+  }
+
+  @override
+  String arrangedDoneNoEq({required String done}) {
+    return '$done, salvo el EQ (se queda como está). Nada llega al pedal hasta que lo escribas.';
+  }
+
+  @override
+  String get editMetaTooltip => 'Nombre, etiquetas y valoración';
+
+  @override
+  String get addAName => 'Añadir un nombre';
+
+  @override
+  String get noName => 'Sin nombre';
+
+  @override
+  String get filterPresets => 'Filtrar presets';
+
+  @override
+  String get filterPresetsOn => 'Filtrar presets (activo)';
+
+  @override
+  String get nameField => 'Nombre';
+
+  @override
+  String get nameFieldHint => 'Un nombre corto para este sonido';
+
+  @override
+  String get descriptionField => 'Descripción';
+
+  @override
+  String get descriptionHint => 'Cómo suena y cómo está montado';
+
+  @override
+  String get genresTitle => 'Géneros';
+
+  @override
+  String get usesTitle => 'Uso';
+
+  @override
+  String get tagsTitle => 'Etiquetas';
+
+  @override
+  String get genreNoun => 'género';
+
+  @override
+  String get useNoun => 'uso';
+
+  @override
+  String get tagNoun => 'etiqueta';
+
+  @override
+  String addThing({required String thing}) {
+    return 'Añadir $thing';
+  }
+
+  @override
+  String newThing({required String thing}) {
+    return 'Añadir $thing';
+  }
+
+  @override
+  String get change => 'Cambiar';
+
+  @override
+  String pickThings({required String things}) {
+    return 'Elegir $things';
+  }
+
+  @override
+  String get notRated => 'Sin valoración';
+
+  @override
+  String ratedOfFive({required int stars}) {
+    return 'Valoración $stars de 5';
+  }
+
+  @override
+  String ratingOfFive({required int stars}) {
+    return '$stars de 5';
+  }
+
+  @override
+  String get clearRating => 'Borrar la valoración';
+
+  @override
+  String removeQuoted({required String label}) {
+    return 'Quitar \"$label\"';
+  }
+
+  @override
+  String removeQuotedQuestion({required String label}) {
+    return '¿Quitar \"$label\"?';
+  }
+
+  @override
+  String get removeAction => 'Quitar';
+
+  @override
+  String losesOne({required String thing}) {
+    return '1 preset lo tiene y pierde esa información ($thing).';
+  }
+
+  @override
+  String losesMany({required int count, required String thing}) {
+    return '$count presets lo tienen y pierden esa información ($thing).';
+  }
+
+  @override
+  String get ratingTitle => 'Valoración';
+
+  @override
+  String get anyRating => 'Cualquiera';
+
+  @override
+  String get fiveStars => '5 estrellas';
+
+  @override
+  String get clear => 'Borrar';
+
+  @override
+  String filterExplain({required int shown, required int total}) {
+    return 'Cualquier valor dentro de un grupo, todos los grupos a la vez. Coinciden $shown de $total presets.';
+  }
+
+  @override
+  String get libraryTitle => 'Biblioteca';
+
+  @override
+  String get libraryAmpHint =>
+      'Tus capturas de ampli: archivos .nam A2 de TONE3000. El pedal reproduce su modelo pequeño (Lite).';
+
+  @override
+  String libraryCabHint({required int samples}) {
+    return 'Tus IR: archivos WAV, convertidos a lo que reproduce el pedal (44,1 kHz, mono, $samples muestras).';
+  }
+
+  @override
+  String get ampsTab => 'Amplis';
+
+  @override
+  String get cabsTab => 'Pantallas';
+
+  @override
+  String get yourFiles => 'Tus archivos';
+
+  @override
+  String yourFilesN({required int count}) {
+    return 'Tus archivos ($count)';
+  }
+
+  @override
+  String get addNamFiles => 'Añadir archivos .nam…';
+
+  @override
+  String get addWavFiles => 'Añadir archivos WAV…';
+
+  @override
+  String get getCapturesFull => 'Obtener capturas de TONE3000';
+
+  @override
+  String get getIrsFull => 'Obtener IR de TONE3000';
+
+  @override
+  String get getCapturesFrom => 'Obtener capturas de';
+
+  @override
+  String get getIrsFrom => 'Obtener IR de';
+
+  @override
+  String get noCapturesYet => 'Aún no hay capturas';
+
+  @override
+  String get noIrsYet => 'Aún no hay IR';
+
+  @override
+  String get addNamHint =>
+      'Añade los archivos .nam que descargaste; se copian a la biblioteca, así que puedes borrar los originales.';
+
+  @override
+  String get addWavHint =>
+      'Añade tus archivos WAV; se copian a la biblioteca, así que puedes borrar los originales.';
+
+  @override
+  String get sendToPedal => 'Enviar al pedal…';
+
+  @override
+  String get renameMenu => 'Renombrar…';
+
+  @override
+  String get deleteFromLibraryMenu => 'Eliminar de la biblioteca…';
+
+  @override
+  String inSlot({required String slots}) {
+    return 'En el slot $slots';
+  }
+
+  @override
+  String inSlots({required String slots}) {
+    return 'En los slots $slots';
+  }
+
+  @override
+  String get onThePedal => 'En el pedal';
+
+  @override
+  String get readFromPedal => 'Leer del pedal';
+
+  @override
+  String get readAgainShort => 'Leer otra vez';
+
+  @override
+  String get ampSlots => 'Slots de AMP';
+
+  @override
+  String get cabSlots => 'Slots de CAB';
+
+  @override
+  String get readSlotNamesHint =>
+      'Lee los nombres de los slots del pedal para empezar.';
+
+  @override
+  String connectToSeeSlots({required String block}) {
+    return 'Conecta el pedal para ver sus slots de $block.';
+  }
+
+  @override
+  String fromYourLibrary({required String name}) {
+    return 'De tu biblioteca: $name';
+  }
+
+  @override
+  String get loadFromLibrary => 'Cargar desde la biblioteca…';
+
+  @override
+  String sendToWhichSlot({required String file, required String block}) {
+    return '¿A qué slot de $block enviar \"$file\"?';
+  }
+
+  @override
+  String fromNameParen({required String name}) {
+    return '(de $name)';
+  }
+
+  @override
+  String putWhichFile({required String block, required int slot}) {
+    return '¿Qué archivo poner en el slot $slot de $block?';
+  }
+
+  @override
+  String replaceSlotTitle({required String block, required int slot}) {
+    return '¿Reemplazar el slot $slot de $block?';
+  }
+
+  @override
+  String replaceWarnAmp({required String current}) {
+    return '\"$current\" se reemplaza para siempre: la app no puede leer los modelos de vuelta del pedal. Los presets que usan este slot sonarán con el modelo nuevo.';
+  }
+
+  @override
+  String replaceWarnCab({required String current}) {
+    return '\"$current\" se reemplaza para siempre: la app no puede leer las IR de vuelta del pedal. Los presets que usan este slot sonarán con la IR nueva.';
+  }
+
+  @override
+  String get nameOnPedal => 'Nombre en el pedal';
+
+  @override
+  String get replaceAction => 'Reemplazar';
+
+  @override
+  String get renameAction => 'Renombrar';
+
+  @override
+  String get nameInLibrary => 'Nombre en la biblioteca';
+
+  @override
+  String deleteFromLibraryTitle({required String name}) {
+    return '¿Eliminar \"$name\" de la biblioteca?';
+  }
+
+  @override
+  String get deleteFromLibraryWarn =>
+      'El archivo se elimina de este equipo. Los slots del pedal que lo tienen siguen reproduciéndolo.';
+
+  @override
+  String get deleteAction => 'Eliminar';
+
+  @override
+  String deleteBackupTitle({required String name}) {
+    return '¿Eliminar la copia \"$name\"?';
+  }
+
+  @override
+  String get deleteBackupWarn =>
+      'El archivo se elimina de este equipo. No se puede deshacer.';
+
+  @override
+  String couldNotDelete({required String name, required String reason}) {
+    return 'No se pudo eliminar $name: $reason';
+  }
+
+  @override
+  String get backupsTitle => 'Copias de seguridad';
+
+  @override
+  String get backupsHint =>
+      'Se guardan en Documentos/Pocket AMP Tools. La app crea una antes de cada actualización de firmware.';
+
+  @override
+  String get backUpNow => 'Copiar el pedal ahora';
+
+  @override
+  String couldNotListBackups({required String reason}) {
+    return 'No se pudieron listar las copias: $reason';
+  }
+
+  @override
+  String get noBackupsYet => 'Aún no hay copias.';
+
+  @override
+  String get noBackupsHint =>
+      'Copia el pedal ahora, o deja que lo haga la app: guarda una copia antes de cada actualización de firmware.';
+
+  @override
+  String get deleteBackupTooltip => 'Eliminar copia';
+
+  @override
+  String get rawCopyNote =>
+      'Copia en bruto de firmware antiguo: se pueden restaurar P01–P79; P80 y el EQ se quedan como están en el pedal.';
+
+  @override
+  String get restoreMenu => 'Restaurar…';
+
+  @override
+  String notReadable({required String reason}) {
+    return 'No se puede leer: $reason';
+  }
+
+  @override
+  String get actions => 'Acciones';
+
+  @override
+  String get openInEditor => 'Abrir en el editor';
+
+  @override
+  String get deleteMenu => 'Eliminar…';
+
+  @override
+  String syncGotThrough({required String firewall}) {
+    return 'La sincronización ya pasa por $firewall, solo en redes de casa y oficina.';
+  }
+
+  @override
+  String firewallNotChanged({required String reason}) {
+    return 'No se cambió el cortafuegos. $reason';
+  }
+
+  @override
+  String firewallIsOn({required String firewall}) {
+    return 'El cortafuegos de $firewall está activo';
+  }
+
+  @override
+  String firewallExplain({required int port}) {
+    return 'Impide que otros dispositivos encuentren y alcancen a este. Permitir la sincronización abre el puerto $port solo a redes de casa y oficina (direcciones privadas), nunca a internet. El sistema te pide la contraseña.';
+  }
+
+  @override
+  String get letSyncThrough => 'Permitir la sincronización';
+
+  @override
+  String wantsToPair({required String name}) {
+    return '$name quiere emparejarse';
+  }
+
+  @override
+  String pairWith({required String name}) {
+    return 'Emparejar con $name';
+  }
+
+  @override
+  String checkSameCode({required String name}) {
+    return 'Comprueba que $name muestra este mismo código:';
+  }
+
+  @override
+  String get codesDifferHint =>
+      'Si los códigos son distintos, cancela: otro dispositivo puede estar en medio.';
+
+  @override
+  String get codesMatch => 'Los códigos coinciden';
+
+  @override
+  String get notPairedNo =>
+      'No se emparejó: uno de los dos dispositivos dijo que no.';
+
+  @override
+  String pairedWith({required String name}) {
+    return 'Emparejado con $name. Se mantienen sincronizados mientras la app esté abierta en ambos.';
+  }
+
+  @override
+  String notPairedError({required String reason}) {
+    return 'No se emparejó: $reason';
+  }
+
+  @override
+  String forgetTitle({required String name}) {
+    return '¿Olvidar $name?';
+  }
+
+  @override
+  String get forgetWarn =>
+      'Este dispositivo deja de sincronizarse con él. No se borra nada en ninguno. Olvida este dispositivo también en el otro, o vuelve a emparejarlos.';
+
+  @override
+  String get forgetAction => 'Olvidar';
+
+  @override
+  String get nameOfThisDevice => 'Nombre de este dispositivo';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String firewallHintLinux({required int port}) {
+    return '¿Nada tras un minuto? Puede que un cortafuegos lo bloquee: permite el puerto $port, TCP y UDP (con ufw: sudo ufw allow $port).';
+  }
+
+  @override
+  String get firewallHintDesktop =>
+      'Si el sistema pregunta si Pocket AMP Tools puede usar la red, permítelo.';
+
+  @override
+  String get justNow => 'justo ahora';
+
+  @override
+  String minutesAgo({required int n}) {
+    return 'hace $n min';
+  }
+
+  @override
+  String hoursAgo({required int n}) {
+    return 'hace $n h';
+  }
+
+  @override
+  String daysAgo({required int n}) {
+    return 'hace $n d';
+  }
+
+  @override
+  String get syncDevicesTitle => 'Sincronizar dispositivos';
+
+  @override
+  String get keepInSync => 'Mantener mis dispositivos sincronizados';
+
+  @override
+  String get keepInSyncHelp =>
+      'Con la app abierta en ellos, los dispositivos emparejados en esta red comparten por sí solos la biblioteca, las copias de presets y los nombres, notas y valoraciones de los presets. Nada sale de tu red; las claves, sesiones y ajustes se quedan en cada dispositivo.';
+
+  @override
+  String get howOthersSeeThis => 'Cómo ven este dispositivo los demás';
+
+  @override
+  String get renameTooltip => 'Renombrar';
+
+  @override
+  String get pairedDevices => 'Dispositivos emparejados';
+
+  @override
+  String get noneYetPair => 'Ninguno aún. Empareja uno abajo.';
+
+  @override
+  String get onThisNetwork => 'En esta red';
+
+  @override
+  String get notInSight =>
+      'Fuera de alcance (la app está cerrada o está en otra red)';
+
+  @override
+  String lastSynced({required String when}) {
+    return 'última sincronización $when';
+  }
+
+  @override
+  String get forgetTooltip => 'Olvidar';
+
+  @override
+  String get otherDevicesOnNetwork => 'Otros dispositivos en esta red';
+
+  @override
+  String get lookingForDevices =>
+      'Buscando… Abre esta página en el otro dispositivo, en la misma Wi-Fi, con la sincronización activada.';
+
+  @override
+  String get pairAction => 'Emparejar';
 }

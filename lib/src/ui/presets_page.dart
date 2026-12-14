@@ -284,7 +284,10 @@ class PresetWorkspace extends ChangeNotifier {
     int from,
     int to, {
     bool withDetails = true,
+    AppLocalizations? l10n,
   }) {
+    final AppLocalizations l =
+        l10n ?? lookupAppLocalizations(const Locale('en'));
     final Arranged r = arrange(
       draft!,
       details.metas,
@@ -299,12 +302,13 @@ class PresetWorkspace extends ChangeNotifier {
     notifyListeners();
     final String a = slotName(from), b = slotName(to);
     final String done = switch (op) {
-      ArrangeOp.copy => '$a copied to $b',
-      ArrangeOp.swap => '$a and $b swapped',
-      ArrangeOp.move => '$a moved to $b',
+      ArrangeOp.copy => l.arrangedCopied(from: a, to: b),
+      ArrangeOp.swap => l.arrangedSwapped(from: a, to: b),
+      ArrangeOp.move => l.arrangedMoved(from: a, to: b),
     };
-    return '$done${r.eqCarried ? '' : ', except the EQ (kept as stored)'}. '
-        'Nothing is on the pedal until you write it.';
+    return r.eqCarried
+        ? l.arrangedDone(done: done)
+        : l.arrangedDoneNoEq(done: done);
   }
 
   /// The pedal stopped answering. Its presets leave the editor, unless they
@@ -555,7 +559,9 @@ class PresetsMenu extends StatelessWidget {
       final bool editable = loaded && !workspace.draft!.oldLayout;
       return MenuAnchor(
         builder: (BuildContext context, MenuController menu, _) => IconButton(
-          tooltip: presetActions ? 'Preset actions' : 'More',
+          tooltip: presetActions
+              ? context.l10n.presetActions
+              : context.l10n.more,
           onPressed: () => menu.isOpen ? menu.close() : menu.open(),
           icon: const Icon(Icons.more_vert),
         ),
@@ -569,26 +575,26 @@ class PresetsMenu extends StatelessWidget {
               leadingIcon: const Icon(Icons.folder_open),
               onPressed: idle ? onOpen : null,
               shortcut: _ctrl(LogicalKeyboardKey.keyO),
-              child: const Text('Open file…'),
+              child: Text(context.l10n.openFile),
             ),
             MenuItemButton(
               leadingIcon: const Icon(Icons.save_alt),
               onPressed: idle && editable ? onSave : null,
               shortcut: _ctrl(LogicalKeyboardKey.keyS, shift: true),
-              child: const Text('Save file…'),
+              child: Text(context.l10n.saveFile),
             ),
             MenuItemButton(
               leadingIcon: const Icon(Icons.download_for_offline_outlined),
               onPressed: idle && canUsePedal ? onRead : null,
               shortcut: _ctrl(LogicalKeyboardKey.keyR),
-              child: const Text('Read again from pedal'),
+              child: Text(context.l10n.readAgain),
             ),
             const Divider(),
             MenuItemButton(
               leadingIcon: const Icon(Icons.copy),
               onPressed: loaded ? () => _copyPreset(context, workspace) : null,
               shortcut: _ctrl(LogicalKeyboardKey.keyC, shift: true),
-              child: const Text('Copy preset as JSON'),
+              child: Text(context.l10n.copyAsJson),
             ),
             MenuItemButton(
               leadingIcon: const Icon(Icons.content_paste),
@@ -596,7 +602,7 @@ class PresetsMenu extends StatelessWidget {
                   ? () => _pastePreset(context, workspace)
                   : null,
               shortcut: _ctrl(LogicalKeyboardKey.keyV, shift: true),
-              child: const Text('Paste preset from JSON'),
+              child: Text(context.l10n.pasteFromJson),
             ),
             for (final ArrangeOp op in ArrangeOp.values)
               MenuItemButton(
@@ -609,16 +615,16 @@ class PresetsMenu extends StatelessWidget {
                     ? () => _arrangePreset(context, workspace, op)
                     : null,
                 child: Text(switch (op) {
-                  ArrangeOp.copy => 'Copy to…',
-                  ArrangeOp.swap => 'Swap with…',
-                  ArrangeOp.move => 'Move to…',
+                  ArrangeOp.copy => context.l10n.copyTo,
+                  ArrangeOp.swap => context.l10n.swapWith,
+                  ArrangeOp.move => context.l10n.moveTo,
                 }),
               ),
             MenuItemButton(
               leadingIcon: const Icon(Icons.keyboard_outlined),
               onPressed: () => _showShortcuts(context),
               shortcut: const CharacterActivator('?'),
-              child: const Text('Keyboard shortcuts'),
+              child: Text(context.l10n.keyboardShortcuts),
             ),
             const Divider(),
           ],
@@ -628,12 +634,12 @@ class PresetsMenu extends StatelessWidget {
               context,
               MaterialPageRoute<void>(builder: (_) => SettingsPage(log: log)),
             ),
-            child: const Text('Settings'),
+            child: Text(context.l10n.settings),
           ),
           MenuItemButton(
             leadingIcon: const Icon(Icons.info_outline),
             onPressed: onAbout,
-            child: const Text('About…'),
+            child: Text(context.l10n.aboutMenu),
           ),
         ],
       );
@@ -657,9 +663,9 @@ Future<void> _copyPreset(
     ),
   );
   if (context.mounted) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('${slotName(id)} copied as JSON.')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10n.copiedAsJson(slot: slotName(id)))),
+    );
   }
 }
 
@@ -679,11 +685,15 @@ Future<void> _arrangePreset(
   if (answer == null) {
     return;
   }
+  if (!context.mounted) {
+    return;
+  }
   final String done = workspace.arrangeSlots(
     op,
     from,
     answer.$1,
     withDetails: answer.$2,
+    l10n: context.l10n,
   );
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(done)));
@@ -700,9 +710,9 @@ Future<(int, bool)?> _askArrange(
   final TextEditingController text = TextEditingController();
   bool details = true;
   final String what = switch (op) {
-    ArrangeOp.copy => 'Copy ${slotName(from)} to',
-    ArrangeOp.swap => 'Swap ${slotName(from)} with',
-    ArrangeOp.move => 'Move ${slotName(from)} to',
+    ArrangeOp.copy => context.l10n.arrangeCopyTitle(slot: slotName(from)),
+    ArrangeOp.swap => context.l10n.arrangeSwapTitle(slot: slotName(from)),
+    ArrangeOp.move => context.l10n.arrangeMoveTitle(slot: slotName(from)),
   };
   return showDialog<(int, bool)>(
     context: context,
@@ -727,14 +737,14 @@ Future<(int, bool)?> _askArrange(
                       keyboardType: TextInputType.number,
                       onSubmitted: ok ? (_) => go() : null,
                       decoration: InputDecoration(
-                        labelText: 'Preset number',
-                        hintText: '1 to $count',
+                        labelText: context.l10n.presetNumber,
+                        hintText: context.l10n.rangeHint(count: count),
                         border: const OutlineInputBorder(),
                         errorText: v.text.trim().isEmpty || ok
                             ? null
                             : same
-                            ? 'Pick another preset'
-                            : 'From 1 to $count',
+                            ? context.l10n.pickAnother
+                            : context.l10n.rangeError(count: count),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -744,16 +754,13 @@ Future<(int, bool)?> _askArrange(
                         controlAffinity: ListTileControlAffinity.leading,
                         value: details,
                         onChanged: (bool? b) => setState(() => details = b!),
-                        title: const Text(
-                          'Replace its name, labels and rating',
-                        ),
+                        title: Text(context.l10n.replaceDetails),
                       )
                     else
                       Text(
                         op == ArrangeOp.move
-                            ? 'The presets in between shift by one slot. '
-                                  'Names, labels and ratings go with them.'
-                            : 'Names, labels and ratings go with the presets.',
+                            ? context.l10n.moveShiftNote
+                            : context.l10n.swapNote,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                   ],
@@ -761,14 +768,14 @@ Future<(int, bool)?> _askArrange(
                 actions: <Widget>[
                   TextButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Cancel'),
+                    child: Text(context.l10n.cancel),
                   ),
                   FilledButton(
                     onPressed: ok ? go : null,
                     child: Text(switch (op) {
-                      ArrangeOp.copy => 'Copy',
-                      ArrangeOp.swap => 'Swap',
-                      ArrangeOp.move => 'Move',
+                      ArrangeOp.copy => context.l10n.copyAction,
+                      ArrangeOp.swap => context.l10n.swapAction,
+                      ArrangeOp.move => context.l10n.moveAction,
                     }),
                   ),
                 ],
@@ -785,6 +792,7 @@ Future<void> _pastePreset(
   PresetWorkspace workspace,
 ) async {
   final int id = workspace.selected;
+  final AppLocalizations l = context.l10n;
   String done;
   try {
     final String? text = (await Clipboard.getData('text/plain'))?.text;
@@ -801,13 +809,11 @@ Future<void> _pastePreset(
     }
     workspace.edited();
     workspace.showOnPedal();
-    done =
-        'Pasted into ${slotName(id)}. Nothing is on the pedal until you '
-        'write it.';
+    done = l.pastedInto(slot: slotName(id));
   } on FormatException catch (e) {
-    done = 'Could not paste: ${e.message}';
+    done = l.couldNotPaste(reason: e.message);
   } on PlatformException catch (e) {
-    done = 'Could not read the clipboard: ${e.message ?? e.code}';
+    done = l.couldNotReadClipboard(reason: e.message ?? e.code);
   }
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(done)));
@@ -821,9 +827,10 @@ class _Toolbar extends StatelessWidget {
   final PresetsPage page;
 
   static bool wanted(PresetsPage page) =>
-      page.task != null || _actions(page).isNotEmpty;
+      page.task != null ||
+      _actions(page, lookupAppLocalizations(const Locale('en'))).isNotEmpty;
 
-  static List<Widget> _actions(PresetsPage page) {
+  static List<Widget> _actions(PresetsPage page, AppLocalizations l) {
     final PresetWorkspace w = page.workspace;
     final int changes = w.changed.length;
     final bool idle = !page.busy;
@@ -831,22 +838,20 @@ class _Toolbar extends StatelessWidget {
       if (changes > 0) ...<Widget>[
         TextButton(
           onPressed: idle ? w.discard : null,
-          child: const Text('Discard changes'),
+          child: Text(l.discardChanges),
         ),
         FilledButton.icon(
           onPressed: idle && page.canUsePedal ? page.onWrite : null,
           icon: const Icon(Icons.upload),
           label: Text(
-            changes == 1
-                ? 'Write 1 preset to pedal'
-                : 'Write $changes presets to pedal',
+            changes == 1 ? l.writeOnePreset : l.writeNPresets(count: changes),
           ),
         ),
       ] else if (w.draft != null && w.onPedal == null && page.canUsePedal)
         FilledButton.icon(
           onPressed: idle ? page.onWrite : null,
           icon: const Icon(Icons.upload),
-          label: const Text('Write to pedal…'),
+          label: Text(l.writeToPedal),
         ),
     ];
   }
@@ -879,7 +884,7 @@ class _Toolbar extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
-                children: _actions(page),
+                children: _actions(page, context.l10n),
               ),
             ),
           ),
@@ -922,9 +927,9 @@ class _BackupBar extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final ColorScheme c = theme.colorScheme;
     final Widget text = Text(
-      'Viewing a backup from '
-      '${draft.created.toLocal().toString().substring(0, 16)}, not '
-      'the pedal. Nothing changes on the pedal until you restore it.',
+      context.l10n.viewingBackup(
+        when: draft.created.toLocal().toString().substring(0, 16),
+      ),
       style: TextStyle(color: c.onTertiaryContainer),
     );
     final List<Widget> buttons = <Widget>[
@@ -938,13 +943,13 @@ class _BackupBar extends StatelessWidget {
             : page.canUsePedal
             ? page.onRead
             : null,
-        child: const Text('Back to the pedal'),
+        child: Text(context.l10n.backToPedal),
       ),
       const SizedBox(width: 8),
       FilledButton.icon(
         onPressed: !page.busy && page.canUsePedal ? page.onWrite : null,
         icon: const Icon(Icons.upload),
-        label: const Text('Restore to pedal…'),
+        label: Text(context.l10n.restoreToPedal),
       ),
     ];
     final Widget icon = Icon(Icons.history, color: c.onTertiaryContainer);
@@ -991,17 +996,14 @@ class _EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return EmptyState(
       icon: Icons.tune,
-      title: 'Edit your 80 presets',
+      title: context.l10n.emptyTitle,
       message: page.canUsePedal
-          ? 'Read them from the pedal, change models, knobs, the signal chain '
-                'and the EQ, then write back only what changed. You can also '
-                'open a backup file.'
-          : 'Connect the pedal to read its presets, or open a backup file to '
-                'edit it without the pedal.',
+          ? context.l10n.emptyWithPedal
+          : context.l10n.emptyNoPedal,
       action: FilledButton.icon(
         onPressed: !page.busy && page.canUsePedal ? page.onRead : null,
         icon: const Icon(Icons.download_for_offline_outlined),
-        label: const Text('Read presets from the pedal'),
+        label: Text(context.l10n.readPresetsFromPedal),
       ),
     );
   }
@@ -1117,26 +1119,26 @@ int? parseSlot(String text, [int count = presetCount]) {
 }
 
 /// The editor's keys, shown from the menu or with `?`.
-List<(String, String)> get _shortcuts => <(String, String)>[
-  ('← ↑', 'Previous preset'),
-  ('→ ↓', 'Next preset'),
-  ('PgUp PgDn', '10 presets back or ahead'),
-  ('Home End', 'First or last preset'),
-  ('F2', 'Go to a preset by number'),
-  ('1 – 7', 'Open a block, counting from the left of the chain'),
-  ('Space', 'Turn the open block on or off'),
-  ('[ ]', 'Previous or next model of the open block'),
-  (_ctrlLabel('F'), 'Filter the presets'),
-  ('Esc', 'Clear the filter'),
-  (_ctrlLabel('Shift+C'), 'Copy the preset as JSON'),
-  (_ctrlLabel('Shift+V'), 'Paste a preset from JSON'),
-  (_ctrlLabel('O'), 'Open a file'),
-  (_ctrlLabel('S'), 'Write to the pedal'),
-  (_ctrlLabel('Shift+S'), 'Save to a file'),
-  (_ctrlLabel('Z'), 'Discard all changes'),
-  (_ctrlLabel('R'), 'Read again from the pedal'),
-  if (zoomAvailable) (_ctrlLabel('+ − 0'), 'Zoom in, out or back to 100%'),
-  ('?', 'Show these shortcuts'),
+List<(String, String)> _shortcuts(AppLocalizations l) => <(String, String)>[
+  ('← ↑', l.shPrevPreset),
+  ('→ ↓', l.shNextPreset),
+  ('PgUp PgDn', l.shTenPresets),
+  ('Home End', l.shFirstLast),
+  ('F2', l.shGoToNumber),
+  ('1 – 7', l.shOpenBlock),
+  ('Space', l.shToggleBlock),
+  ('[ ]', l.shPrevNextModel),
+  (_ctrlLabel('F'), l.shFilter),
+  ('Esc', l.shClearFilter),
+  (_ctrlLabel('Shift+C'), l.shCopyJson),
+  (_ctrlLabel('Shift+V'), l.shPasteJson),
+  (_ctrlLabel('O'), l.shOpenFile),
+  (_ctrlLabel('S'), l.shWritePedal),
+  (_ctrlLabel('Shift+S'), l.shSaveFile),
+  (_ctrlLabel('Z'), l.shDiscardAll),
+  (_ctrlLabel('R'), l.shReadAgain),
+  if (zoomAvailable) (_ctrlLabel('+ − 0'), l.shZoom),
+  ('?', l.shShowShortcuts),
 ];
 
 Future<void> _showShortcuts(BuildContext context) {
@@ -1145,12 +1147,12 @@ Future<void> _showShortcuts(BuildContext context) {
     context: context,
     builder: (BuildContext context) => AlertDialog(
       icon: const Icon(Icons.keyboard_outlined),
-      title: const Text('Keyboard shortcuts'),
+      title: Text(context.l10n.keyboardShortcuts),
       scrollable: true,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          for (final (String key, String what) in _shortcuts)
+          for (final (String key, String what) in _shortcuts(context.l10n))
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Row(
@@ -1174,17 +1176,13 @@ Future<void> _showShortcuts(BuildContext context) {
               ),
             ),
           const SizedBox(height: 8),
-          Text(
-            'Moving between presets follows the filter, except F2. Arrows '
-            'change presets unless a knob or text field has focus.',
-            style: theme.textTheme.bodySmall,
-          ),
+          Text(context.l10n.shortcutsNote, style: theme.textTheme.bodySmall),
         ],
       ),
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Close'),
+          child: Text(context.l10n.close),
         ),
       ],
     ),
@@ -1201,29 +1199,29 @@ Future<int?> _askSlot(BuildContext context, int count) {
         final int? id = parseSlot(v.text, count);
         void go() => Navigator.pop(context, id);
         return AlertDialog(
-          title: const Text('Go to preset'),
+          title: Text(context.l10n.goToPreset),
           content: TextField(
             controller: text,
             autofocus: true,
             keyboardType: TextInputType.number,
             onSubmitted: id == null ? null : (_) => go(),
             decoration: InputDecoration(
-              labelText: 'Preset number',
-              hintText: '1 to $count',
+              labelText: context.l10n.presetNumber,
+              hintText: context.l10n.rangeHint(count: count),
               border: const OutlineInputBorder(),
               errorText: v.text.trim().isEmpty || id != null
                   ? null
-                  : 'From 1 to $count',
+                  : context.l10n.rangeError(count: count),
             ),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: id == null ? null : go,
-              child: const Text('Go'),
+              child: Text(context.l10n.goAction),
             ),
           ],
         );
@@ -1302,14 +1300,17 @@ class _PresetListState extends State<_PresetList> {
               Expanded(
                 child: Text(
                   details.filtering
-                      ? '${shown.length} of ${draft.usableCount} presets'
-                      : '${draft.usableCount} presets',
+                      ? context.l10n.presetCountFiltered(
+                          shown: shown.length,
+                          total: draft.usableCount,
+                        )
+                      : context.l10n.presetCount(count: draft.usableCount),
                   style: quiet,
                 ),
               ),
               if (details.filtering)
                 IconButton(
-                  tooltip: 'Clear the filter',
+                  tooltip: context.l10n.clearFilter,
                   onPressed: details.clearFilter,
                   icon: const Icon(Icons.filter_list_off),
                 ),
@@ -1321,7 +1322,7 @@ class _PresetListState extends State<_PresetList> {
           child: shown.isEmpty
               ? Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Text('No preset matches the filter.', style: quiet),
+                  child: Text(context.l10n.noPresetMatchesFilter, style: quiet),
                 )
               : _list(theme, details),
         ),
@@ -1390,7 +1391,7 @@ class _PresetListState extends State<_PresetList> {
           ),
           trailing: changed.contains(id)
               ? Tooltip(
-                  message: 'Differs from the pedal',
+                  message: context.l10n.differsFromPedal,
                   child: Icon(
                     Icons.circle,
                     size: 10,
@@ -1415,7 +1416,12 @@ class _PresetListState extends State<_PresetList> {
   ) => DragTarget<int>(
     onWillAcceptWithDetails: (DragTargetDetails<int> d) => d.data != id,
     onAcceptWithDetails: (DragTargetDetails<int> d) {
-      final String done = workspace.arrangeSlots(ArrangeOp.move, d.data, id);
+      final String done = workspace.arrangeSlots(
+        ArrangeOp.move,
+        d.data,
+        id,
+        l10n: context.l10n,
+      );
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(done)));
     },
     builder: (BuildContext context, List<int?> over, _) => DecoratedBox(
@@ -1526,13 +1532,16 @@ class _Detail extends StatelessWidget {
   Widget _summary(BuildContext context) =>
       MetaSummary(meta: _meta, onEdit: () => _editDetails(context));
 
-  Widget _volume({bool labelAbove = false}) => _LabeledSlider(
-    labelAbove: labelAbove,
-    label: 'Preset volume',
-    value: draft.volume(id),
-    max: 100,
-    onChanged: enabled ? (int v) => _edit(() => draft.setVolume(id, v)) : null,
-  );
+  Widget _volume(BuildContext context, {bool labelAbove = false}) =>
+      _LabeledSlider(
+        labelAbove: labelAbove,
+        label: context.l10n.presetVolume,
+        value: draft.volume(id),
+        max: 100,
+        onChanged: enabled
+            ? (int v) => _edit(() => draft.setVolume(id, v))
+            : null,
+      );
 
   List<Widget> _children(
     BuildContext context,
@@ -1585,14 +1594,14 @@ class _Detail extends StatelessWidget {
         // Beside the summary, the volume keeps to the right and the summary
         // takes the rest.
         if (summaryInline)
-          SizedBox(width: math.min(600, width * 4 / 7), child: _volume())
+          SizedBox(width: math.min(600, width * 4 / 7), child: _volume(context))
         else if (!compact)
           Expanded(
             flex: 4,
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 600),
-                child: _volume(),
+                child: _volume(context),
               ),
             ),
           )
@@ -1605,13 +1614,13 @@ class _Detail extends StatelessWidget {
         // and takes no line of its own.
         if (showPicker && _meta.isEmpty)
           IconButton(
-            tooltip: MetaSummary.editTooltip,
+            tooltip: MetaSummary.editTooltip(context),
             onPressed: () => _editDetails(context),
             icon: const Icon(Icons.edit_note),
           ),
       ],
     ),
-    if (compact) _volume(labelAbove: true),
+    if (compact) _volume(context, labelAbove: true),
     if (!summaryInline && !(showPicker && _meta.isEmpty)) _summary(context),
     // Tighter on a phone, so the last knob stays above the navigation bar.
     SizedBox(height: compact ? 8 : 16),
@@ -1624,14 +1633,9 @@ class _Detail extends StatelessWidget {
       onOpen: workspace.open,
       onReorder: (List<int> order) {
         if (!pedalTakesChain(order)) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'The pedal keeps FX and AMP at the start of the chain; '
-                'the other four can go in any order.',
-              ),
-            ),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(context.l10n.chainOrderHint)));
           return;
         }
         _edit(() => draft.setChain(id, order));
@@ -1690,18 +1694,24 @@ class _ChainRow extends StatelessWidget {
         // Chips shrink to share the width; below 72 the row scrolls.
         final int n = order.length + 1;
         final double width = ((box.maxWidth - 8 * n) / n).clamp(72, 132);
-        return _row(theme, order, eqHead, width);
+        return _row(context, theme, order, eqHead, width);
       },
     );
   }
 
-  Widget _row(ThemeData theme, List<int> order, bool eqHead, double width) {
+  Widget _row(
+    BuildContext context,
+    ThemeData theme,
+    List<int> order,
+    bool eqHead,
+    double width,
+  ) {
     // EQ is not dragged: its place is the Head/Tail switch on its card.
     final Widget eq = Padding(
       padding: const EdgeInsets.only(right: 8),
       child: _ChainChip(
         name: 'EQ',
-        model: eqHead ? 'Head' : 'Tail',
+        model: eqHead ? context.l10n.eqHead : context.l10n.eqTail,
         on: draft.eqOn(id),
         selected: open == PresetWorkspace.eqBlock,
         onTap: () => onOpen(PresetWorkspace.eqBlock),
@@ -1894,7 +1904,7 @@ class _ChainChip extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      hint: showKey ? 'Key $key' : null,
+      hint: showKey ? context.l10n.keyHint(key: '$key') : null,
       child: MouseRegion(
         cursor: onTap == null ? MouseCursor.defer : SystemMouseCursors.click,
         child: GestureDetector(
@@ -2075,9 +2085,12 @@ class _EqCard extends StatelessWidget {
                 Text('EQ', style: theme.textTheme.titleMedium),
                 const SizedBox(height: 8),
                 Text(
-                  'Stored in a form this app cannot write back '
-                  '(${draft.eqRecord(id).map((int b) => b.toRadixString(16).padLeft(2, '0')).join(' ')}). '
-                  'It is kept as it is.',
+                  context.l10n.eqNotWritable(
+                    bytes: draft
+                        .eqRecord(id)
+                        .map((int b) => b.toRadixString(16).padLeft(2, '0'))
+                        .join(' '),
+                  ),
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 8),
@@ -2091,7 +2104,7 @@ class _EqCard extends StatelessWidget {
                           }
                         })
                       : null,
-                  child: const Text('Reset EQ (off, flat)'),
+                  child: Text(context.l10n.resetEq),
                 ),
               ],
             ),
@@ -2123,9 +2136,15 @@ class _EqCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: SegmentedButton<bool>(
-                  segments: const <ButtonSegment<bool>>[
-                    ButtonSegment<bool>(value: true, label: Text('Head')),
-                    ButtonSegment<bool>(value: false, label: Text('Tail')),
+                  segments: <ButtonSegment<bool>>[
+                    ButtonSegment<bool>(
+                      value: true,
+                      label: Text(context.l10n.eqHead),
+                    ),
+                    ButtonSegment<bool>(
+                      value: false,
+                      label: Text(context.l10n.eqTail),
+                    ),
                   ],
                   selected: <bool>{draft.eqAtHead(id)},
                   onSelectionChanged: enabled

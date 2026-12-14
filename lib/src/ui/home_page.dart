@@ -1310,8 +1310,6 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       _namesOf(it.kind)?[slot] ?? 'slot ${slot + 1}',
       it.name,
       block: amp ? 'AMP' : 'CAB',
-      what: amp ? 'models' : 'IRs',
-      plays: amp ? 'model' : 'IR',
     );
     if (name == null) {
       return;

@@ -152,5 +152,641 @@
     }
   },
   "setlistPointsToSlot": "A song points to a slot, not to a sound: if the slot is written again, the song plays the new one.",
-  "languageSpanish": "Español"
+  "languageSpanish": "Español",
+  "cancel": "Cancel",
+  "close": "Close",
+  "goAction": "Go",
+  "presetActions": "Preset actions",
+  "more": "More",
+  "openFile": "Open file…",
+  "saveFile": "Save file…",
+  "readAgain": "Read again from pedal",
+  "copyAsJson": "Copy preset as JSON",
+  "pasteFromJson": "Paste preset from JSON",
+  "copyTo": "Copy to…",
+  "swapWith": "Swap with…",
+  "moveTo": "Move to…",
+  "keyboardShortcuts": "Keyboard shortcuts",
+  "settings": "Settings",
+  "aboutMenu": "About…",
+  "copiedAsJson": "{slot} copied as JSON.",
+  "@copiedAsJson": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangeCopyTitle": "Copy {slot} to",
+  "@arrangeCopyTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangeSwapTitle": "Swap {slot} with",
+  "@arrangeSwapTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangeMoveTitle": "Move {slot} to",
+  "@arrangeMoveTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "pickAnother": "Pick another preset",
+  "replaceDetails": "Replace its name, labels and rating",
+  "moveShiftNote": "The presets in between shift by one slot. Names, labels and ratings go with them.",
+  "swapNote": "Names, labels and ratings go with the presets.",
+  "copyAction": "Copy",
+  "swapAction": "Swap",
+  "moveAction": "Move",
+  "pastedInto": "Pasted into {slot}. Nothing is on the pedal until you write it.",
+  "@pastedInto": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotPaste": "Could not paste: {reason}",
+  "@couldNotPaste": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotReadClipboard": "Could not read the clipboard: {reason}",
+  "@couldNotReadClipboard": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "discardChanges": "Discard changes",
+  "writeOnePreset": "Write 1 preset to pedal",
+  "writeNPresets": "Write {count} presets to pedal",
+  "@writeNPresets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "writeToPedal": "Write to pedal…",
+  "viewingBackup": "Viewing a backup from {when}, not the pedal. Nothing changes on the pedal until you restore it.",
+  "@viewingBackup": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "backToPedal": "Back to the pedal",
+  "restoreToPedal": "Restore to pedal…",
+  "emptyTitle": "Edit your 80 presets",
+  "emptyWithPedal": "Read them from the pedal, change models, knobs, the signal chain and the EQ, then write back only what changed. You can also open a backup file.",
+  "emptyNoPedal": "Connect the pedal to read its presets, or open a backup file to edit it without the pedal.",
+  "goToPreset": "Go to preset",
+  "shPrevPreset": "Previous preset",
+  "shNextPreset": "Next preset",
+  "shTenPresets": "10 presets back or ahead",
+  "shFirstLast": "First or last preset",
+  "shGoToNumber": "Go to a preset by number",
+  "shOpenBlock": "Open a block, counting from the left of the chain",
+  "shToggleBlock": "Turn the open block on or off",
+  "shPrevNextModel": "Previous or next model of the open block",
+  "shFilter": "Filter the presets",
+  "shClearFilter": "Clear the filter",
+  "shCopyJson": "Copy the preset as JSON",
+  "shPasteJson": "Paste a preset from JSON",
+  "shOpenFile": "Open a file",
+  "shWritePedal": "Write to the pedal",
+  "shSaveFile": "Save to a file",
+  "shDiscardAll": "Discard all changes",
+  "shReadAgain": "Read again from the pedal",
+  "shZoom": "Zoom in, out or back to 100%",
+  "shShowShortcuts": "Show these shortcuts",
+  "shortcutsNote": "Moving between presets follows the filter, except F2. Arrows change presets unless a knob or text field has focus.",
+  "differsFromPedal": "Differs from the pedal",
+  "presetVolume": "Preset volume",
+  "chainOrderHint": "The pedal keeps FX and AMP at the start of the chain; the other four can go in any order.",
+  "keyHint": "Key {key}",
+  "@keyHint": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "eqNotWritable": "Stored in a form this app cannot write back ({bytes}). It is kept as it is.",
+  "@eqNotWritable": {
+    "placeholders": {
+      "bytes": {
+        "type": "String"
+      }
+    }
+  },
+  "resetEq": "Reset EQ (off, flat)",
+  "arrangedCopied": "{from} copied to {to}",
+  "@arrangedCopied": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangedSwapped": "{from} and {to} swapped",
+  "@arrangedSwapped": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangedMoved": "{from} moved to {to}",
+  "@arrangedMoved": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangedDone": "{done}. Nothing is on the pedal until you write it.",
+  "@arrangedDone": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangedDoneNoEq": "{done}, except the EQ (kept as stored). Nothing is on the pedal until you write it.",
+  "@arrangedDoneNoEq": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "editMetaTooltip": "Name, labels and rating",
+  "addAName": "Add a name",
+  "noName": "No name",
+  "filterPresets": "Filter presets",
+  "filterPresetsOn": "Filter presets (on)",
+  "nameField": "Name",
+  "nameFieldHint": "A short name for this sound",
+  "descriptionField": "Description",
+  "descriptionHint": "How it sounds and how it is built",
+  "genresTitle": "Genres",
+  "usesTitle": "Usage",
+  "tagsTitle": "Tags",
+  "genreNoun": "genre",
+  "useNoun": "use",
+  "tagNoun": "tag",
+  "addThing": "Add {thing}",
+  "@addThing": {
+    "placeholders": {
+      "thing": {
+        "type": "String"
+      }
+    }
+  },
+  "newThing": "New {thing}",
+  "@newThing": {
+    "placeholders": {
+      "thing": {
+        "type": "String"
+      }
+    }
+  },
+  "change": "Change",
+  "pickThings": "Pick {things}",
+  "@pickThings": {
+    "placeholders": {
+      "things": {
+        "type": "String"
+      }
+    }
+  },
+  "notRated": "Not rated",
+  "ratedOfFive": "Rated {stars} of 5",
+  "@ratedOfFive": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingOfFive": "{stars} of 5",
+  "@ratingOfFive": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "clearRating": "Clear the rating",
+  "removeQuoted": "Remove \"{label}\"",
+  "@removeQuoted": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "removeQuotedQuestion": "Remove \"{label}\"?",
+  "@removeQuotedQuestion": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "removeAction": "Remove",
+  "losesOne": "1 preset has it; it loses the {thing}.",
+  "@losesOne": {
+    "placeholders": {
+      "thing": {
+        "type": "String"
+      }
+    }
+  },
+  "losesMany": "{count} presets have it; they lose the {thing}.",
+  "@losesMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "thing": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingTitle": "Rating",
+  "anyRating": "Any",
+  "fiveStars": "5 stars",
+  "clear": "Clear",
+  "filterExplain": "Any value within a group, every group at once. {shown} of {total} presets match.",
+  "@filterExplain": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryTitle": "Library",
+  "libraryAmpHint": "Your amp captures: A2 .nam files from TONE3000. The pedal plays their small (Lite) model.",
+  "libraryCabHint": "Your IRs: WAV files, converted to what the pedal plays (44.1 kHz, mono, {samples} samples).",
+  "@libraryCabHint": {
+    "placeholders": {
+      "samples": {
+        "type": "int"
+      }
+    }
+  },
+  "ampsTab": "Amps",
+  "cabsTab": "Cabinets",
+  "yourFiles": "Your files",
+  "yourFilesN": "Your files ({count})",
+  "@yourFilesN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addNamFiles": "Add .nam files…",
+  "addWavFiles": "Add WAV files…",
+  "getCapturesFull": "Get captures from TONE3000",
+  "getIrsFull": "Get IRs from TONE3000",
+  "getCapturesFrom": "Get captures from",
+  "getIrsFrom": "Get IRs from",
+  "noCapturesYet": "No captures yet",
+  "noIrsYet": "No IRs yet",
+  "addNamHint": "Add the .nam files you downloaded; they are copied into the library, so the originals can go.",
+  "addWavHint": "Add your WAV files; they are copied into the library, so the originals can go.",
+  "sendToPedal": "Send to pedal…",
+  "renameMenu": "Rename…",
+  "deleteFromLibraryMenu": "Delete from library…",
+  "inSlot": "In slot {slots}",
+  "@inSlot": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "inSlots": "In slots {slots}",
+  "@inSlots": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "onThePedal": "On the pedal",
+  "readFromPedal": "Read from pedal",
+  "readAgainShort": "Read again",
+  "ampSlots": "AMP slots",
+  "cabSlots": "CAB slots",
+  "readSlotNamesHint": "Read the slot names from the pedal to start.",
+  "connectToSeeSlots": "Connect the pedal to see its {block} slots.",
+  "@connectToSeeSlots": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "fromYourLibrary": "From your library: {name}",
+  "@fromYourLibrary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loadFromLibrary": "Load from library…",
+  "sendToWhichSlot": "Send \"{file}\" to which {block} slot?",
+  "@sendToWhichSlot": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "fromNameParen": "(from {name})",
+  "@fromNameParen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "putWhichFile": "Put which file in {block} slot {slot}?",
+  "@putWhichFile": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceSlotTitle": "Replace {block} slot {slot}?",
+  "@replaceSlotTitle": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceWarnAmp": "\"{current}\" is replaced for good: the app cannot read models back from the pedal. Presets that use this slot will play the new model.",
+  "@replaceWarnAmp": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "replaceWarnCab": "\"{current}\" is replaced for good: the app cannot read IRs back from the pedal. Presets that use this slot will play the new IR.",
+  "@replaceWarnCab": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "nameOnPedal": "Name on the pedal",
+  "replaceAction": "Replace",
+  "renameAction": "Rename",
+  "nameInLibrary": "Name in the library",
+  "deleteFromLibraryTitle": "Delete \"{name}\" from the library?",
+  "@deleteFromLibraryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteFromLibraryWarn": "The file is deleted from this computer. Pedal slots that have it keep playing it.",
+  "deleteAction": "Delete",
+  "deleteBackupTitle": "Delete backup \"{name}\"?",
+  "@deleteBackupTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBackupWarn": "The file is deleted from this computer. This cannot be undone.",
+  "couldNotDelete": "Could not delete {name}: {reason}",
+  "@couldNotDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "backupsTitle": "Backups",
+  "backupsHint": "Kept in Documents/Pocket AMP Tools. The app adds one before every firmware update.",
+  "backUpNow": "Back up the pedal now",
+  "couldNotListBackups": "Could not list the backups: {reason}",
+  "@couldNotListBackups": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "noBackupsYet": "No backups yet.",
+  "noBackupsHint": "Back up the pedal now, or let the app do it: it keeps a copy before every firmware update.",
+  "deleteBackupTooltip": "Delete backup",
+  "rawCopyNote": "Raw copy from older firmware: P01–P79 can be restored; P80 and the EQ stay as they are on the pedal.",
+  "restoreMenu": "Restore…",
+  "notReadable": "Not readable: {reason}",
+  "@notReadable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "actions": "Actions",
+  "openInEditor": "Open in editor",
+  "deleteMenu": "Delete…",
+  "syncGotThrough": "Sync now gets through {firewall}, from home and office networks only.",
+  "@syncGotThrough": {
+    "placeholders": {
+      "firewall": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallNotChanged": "The firewall was not changed. {reason}",
+  "@firewallNotChanged": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallIsOn": "The {firewall} firewall is on",
+  "@firewallIsOn": {
+    "placeholders": {
+      "firewall": {
+        "type": "String"
+      }
+    }
+  },
+  "firewallExplain": "It keeps other devices from finding and reaching this one. Letting sync through opens port {port} to home and office networks only (private addresses), never to the internet. The system asks for your password.",
+  "@firewallExplain": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "letSyncThrough": "Let sync through",
+  "wantsToPair": "{name} wants to pair",
+  "@wantsToPair": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pairWith": "Pair with {name}",
+  "@pairWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checkSameCode": "Check that {name} shows this same code:",
+  "@checkSameCode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codesDifferHint": "If the codes differ, cancel: another device may be in the way.",
+  "codesMatch": "Codes match",
+  "notPairedNo": "Not paired: one of the two devices said no.",
+  "pairedWith": "Paired with {name}. They now stay in sync while the app is open on both.",
+  "@pairedWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notPairedError": "Not paired: {reason}",
+  "@notPairedError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetTitle": "Forget {name}?",
+  "@forgetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetWarn": "This device stops syncing with it. Nothing is deleted on either. Forget this device on the other one too, or pair them again.",
+  "forgetAction": "Forget",
+  "nameOfThisDevice": "Name of this device",
+  "save": "Save",
+  "firewallHintLinux": "Nothing after a minute? A firewall may be blocking it: allow port {port}, TCP and UDP (with ufw: sudo ufw allow {port}).",
+  "@firewallHintLinux": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "firewallHintDesktop": "If the system asks whether Pocket AMP Tools may use the network, allow it.",
+  "justNow": "just now",
+  "minutesAgo": "{n} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{n} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{n} d ago",
+  "@daysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDevicesTitle": "Sync devices",
+  "keepInSync": "Keep my devices in sync",
+  "keepInSyncHelp": "While the app is open on them, devices paired on this network share the library, preset backups and preset names, notes and ratings, by themselves. Nothing leaves your network; keys, sign-ins and settings stay on each device.",
+  "howOthersSeeThis": "How other devices see this one",
+  "renameTooltip": "Rename",
+  "pairedDevices": "Paired devices",
+  "noneYetPair": "None yet. Pair one below.",
+  "onThisNetwork": "On this network",
+  "notInSight": "Not in sight (the app is closed or it is on another network)",
+  "lastSynced": "last synced {when}",
+  "@lastSynced": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetTooltip": "Forget",
+  "otherDevicesOnNetwork": "Other devices on this network",
+  "lookingForDevices": "Looking… Open this page on the other device, on the same Wi-Fi, with sync on.",
+  "pairAction": "Pair"
 }

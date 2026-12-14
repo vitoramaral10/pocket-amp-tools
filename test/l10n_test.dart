@@ -8,10 +8,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pocket_amp_tools/l10n/l10n.dart';
+import 'package:pocket_amp_tools/src/library/library.dart';
 import 'package:pocket_amp_tools/src/presets/mefcs.dart';
 import 'package:pocket_amp_tools/src/presets/preset_backup.dart';
 import 'package:pocket_amp_tools/src/presets/setlist.dart';
+import 'package:pocket_amp_tools/src/ui/backups_page.dart';
 import 'package:pocket_amp_tools/src/ui/editor_settings.dart';
+import 'package:pocket_amp_tools/src/ui/library_page.dart';
 import 'package:pocket_amp_tools/src/ui/presets_page.dart';
 
 import 'support/fake_pedal.dart';
@@ -180,6 +183,151 @@ void main() {
           find.text(lang == 'pt' ? 'Número do preset' : 'Número de preset'),
           findsOneWidget,
         );
+        expect(tester.takeException(), isNull);
+      });
+
+      for (final (String lang, String count) in <(String, String)>[
+        ('pt', '80 presets'),
+        ('es', '80 presets'),
+      ]) {
+        testWidgets('the Presets page speaks $lang', (
+          WidgetTester tester,
+        ) async {
+          tester.view.physicalSize = const Size(1200, 900);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+          final Uint8List a = demoBank();
+          final PresetWorkspace w = PresetWorkspace()
+            ..load(
+              PresetBackup(
+                identity: 'Pocket AMP_105',
+                created: DateTime.utc(2026),
+                presets: Uint8List.sublistView(a, 0, eqTableAddress),
+                eq: Uint8List.sublistView(a, eqTableAddress),
+              ),
+              'test',
+            );
+          await tester.pumpWidget(
+            MaterialApp(
+              locale: Locale(lang),
+              localizationsDelegates: const <LocalizationsDelegate<Object>>[
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(
+                body: PresetsPage(
+                  workspace: w,
+                  canUsePedal: false,
+                  busy: false,
+                  task: null,
+                  fraction: null,
+                  message: null,
+                  messageIsError: false,
+                  onRead: () {},
+                  onOpen: () {},
+                  onSave: () {},
+                  onWrite: () {},
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(find.text(count), findsOneWidget);
+          expect(find.text('Preset volume'), findsNothing);
+
+          await tester.sendKeyEvent(LogicalKeyboardKey.f2);
+          await tester.pumpAndSettle();
+          expect(
+            find.text(lang == 'pt' ? 'Ir para o preset' : 'Ir al preset'),
+            findsOneWidget,
+          );
+          expect(find.text('Go to preset'), findsNothing);
+          expect(tester.takeException(), isNull);
+        });
+      }
+
+      testWidgets('the Library page speaks $lang', (WidgetTester tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(lang),
+            localizationsDelegates: const <LocalizationsDelegate<Object>>[
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: LibraryPage(
+                kind: LibraryKind.cab,
+                onKind: (_) {},
+                items: const <LibraryItem>[],
+                links: const <int, String>{},
+                names: null,
+                canUsePedal: false,
+                busy: false,
+                task: null,
+                fraction: null,
+                message: null,
+                messageIsError: false,
+                onReadNames: () {},
+                onImport: () {},
+                onRename: (_) {},
+                onDelete: (_) {},
+                onSendItem: (_) {},
+                onLoadSlot: (_) {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Biblioteca'), findsOneWidget);
+        expect(find.text('Library'), findsNothing);
+        expect(
+          find.text(lang == 'pt' ? 'Gabinetes' : 'Pantallas'),
+          findsOneWidget,
+        );
+        expect(
+          find.text(lang == 'pt' ? 'Nenhuma IR ainda' : 'Aún no hay IR'),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('the Backups page speaks $lang', (WidgetTester tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(lang),
+            localizationsDelegates: const <LocalizationsDelegate<Object>>[
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: BackupsPage(
+                list: () async => <(File, PresetBackup?, String?)>[],
+                canRestore: false,
+                onEdit: (_, _) {},
+                onRestore: (_, _) {},
+                onRestoreRaw: (_) {},
+                onSaveNew: () async {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            lang == 'pt' ? 'Nenhum backup ainda.' : 'Aún no hay copias.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('No backups yet.'), findsNothing);
         expect(tester.takeException(), isNull);
       });
 
