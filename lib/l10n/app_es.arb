@@ -882,5 +882,232 @@
   "listLatest": "Recientes",
   "listFavorites": "Favoritos",
   "listDownloaded": "Descargados",
-  "listMine": "Míos"
+  "listMine": "Míos",
+  "closeTheApp": "¿Cerrar la app?",
+  "pedalBeingUpdated": "El pedal se está actualizando",
+  "appBusyWithPedal": "La app está ocupada con el pedal ({task})",
+  "@appBusyWithPedal": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "closingBrick": "Cerrar ahora puede dejar el pedal inservible. Espera a que la app avise de que ha terminado.",
+  "closingHalfWrite": "Cerrar ahora puede dejar una escritura a medias. Espera a que la app avise de que ha terminado.",
+  "closeAnyway": "Cerrar de todos modos",
+  "keepItOpen": "Mantenerla abierta",
+  "unsavedEdits": "{count, plural, =1{1 preset editado no se ha escrito ni guardado. Escríbelo en el pedal, o guárdalo en un archivo, para conservarlo.} other{{count} presets editados no se han escrito ni guardado. Escríbelos en el pedal, o guárdalos en un archivo, para conservarlos.}}",
+  "@unsavedEdits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discardMyEdits": "Descartar mis ediciones",
+  "keepEditing": "Seguir editando",
+  "sendErrorReports": "¿Enviar informes de errores?",
+  "dontSend": "No enviar",
+  "keepSending": "Seguir enviando",
+  "sendReports": "Enviar informes",
+  "pedalDisconnectedEdits": "Se desconectó el pedal. Las ediciones se quedan aquí; conéctalo otra vez y detéctalo para seguir.",
+  "readPresetsAgainQ": "¿Volver a leer los presets?",
+  "taskReadingPresets": "Leyendo los presets",
+  "readFromAt": "Leído de {identity} a las {time}",
+  "@readFromAt": {
+    "placeholders": {
+      "identity": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "readOldFirmware": "Leídos P01-P79. Este firmware no tiene EQ y no puede leer P80, así que ambos se dejan fuera; sus presets solo se muestran, no se editan. Copia en bruto guardada en {path}.",
+  "@readOldFirmware": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "presetsWrongLayout": "Los presets no están en el formato del Pocket AMP ({reason}). Copia en bruto guardada en {path}.",
+  "@presetsWrongLayout": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "readAllPresets": "Leídos los 80 presets y su EQ.",
+  "openAnotherFileQ": "¿Abrir otro archivo?",
+  "presetBackupType": "Copia de presets",
+  "notValidBackup": "Copia no válida: {reason}",
+  "@notValidBackup": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "useFileDetailsQ": "¿Usar los detalles de los presets de este archivo?",
+  "useFileDetailsHelp": "El archivo también tiene nombres, descripciones, etiquetas y valoraciones de los presets. ¿Reemplazar los de la app por ellos? Se aplica a todos los presets, no solo a los que editas.",
+  "keepMine": "Conservar los míos",
+  "taskSavingFile": "Guardando un archivo",
+  "notSavedNoFile": "No se guardó (no se eligió archivo).",
+  "savedAs": "Guardado como {name}.",
+  "@savedAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedTo": "Guardado en {path}.",
+  "@savedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "taskBackingUp": "Haciendo copia",
+  "backupKeptAt": "Copia guardada en {path}.",
+  "@backupKeptAt": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "taskReadingNames": "Leyendo los nombres",
+  "readSlotNames20": "Leídos los nombres de los 20 slots de AMP y los 20 de CAB.",
+  "appUpdateAvailable": "Ya salió Pocket AMP Tools {version}; tienes la {current}. Descárgala de donde bajaste esta: la página de releases o tu gestor de paquetes.",
+  "@appUpdateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "skipThisVersion": "Omitir esta versión",
+  "later": "Más tarde",
+  "getIt": "Obtenerla",
+  "namCaptureType": "Captura NAM (A2)",
+  "impulseResponseType": "Respuesta al impulso",
+  "addedFiles": "{count, plural, =1{1 archivo añadido a la biblioteca.} other{{count} archivos añadidos a la biblioteca.}}",
+  "@addedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryFolderUnreadable": "No se puede leer la carpeta de la biblioteca: {reason}",
+  "@libraryFolderUnreadable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "taskSendingModel": "Enviando el modelo",
+  "taskSendingIr": "Enviando la IR",
+  "storedInSlot": "\"{file}\" guardado en el slot {slot} de {block} como \"{name}\".",
+  "@storedInSlot": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "block": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "holdsCabNote": "{stored} Incluye su pantalla, así que el bloque CAB se apagó en {presets}; escribe los presets para conservarlo.",
+  "@holdsCabNote": {
+    "placeholders": {
+      "stored": {
+        "type": "String"
+      },
+      "presets": {
+        "type": "String"
+      }
+    }
+  },
+  "openThisBackupQ": "¿Abrir esta copia?",
+  "fromTheEditor": "el editor",
+  "restorePresetsQ": "¿Restaurar los presets?",
+  "writePresetsToPedalQ": "¿Escribir los presets en el pedal?",
+  "overwriteOnPedal": "Los presets y el EQ que difieran de {from} ({identity}, {when}) se sobrescribirán en el pedal. Los presets que ya coinciden se dejan como están.",
+  "@overwriteOnPedal": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "identity": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreAction": "Restaurar",
+  "writeAction": "Escribir",
+  "taskRestoringPresets": "Restaurando los presets",
+  "eqKeptNote": " El EQ de {presets} se dejó como está en el pedal: está guardado de una forma que esta app no puede escribir.",
+  "@eqKeptNote": {
+    "placeholders": {
+      "presets": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToWrite": "Nada que escribir: el pedal ya coincide.",
+  "writtenChecked": "Escrito y comprobado: {diff}.",
+  "@writtenChecked": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreOldFirmwareQ": "¿Restaurar presets de un firmware antiguo?",
+  "restoreOldHelp": "Los P01 a P79 que difieran de {from} ({identity}) se sobrescribirán en el pedal. P80 no se pudo leer en ese firmware y el EQ no existía, así que P80 y el EQ de todos los presets se quedan como están.",
+  "@restoreOldHelp": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "identity": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotReadFile": "No se pudo leer {name}: {reason}",
+  "@couldNotReadFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

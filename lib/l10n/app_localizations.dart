@@ -1899,6 +1899,381 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mine'**
   String get listMine;
+
+  /// No description provided for @closeTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the app?'**
+  String get closeTheApp;
+
+  /// No description provided for @pedalBeingUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal is being updated'**
+  String get pedalBeingUpdated;
+
+  /// No description provided for @appBusyWithPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is busy with the pedal ({task})'**
+  String appBusyWithPedal({required String task});
+
+  /// No description provided for @closingBrick.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing now can leave the pedal unusable. Wait until the app says it is done.'**
+  String get closingBrick;
+
+  /// No description provided for @closingHalfWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing now can leave a write half done. Wait until the app says it is done.'**
+  String get closingHalfWrite;
+
+  /// No description provided for @closeAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Close anyway'**
+  String get closeAnyway;
+
+  /// No description provided for @keepItOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it open'**
+  String get keepItOpen;
+
+  /// No description provided for @unsavedEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 edited preset is not written or saved. Write it to the pedal, or save it to a file, to keep it.} other{{count} edited presets are not written or saved. Write them to the pedal, or save them to a file, to keep them.}}'**
+  String unsavedEdits({required int count});
+
+  /// No description provided for @discardMyEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard my edits'**
+  String get discardMyEdits;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @sendErrorReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send error reports?'**
+  String get sendErrorReports;
+
+  /// No description provided for @dontSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t send'**
+  String get dontSend;
+
+  /// No description provided for @keepSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep sending'**
+  String get keepSending;
+
+  /// No description provided for @sendReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reports'**
+  String get sendReports;
+
+  /// No description provided for @pedalDisconnectedEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'The pedal was disconnected. Edits stay here; connect it again and detect it to go on.'**
+  String get pedalDisconnectedEdits;
+
+  /// No description provided for @readPresetsAgainQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the presets again?'**
+  String get readPresetsAgainQ;
+
+  /// No description provided for @taskReadingPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading presets'**
+  String get taskReadingPresets;
+
+  /// No description provided for @readFromAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from {identity} at {time}'**
+  String readFromAt({required String identity, required String time});
+
+  /// No description provided for @readOldFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Read P01-P79. This firmware has no EQ and cannot read P80, so both are left out; its presets are only shown, not edited. Raw copy kept at {path}.'**
+  String readOldFirmware({required String path});
+
+  /// No description provided for @presetsWrongLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets are not in the Pocket AMP layout ({reason}). Raw copy kept at {path}.'**
+  String presetsWrongLayout({required String reason, required String path});
+
+  /// No description provided for @readAllPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Read all 80 presets and their EQ.'**
+  String get readAllPresets;
+
+  /// No description provided for @openAnotherFileQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Open another file?'**
+  String get openAnotherFileQ;
+
+  /// No description provided for @presetBackupType.
+  ///
+  /// In en, this message translates to:
+  /// **'Preset backup'**
+  String get presetBackupType;
+
+  /// No description provided for @notValidBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid backup: {reason}'**
+  String notValidBackup({required String reason});
+
+  /// No description provided for @useFileDetailsQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the preset details in this file?'**
+  String get useFileDetailsQ;
+
+  /// No description provided for @useFileDetailsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The file also has preset names, descriptions, labels and ratings. Replace the ones in the app with them? This applies to every preset, not only the ones you edit.'**
+  String get useFileDetailsHelp;
+
+  /// No description provided for @keepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get keepMine;
+
+  /// No description provided for @taskSavingFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving a file'**
+  String get taskSavingFile;
+
+  /// No description provided for @notSavedNoFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved (no file chosen).'**
+  String get notSavedNoFile;
+
+  /// No description provided for @savedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as {name}.'**
+  String savedAs({required String name});
+
+  /// No description provided for @savedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}.'**
+  String savedTo({required String path});
+
+  /// No description provided for @taskBackingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up'**
+  String get taskBackingUp;
+
+  /// No description provided for @backupKeptAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup kept at {path}.'**
+  String backupKeptAt({required String path});
+
+  /// No description provided for @taskReadingNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading names'**
+  String get taskReadingNames;
+
+  /// No description provided for @readSlotNames20.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the names of the 20 AMP and 20 CAB slots.'**
+  String get readSlotNames20;
+
+  /// No description provided for @appUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket AMP Tools {version} is out; you have {current}. Get it where you got this one: the releases page, or your package manager.'**
+  String appUpdateAvailable({required String version, required String current});
+
+  /// No description provided for @skipThisVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this version'**
+  String get skipThisVersion;
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @getIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it'**
+  String get getIt;
+
+  /// No description provided for @namCaptureType.
+  ///
+  /// In en, this message translates to:
+  /// **'NAM capture (A2)'**
+  String get namCaptureType;
+
+  /// No description provided for @impulseResponseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Impulse response'**
+  String get impulseResponseType;
+
+  /// No description provided for @addedFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Added 1 file to the library.} other{Added {count} files to the library.}}'**
+  String addedFiles({required int count});
+
+  /// No description provided for @libraryFolderUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The library folder cannot be read: {reason}'**
+  String libraryFolderUnreadable({required String reason});
+
+  /// No description provided for @taskSendingModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending the model'**
+  String get taskSendingModel;
+
+  /// No description provided for @taskSendingIr.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending the IR'**
+  String get taskSendingIr;
+
+  /// No description provided for @storedInSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{file}\" stored in {block} slot {slot} as \"{name}\".'**
+  String storedInSlot({
+    required String file,
+    required String block,
+    required String name,
+    required int slot,
+  });
+
+  /// No description provided for @holdsCabNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{stored} It holds its cabinet, so the CAB block was turned off in {presets}; write the presets to keep it.'**
+  String holdsCabNote({required String stored, required String presets});
+
+  /// No description provided for @openThisBackupQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this backup?'**
+  String get openThisBackupQ;
+
+  /// No description provided for @fromTheEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'the editor'**
+  String get fromTheEditor;
+
+  /// No description provided for @restorePresetsQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore presets?'**
+  String get restorePresetsQ;
+
+  /// No description provided for @writePresetsToPedalQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Write presets to the pedal?'**
+  String get writePresetsToPedalQ;
+
+  /// No description provided for @overwriteOnPedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets and EQ that differ from {from} ({identity}, {when}) will be overwritten on the pedal. Presets that already match are left alone.'**
+  String overwriteOnPedal({
+    required String from,
+    required String identity,
+    required String when,
+  });
+
+  /// No description provided for @restoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreAction;
+
+  /// No description provided for @writeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get writeAction;
+
+  /// No description provided for @taskRestoringPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring presets'**
+  String get taskRestoringPresets;
+
+  /// No description provided for @eqKeptNote.
+  ///
+  /// In en, this message translates to:
+  /// **' The EQ of {presets} was left as on the pedal: it is stored in a form this app cannot write.'**
+  String eqKeptNote({required String presets});
+
+  /// No description provided for @nothingToWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to write: the pedal already matches.'**
+  String get nothingToWrite;
+
+  /// No description provided for @writtenChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Written and checked: {diff}.'**
+  String writtenChecked({required String diff});
+
+  /// No description provided for @restoreOldFirmwareQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore presets from older firmware?'**
+  String get restoreOldFirmwareQ;
+
+  /// No description provided for @restoreOldHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'P01 to P79 that differ from {from} ({identity}) will be overwritten on the pedal. P80 could not be read on that firmware and its EQ did not exist, so P80 and the EQ of every preset stay as they are.'**
+  String restoreOldHelp({required String from, required String identity});
+
+  /// No description provided for @couldNotReadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read {name}: {reason}'**
+  String couldNotReadFile({required String name, required String reason});
 }
 
 class _AppLocalizationsDelegate

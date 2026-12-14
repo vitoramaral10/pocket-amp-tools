@@ -170,6 +170,10 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
   @override
   PresetWorkspace get workspace => _workspace;
 
+  /// The texts in the language in use; English once the page is gone.
+  AppLocalizations get _l =>
+      mounted ? context.l10n : lookupAppLocalizations(const Locale('en'));
+
   @override
   String? get pedal {
     final DetectedPedal? p = _pedal;
@@ -242,7 +246,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       if (_workspace.unsaved.isEmpty) {
         return AppExitResponse.exit;
       }
-      return await _confirmDiscard('Close the app?')
+      return await _confirmDiscard(_l.closeTheApp)
           ? AppExitResponse.exit
           : AppExitResponse.cancel;
     }
@@ -252,24 +256,22 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
         icon: const Icon(Icons.warning_amber_rounded),
         title: Text(
           _stage == _Stage.updating
-              ? 'The pedal is being updated'
-              : 'The app is busy with the pedal ($_presetTask)',
+              ? context.l10n.pedalBeingUpdated
+              : context.l10n.appBusyWithPedal(task: '$_presetTask'),
         ),
         content: Text(
           _stage == _Stage.updating
-              ? 'Closing now can leave the pedal unusable. Wait until the app '
-                    'says it is done.'
-              : 'Closing now can leave a write half done. Wait until the app '
-                    'says it is done.',
+              ? context.l10n.closingBrick
+              : context.l10n.closingHalfWrite,
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Close anyway'),
+            child: Text(context.l10n.closeAnyway),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep it open'),
+            child: Text(context.l10n.keepItOpen),
           ),
         ],
       ),
@@ -287,18 +289,15 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text(title),
-        content: Text(
-          '$n edited preset${n == 1 ? ' is' : 's are'} not written or saved. '
-          'Write them to the pedal, or save them to a file, to keep them.',
-        ),
+        content: Text(context.l10n.unsavedEdits(count: n)),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Discard my edits'),
+            child: Text(context.l10n.discardMyEdits),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep editing'),
+            child: Text(context.l10n.keepEditing),
           ),
         ],
       ),
@@ -442,16 +441,20 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     final bool? yes = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Send error reports?'),
+        title: Text(context.l10n.sendErrorReports),
         content: const Text(reportsExplained),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text("Don't send"),
+            child: Text(context.l10n.dontSend),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(Telemetry.on ? 'Keep sending' : 'Send reports'),
+            child: Text(
+              Telemetry.on
+                  ? context.l10n.keepSending
+                  : context.l10n.sendReports,
+            ),
           ),
         ],
       ),
@@ -756,9 +759,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     if (mounted) {
       setState(() {
         _pedal = null;
-        _presetMessage =
-            'The pedal was disconnected. Edits stay here; connect it again '
-            'and detect it to go on.';
+        _presetMessage = _l.pedalDisconnectedEdits;
         _presetError = true;
       });
     }
@@ -789,63 +790,70 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
   }
 
   Future<void> _readPresets() async {
-    if (await _confirmDiscard('Read the presets again?')) {
+    if (await _confirmDiscard(_l.readPresetsAgainQ)) {
       await _readPresetsNow();
     }
   }
 
-  Future<void> _readPresetsNow() => _runPresetTask('Reading presets', () async {
-    PresetBackup b;
-    try {
-      b = await _presets.backup(
-        _pedal!,
-        onProgress: (double f) => setState(() => _presetFraction = f),
-      );
-    } on UnknownPresetLayout catch (e) {
-      final File raw = await PresetService.keepRaw(_pedal!.identity, e.area);
-      if (isOldPresetArea(e.area)) {
-        b = PresetBackup.oldLayout(_pedal!.identity, e.area);
-        _workspace.load(
-          b,
-          'Read from ${_pedal!.identity} at '
-          '${b.created.toLocal().toString().substring(11, 16)}',
-          fromPedal: true,
+  Future<void> _readPresetsNow() => _runPresetTask(
+    _l.taskReadingPresets,
+    () async {
+      PresetBackup b;
+      try {
+        b = await _presets.backup(
+          _pedal!,
+          onProgress: (double f) => setState(() => _presetFraction = f),
         );
-        return 'Read P01-P79. This firmware has no EQ and cannot read P80, '
-            'so both are left out; its presets are only shown, not edited. '
-            'Raw copy kept at ${raw.path}.';
+      } on UnknownPresetLayout catch (e) {
+        final File raw = await PresetService.keepRaw(_pedal!.identity, e.area);
+        if (isOldPresetArea(e.area)) {
+          b = PresetBackup.oldLayout(_pedal!.identity, e.area);
+          _workspace.load(
+            b,
+            _l.readFromAt(
+              identity: _pedal!.identity,
+              time: b.created.toLocal().toString().substring(11, 16),
+            ),
+            fromPedal: true,
+          );
+          return _l.readOldFirmware(path: raw.path);
+        }
+        throw PresetIoException(
+          _l.presetsWrongLayout(reason: e.message, path: raw.path),
+        );
       }
-      throw PresetIoException(
-        'Presets are not in the Pocket AMP layout (${e.message}). '
-        'Raw copy kept at ${raw.path}.',
+      try {
+        final (List<String> amp, List<String> cab) = await _presets.readNames(
+          _pedal!,
+        );
+        _workspace
+          ..ampNames = amp
+          ..cabNames = cab;
+      } catch (e) {
+        _addLog('Model names not read: $e');
+      }
+      _workspace.load(
+        b,
+        _l.readFromAt(
+          identity: _pedal!.identity,
+          time: b.created.toLocal().toString().substring(11, 16),
+        ),
+        fromPedal: true,
       );
-    }
-    try {
-      final (List<String> amp, List<String> cab) = await _presets.readNames(
-        _pedal!,
-      );
-      _workspace
-        ..ampNames = amp
-        ..cabNames = cab;
-    } catch (e) {
-      _addLog('Model names not read: $e');
-    }
-    _workspace.load(
-      b,
-      'Read from ${_pedal!.identity} at '
-      '${b.created.toLocal().toString().substring(11, 16)}',
-      fromPedal: true,
-    );
-    return 'Read all 80 presets and their EQ.';
-  });
+      return _l.readAllPresets;
+    },
+  );
 
   Future<void> _openPresetFile() async {
-    if (!await _confirmDiscard('Open another file?')) {
+    if (!await _confirmDiscard(_l.openAnotherFileQ)) {
       return;
     }
     final XFile? file = await openFile(
-      acceptedTypeGroups: const <XTypeGroup>[
-        XTypeGroup(label: 'Preset backup', extensions: <String>['json']),
+      acceptedTypeGroups: <XTypeGroup>[
+        XTypeGroup(
+          label: _l.presetBackupType,
+          extensions: const <String>['json'],
+        ),
       ],
     );
     if (file == null) {
@@ -862,7 +870,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       await _offerDetails(b);
     } catch (e) {
       setState(() {
-        _presetMessage = 'Not a valid backup: $e';
+        _presetMessage = _l.notValidBackup(reason: '$e');
         _presetError = true;
       });
     }
@@ -880,20 +888,16 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     final bool? replace = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Use the preset details in this file?'),
-        content: const Text(
-          'The file also has preset names, descriptions, labels and ratings. '
-          'Replace the ones in the app with them? This applies to every '
-          'preset, not only the ones you edit.',
-        ),
+        title: Text(context.l10n.useFileDetailsQ),
+        content: Text(context.l10n.useFileDetailsHelp),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep mine'),
+            child: Text(context.l10n.keepMine),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Replace'),
+            child: Text(context.l10n.replaceAction),
           ),
         ],
       ),
@@ -905,7 +909,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     }
   }
 
-  Future<void> _savePresetFile() => _runPresetTask('Saving a file', () async {
+  Future<void> _savePresetFile() => _runPresetTask(_l.taskSavingFile, () async {
     final PresetBackup b = _workspace.draft!
       ..details = _workspace.details.toJson();
     if (Platform.isAndroid) {
@@ -917,44 +921,47 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
             'text': b.toJson(),
           });
       if (uri == null) {
-        return 'Not saved (no file chosen).';
+        return _l.notSavedNoFile;
       }
       _workspace.saved();
-      return 'Saved as ${b.suggestedFileName}.';
+      return _l.savedAs(name: b.suggestedFileName);
     }
     final FileSaveLocation? where = await getSaveLocation(
       suggestedName: b.suggestedFileName,
-      acceptedTypeGroups: const <XTypeGroup>[
-        XTypeGroup(label: 'Preset backup', extensions: <String>['json']),
+      acceptedTypeGroups: <XTypeGroup>[
+        XTypeGroup(
+          label: _l.presetBackupType,
+          extensions: const <String>['json'],
+        ),
       ],
     );
     if (where == null) {
-      return 'Not saved (no file chosen).';
+      return _l.notSavedNoFile;
     }
     await File(where.path).writeAsString(b.toJson());
     _workspace.saved();
-    return 'Saved to ${where.path}.';
+    return _l.savedTo(path: where.path);
   });
 
   /// Backs up the pedal into the app's backup folder.
-  Future<void> _backupNow() => _runPresetTask('Backing up', () async {
+  Future<void> _backupNow() => _runPresetTask(_l.taskBackingUp, () async {
     final PresetBackup b = await _presets.backup(
       _pedal!,
       onProgress: (double f) => setState(() => _presetFraction = f),
     );
     b.details = _workspace.details.toJson();
     final File f = await PresetService.keepCopy(b);
-    return 'Backup kept at ${f.path}.';
+    return _l.backupKeptAt(path: f.path);
   });
 
-  Future<void> _readNames() => _runPresetTask('Reading names', () async {
+  Future<void> _readNames() => _runPresetTask(_l.taskReadingNames, () async {
     final (List<String> amp, List<String> cab) = await _presets.readNames(
       _pedal!,
     );
     _workspace
       ..ampNames = amp
       ..cabNames = cab;
-    return 'Read the names of the 20 AMP and 20 CAB slots.';
+    return _l.readSlotNames20;
   });
 
   // --- library --------------------------------------------------------------
@@ -1054,9 +1061,10 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       MaterialBanner(
         leading: const Icon(Icons.system_update_outlined),
         content: Text(
-          'Pocket AMP Tools ${r.version} is out; you have $appVersion. '
-          'Get it where you got this one: the releases page, or your '
-          'package manager.',
+          context.l10n.appUpdateAvailable(
+            version: r.version,
+            current: appVersion,
+          ),
         ),
         actions: <Widget>[
           TextButton(
@@ -1064,18 +1072,18 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
               m.hideCurrentMaterialBanner();
               unawaited(u.skip(r.version));
             },
-            child: const Text('Skip this version'),
+            child: Text(context.l10n.skipThisVersion),
           ),
           TextButton(
             onPressed: m.hideCurrentMaterialBanner,
-            child: const Text('Later'),
+            child: Text(context.l10n.later),
           ),
           FilledButton.tonal(
             onPressed: () {
               m.hideCurrentMaterialBanner();
               unawaited(openInBrowser(r.url));
             },
-            child: const Text('Get it'),
+            child: Text(context.l10n.getIt),
           ),
         ],
       ),
@@ -1119,7 +1127,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       }
       setState(() {
         _libItems = <LibraryItem>[];
-        _presetMessage = 'The library folder cannot be read: $e';
+        _presetMessage = _l.libraryFolderUnreadable(reason: '$e');
         _presetError = true;
       });
     }
@@ -1145,10 +1153,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     final List<XFile> files = await openFiles(
       acceptedTypeGroups: <XTypeGroup>[
         if (k == LibraryKind.amp)
-          const XTypeGroup(
-            label: 'NAM capture (A2)',
-            extensions: <String>['nam'],
-          )
+          XTypeGroup(label: _l.namCaptureType, extensions: <String>['nam'])
         else
           const XTypeGroup(
             label: 'Impulse response',
@@ -1182,8 +1187,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     }
     setState(() {
       _presetMessage = <String>[
-        if (added > 0)
-          'Added $added file${added == 1 ? '' : 's'} to the library.',
+        if (added > 0) _l.addedFiles(count: added),
         ...failed,
       ].join('\n');
       _presetError = failed.isNotEmpty;
@@ -1333,49 +1337,56 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       bytes = await it.file.readAsBytes();
       Library.check(it.kind, bytes); // the file may have changed on disk
     }
-    final String? done = await _runPresetTask(amp ? 'Sending the model' : 'Sending the IR', () async {
-      void progress(double f) => setState(() => _presetFraction = f);
-      if (amp) {
-        _workspace.ampNames = await _presets.uploadAmp(
-          _pedal!,
-          slot,
-          namFileToImage(utf8.decode(bytes), name),
-          onProgress: progress,
+    final String? done = await _runPresetTask(
+      amp ? _l.taskSendingModel : _l.taskSendingIr,
+      () async {
+        void progress(double f) => setState(() => _presetFraction = f);
+        if (amp) {
+          _workspace.ampNames = await _presets.uploadAmp(
+            _pedal!,
+            slot,
+            namFileToImage(utf8.decode(bytes), name),
+            onProgress: progress,
+          );
+        } else {
+          _workspace.cabNames = await _presets.uploadIr(
+            _pedal!,
+            slot,
+            name,
+            parseIrWav(bytes),
+            onProgress: progress,
+          );
+        }
+        final Library lib = await _lib();
+        await lib.link(it.kind, slot, it);
+        final String stored = _l.storedInSlot(
+          file: it.name,
+          block: amp ? 'AMP' : 'CAB',
+          slot: slot + 1,
+          name: name,
         );
-      } else {
-        _workspace.cabNames = await _presets.uploadIr(
-          _pedal!,
-          slot,
-          name,
-          parseIrWav(bytes),
-          onProgress: progress,
-        );
-      }
-      final Library lib = await _lib();
-      await lib.link(it.kind, slot, it);
-      final String stored =
-          '"${it.name}" stored in ${amp ? 'AMP' : 'CAB'} slot ${slot + 1} '
-          'as "$name".';
-      if (!amp) {
-        return stored;
-      }
-      _workspace.ampWithCab = await lib.ampSlotsWithCab();
-      if (!_workspace.ampWithCab.contains(slot)) {
-        return stored;
-      }
-      final List<int> off = _workspace.cabOffForAmp(slot);
-      return off.isEmpty
-          ? stored
-          : '$stored It holds its cabinet, so the CAB block was turned off '
-                'in ${off.map((int id) => 'P${(id + 1).toString().padLeft(2, '0')}').join(', ')}; write the presets to '
-                'keep it.';
-    });
+        if (!amp) {
+          return stored;
+        }
+        _workspace.ampWithCab = await lib.ampSlotsWithCab();
+        if (!_workspace.ampWithCab.contains(slot)) {
+          return stored;
+        }
+        final List<int> off = _workspace.cabOffForAmp(slot);
+        return off.isEmpty
+            ? stored
+            : _l.holdsCabNote(
+                stored: stored,
+                presets: off.map((int id) => slotName(id)).join(', '),
+              );
+      },
+    );
     await _loadLibrary();
     return done;
   }
 
   Future<void> _editBackup(PresetBackup b, String name) async {
-    if (!await _confirmDiscard('Open this backup?')) {
+    if (!await _confirmDiscard(_l.openThisBackupQ)) {
       return;
     }
     _workspace.load(b, name, fromBackup: true);
@@ -1401,7 +1412,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     }
     await _restore(
       _workspace.draft!.copy(),
-      'the editor',
+      _l.fromTheEditor,
       then: _workspace.written,
       expected: pedal,
     );
@@ -1417,22 +1428,29 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text(
-          expected == null ? 'Restore presets?' : 'Write presets to the pedal?',
+          expected == null
+              ? context.l10n.restorePresetsQ
+              : context.l10n.writePresetsToPedalQ,
         ),
         content: Text(
-          'Presets and EQ that differ from $from '
-          '(${b.identity}, ${b.created.toLocal().toString().substring(0, 16)}) '
-          'will be overwritten on the pedal. Presets that already match are '
-          'left alone.',
+          context.l10n.overwriteOnPedal(
+            from: from,
+            identity: b.identity,
+            when: b.created.toLocal().toString().substring(0, 16),
+          ),
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(expected == null ? 'Restore' : 'Write'),
+            child: Text(
+              expected == null
+                  ? context.l10n.restoreAction
+                  : context.l10n.writeAction,
+            ),
           ),
         ],
       ),
@@ -1449,7 +1467,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     PresetBackup b, {
     void Function(PresetBackup written)? then,
     PresetBackup? expected,
-  }) => _runPresetTask('Restoring presets', () async {
+  }) => _runPresetTask(_l.taskRestoringPresets, () async {
     final PresetDiff d = await _presets.restore(
       _pedal!,
       b,
@@ -1466,12 +1484,12 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     }
     final String kept = d.skippedEq.isEmpty
         ? ''
-        : ' The EQ of ${d.skippedEq.map((int i) => 'P${i + 1}').join(', ')} '
-              'was left as on the pedal: it is stored in a form this app '
-              'cannot write.';
+        : _l.eqKeptNote(
+            presets: d.skippedEq.map((int i) => slotName(i)).join(', '),
+          );
     return d.isEmpty
-        ? 'Nothing to write: the pedal already matches.$kept'
-        : 'Written and checked: $d.$kept';
+        ? '${_l.nothingToWrite}$kept'
+        : '${_l.writtenChecked(diff: '$d')}$kept';
   });
 
   /// Restores P01..P79 from the raw copy [area] of a pedal that was on older
@@ -1480,20 +1498,18 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     final bool? go = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Restore presets from older firmware?'),
+        title: Text(context.l10n.restoreOldFirmwareQ),
         content: Text(
-          'P01 to P79 that differ from $from ($identity) will be overwritten '
-          'on the pedal. P80 could not be read on that firmware and its EQ '
-          'did not exist, so P80 and the EQ of every preset stay as they are.',
+          context.l10n.restoreOldHelp(from: from, identity: identity),
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Restore'),
+            child: Text(context.l10n.restoreAction),
           ),
         ],
       ),
@@ -1501,7 +1517,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     if (go != true) {
       return;
     }
-    await _runPresetTask('Restoring presets', () async {
+    await _runPresetTask(_l.taskRestoringPresets, () async {
       final (PresetDiff d, PresetBackup b) = await _presets.restoreOld(
         _pedal!,
         identity,
@@ -1514,9 +1530,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       if (_workspace.onPedal != null) {
         _workspace.written(b);
       }
-      return d.isEmpty
-          ? 'Nothing to write: the pedal already matches.'
-          : 'Written and checked: $d.';
+      return d.isEmpty ? _l.nothingToWrite : _l.writtenChecked(diff: '$d');
     });
   }
 
@@ -1639,7 +1653,10 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
             area = await f.readAsBytes();
           } on FileSystemException catch (e) {
             setState(() {
-              _presetMessage = 'Could not read $name: ${e.message}';
+              _presetMessage = _l.couldNotReadFile(
+                name: name,
+                reason: e.message,
+              );
               _presetError = true;
             });
             return;

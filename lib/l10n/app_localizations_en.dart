@@ -1120,4 +1120,255 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listMine => 'Mine';
+
+  @override
+  String get closeTheApp => 'Close the app?';
+
+  @override
+  String get pedalBeingUpdated => 'The pedal is being updated';
+
+  @override
+  String appBusyWithPedal({required String task}) {
+    return 'The app is busy with the pedal ($task)';
+  }
+
+  @override
+  String get closingBrick =>
+      'Closing now can leave the pedal unusable. Wait until the app says it is done.';
+
+  @override
+  String get closingHalfWrite =>
+      'Closing now can leave a write half done. Wait until the app says it is done.';
+
+  @override
+  String get closeAnyway => 'Close anyway';
+
+  @override
+  String get keepItOpen => 'Keep it open';
+
+  @override
+  String unsavedEdits({required int count}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count edited presets are not written or saved. Write them to the pedal, or save them to a file, to keep them.',
+      one: '1 edited preset is not written or saved. Write it to the pedal, or save it to a file, to keep it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discardMyEdits => 'Discard my edits';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get sendErrorReports => 'Send error reports?';
+
+  @override
+  String get dontSend => 'Don\'t send';
+
+  @override
+  String get keepSending => 'Keep sending';
+
+  @override
+  String get sendReports => 'Send reports';
+
+  @override
+  String get pedalDisconnectedEdits =>
+      'The pedal was disconnected. Edits stay here; connect it again and detect it to go on.';
+
+  @override
+  String get readPresetsAgainQ => 'Read the presets again?';
+
+  @override
+  String get taskReadingPresets => 'Reading presets';
+
+  @override
+  String readFromAt({required String identity, required String time}) {
+    return 'Read from $identity at $time';
+  }
+
+  @override
+  String readOldFirmware({required String path}) {
+    return 'Read P01-P79. This firmware has no EQ and cannot read P80, so both are left out; its presets are only shown, not edited. Raw copy kept at $path.';
+  }
+
+  @override
+  String presetsWrongLayout({required String reason, required String path}) {
+    return 'Presets are not in the Pocket AMP layout ($reason). Raw copy kept at $path.';
+  }
+
+  @override
+  String get readAllPresets => 'Read all 80 presets and their EQ.';
+
+  @override
+  String get openAnotherFileQ => 'Open another file?';
+
+  @override
+  String get presetBackupType => 'Preset backup';
+
+  @override
+  String notValidBackup({required String reason}) {
+    return 'Not a valid backup: $reason';
+  }
+
+  @override
+  String get useFileDetailsQ => 'Use the preset details in this file?';
+
+  @override
+  String get useFileDetailsHelp =>
+      'The file also has preset names, descriptions, labels and ratings. Replace the ones in the app with them? This applies to every preset, not only the ones you edit.';
+
+  @override
+  String get keepMine => 'Keep mine';
+
+  @override
+  String get taskSavingFile => 'Saving a file';
+
+  @override
+  String get notSavedNoFile => 'Not saved (no file chosen).';
+
+  @override
+  String savedAs({required String name}) {
+    return 'Saved as $name.';
+  }
+
+  @override
+  String savedTo({required String path}) {
+    return 'Saved to $path.';
+  }
+
+  @override
+  String get taskBackingUp => 'Backing up';
+
+  @override
+  String backupKeptAt({required String path}) {
+    return 'Backup kept at $path.';
+  }
+
+  @override
+  String get taskReadingNames => 'Reading names';
+
+  @override
+  String get readSlotNames20 =>
+      'Read the names of the 20 AMP and 20 CAB slots.';
+
+  @override
+  String appUpdateAvailable({
+    required String version,
+    required String current,
+  }) {
+    return 'Pocket AMP Tools $version is out; you have $current. Get it where you got this one: the releases page, or your package manager.';
+  }
+
+  @override
+  String get skipThisVersion => 'Skip this version';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get getIt => 'Get it';
+
+  @override
+  String get namCaptureType => 'NAM capture (A2)';
+
+  @override
+  String get impulseResponseType => 'Impulse response';
+
+  @override
+  String addedFiles({required int count}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count files to the library.',
+      one: 'Added 1 file to the library.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryFolderUnreadable({required String reason}) {
+    return 'The library folder cannot be read: $reason';
+  }
+
+  @override
+  String get taskSendingModel => 'Sending the model';
+
+  @override
+  String get taskSendingIr => 'Sending the IR';
+
+  @override
+  String storedInSlot({
+    required String file,
+    required String block,
+    required String name,
+    required int slot,
+  }) {
+    return '\"$file\" stored in $block slot $slot as \"$name\".';
+  }
+
+  @override
+  String holdsCabNote({required String stored, required String presets}) {
+    return '$stored It holds its cabinet, so the CAB block was turned off in $presets; write the presets to keep it.';
+  }
+
+  @override
+  String get openThisBackupQ => 'Open this backup?';
+
+  @override
+  String get fromTheEditor => 'the editor';
+
+  @override
+  String get restorePresetsQ => 'Restore presets?';
+
+  @override
+  String get writePresetsToPedalQ => 'Write presets to the pedal?';
+
+  @override
+  String overwriteOnPedal({
+    required String from,
+    required String identity,
+    required String when,
+  }) {
+    return 'Presets and EQ that differ from $from ($identity, $when) will be overwritten on the pedal. Presets that already match are left alone.';
+  }
+
+  @override
+  String get restoreAction => 'Restore';
+
+  @override
+  String get writeAction => 'Write';
+
+  @override
+  String get taskRestoringPresets => 'Restoring presets';
+
+  @override
+  String eqKeptNote({required String presets}) {
+    return ' The EQ of $presets was left as on the pedal: it is stored in a form this app cannot write.';
+  }
+
+  @override
+  String get nothingToWrite => 'Nothing to write: the pedal already matches.';
+
+  @override
+  String writtenChecked({required String diff}) {
+    return 'Written and checked: $diff.';
+  }
+
+  @override
+  String get restoreOldFirmwareQ => 'Restore presets from older firmware?';
+
+  @override
+  String restoreOldHelp({required String from, required String identity}) {
+    return 'P01 to P79 that differ from $from ($identity) will be overwritten on the pedal. P80 could not be read on that firmware and its EQ did not exist, so P80 and the EQ of every preset stay as they are.';
+  }
+
+  @override
+  String couldNotReadFile({required String name, required String reason}) {
+    return 'Could not read $name: $reason';
+  }
 }

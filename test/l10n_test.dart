@@ -25,7 +25,9 @@ Map<String, Object?> _arb(String lang) =>
 
 /// `{name}` placeholders of a message, plural bodies included.
 Set<String> _placeholders(String message) => <String>{
-  for (final RegExpMatch m in RegExp(r'\{([A-Za-z_]\w*)').allMatches(message))
+  for (final RegExpMatch m in RegExp(
+    r'\{([A-Za-z_]\w*)\s*[},]',
+  ).allMatches(message))
     if (!<String>{'plural', 'other'}.contains(m[1])) m[1]!,
 };
 
