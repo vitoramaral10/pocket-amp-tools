@@ -1371,4 +1371,282 @@ class AppLocalizationsEn extends AppLocalizations {
   String couldNotReadFile({required String name, required String reason}) {
     return 'Could not read $name: $reason';
   }
+
+  @override
+  String get detectPedal => 'Detect pedal';
+
+  @override
+  String get detectAgain => 'Detect again';
+
+  @override
+  String get lookingForPedal => 'Looking for the pedal…';
+
+  @override
+  String get noPedalConnected => 'No pedal connected';
+
+  @override
+  String get connectItHint =>
+      'Connect it by USB (or pair it by Bluetooth) and close other MIDI apps';
+
+  @override
+  String get bluetoothNoUpdates => 'Bluetooth · no firmware updates';
+
+  @override
+  String firmwarePresetsOnly({required String version}) {
+    return 'Firmware $version · presets only';
+  }
+
+  @override
+  String get inUpdateMode => 'In update mode';
+
+  @override
+  String firmwareVersion({required String version}) {
+    return 'Firmware $version';
+  }
+
+  @override
+  String get hideAssistant => 'Hide the assistant';
+
+  @override
+  String get assistant => 'Assistant';
+
+  @override
+  String get pairOverBluetooth => 'Pair over Bluetooth';
+
+  @override
+  String get syncDevices => 'Sync devices';
+
+  @override
+  String get errorReports => 'Error reports';
+
+  @override
+  String get aboutLegalese =>
+      'Community tool, not affiliated with M-VAVE.\nGPL-3.0. Update protocol from M-VAVE\'s FM1 Open project.';
+
+  @override
+  String get restoreBeforeUpdate => 'Restore my presets from before the update';
+
+  @override
+  String get fromBackupBeforeUpdate => 'the backup taken before the update';
+
+  @override
+  String get fromRawBeforeUpdate => 'the raw copy taken before the update';
+
+  @override
+  String get checkingNewerFirmware => 'Checking for a newer firmware…';
+
+  @override
+  String taskEllipsis({required String task}) {
+    return '$task…';
+  }
+
+  @override
+  String get resumeUpdate => 'Resume update';
+
+  @override
+  String get updateFirmware => 'Update firmware';
+
+  @override
+  String get firmwareFileStep => 'Firmware file';
+
+  @override
+  String get rowProduct => 'Product';
+
+  @override
+  String get rowVersion => 'Version';
+
+  @override
+  String get rowSource => 'Source';
+
+  @override
+  String get rowPackage => 'Package';
+
+  @override
+  String get notKnownOfficialPackage => 'not a known official package';
+
+  @override
+  String get rowLoader => 'Loader';
+
+  @override
+  String get loaderKnown => 'known, verified';
+
+  @override
+  String get loaderUnknown => 'UNKNOWN (refused)';
+
+  @override
+  String notValidPackage({required String reason}) {
+    return 'Not a valid package: $reason';
+  }
+
+  @override
+  String get useOfficialFwsc =>
+      'Use the official .fwsc file from M-VAVE. Download it here or open one you already have.';
+
+  @override
+  String get downloadFromMvave => 'Download from M-VAVE';
+
+  @override
+  String get openFwsc => 'Open .fwsc file…';
+
+  @override
+  String get pedalStep => 'Pedal';
+
+  @override
+  String get rowModel => 'Model';
+
+  @override
+  String get rowInstalled => 'Installed';
+
+  @override
+  String get notKnownOverBluetooth => 'not known over Bluetooth';
+
+  @override
+  String get updateModeLower => 'update mode';
+
+  @override
+  String get rowPort => 'Port';
+
+  @override
+  String get waitingInUpdateMode =>
+      'The pedal is waiting in update mode, probably from an interrupted update. Updating again will finish the job.';
+
+  @override
+  String get noPocketAmpFound =>
+      'No Pocket AMP found. Connect it with a USB data cable, turn it on, close the M-VAVE app and try again.';
+
+  @override
+  String get connectByUsbHint =>
+      'Connect the pedal by USB, turn it on and close any other app that uses MIDI.';
+
+  @override
+  String get warnBackup =>
+      'A firmware update can overwrite some presets and their EQ. When it can read them, the app backs up all 80 first and offers to restore them when it is done.';
+
+  @override
+  String get warnCharge =>
+      'Charge the battery and use a reliable USB data cable.';
+
+  @override
+  String get warnDontUnplug =>
+      'Do not unplug, turn off or let the computer sleep until the app says it is done (about 2 minutes).';
+
+  @override
+  String get warnOwnRisk =>
+      'Use at your own risk. This is a community tool, not affiliated with M-VAVE.';
+
+  @override
+  String get beforeYouUpdate => 'Before you update';
+
+  @override
+  String get pedalUpToDate => 'Your pedal is up to date';
+
+  @override
+  String runsLatestOfficial({required String version}) {
+    return 'It runs $version, the latest firmware from M-VAVE.';
+  }
+
+  @override
+  String runsFileVersion({required String version}) {
+    return 'It runs $version, the version in this file.';
+  }
+
+  @override
+  String get alreadyOnVersion => 'Already on this version';
+
+  @override
+  String get updateReady => 'Update ready';
+
+  @override
+  String fromVersionToVersion({required String from, required String to}) {
+    return 'From version $from to $to';
+  }
+
+  @override
+  String get phaseBackup => 'Backing up your presets';
+
+  @override
+  String get phasePreparing => 'Checking the pedal';
+
+  @override
+  String get phaseLoader => 'Sending the update loader';
+
+  @override
+  String get phaseWaitingLoader => 'Waiting for update mode';
+
+  @override
+  String get phaseFlash => 'Writing the firmware';
+
+  @override
+  String get phaseRebooting => 'Waiting for the pedal to restart';
+
+  @override
+  String get updating => 'Updating…';
+
+  @override
+  String get doNotUnplug => 'Do not unplug or turn off the pedal.';
+
+  @override
+  String get updateFinished => 'Update finished';
+
+  @override
+  String get updateFailed => 'Update failed';
+
+  @override
+  String get dismiss => 'Dismiss';
+
+  @override
+  String get writeNewFirmwareQ => 'Write new firmware?';
+
+  @override
+  String get interruptedUpdate =>
+      'An interrupted update can leave the pedal unusable. Keep it connected and powered until the app says it is done.';
+
+  @override
+  String rebrandWarning({
+    required String rebrand,
+    required String family,
+    required String evidence,
+  }) {
+    return 'This is a $rebrand, sold as a rebranded $family. This writes the $family firmware: afterwards the pedal reports itself as a $family, and this app cannot put the $rebrand firmware back. $evidence If its hardware differs, the pedal may stop working.';
+  }
+
+  @override
+  String get noUnitUpdatedYet => 'No unit has been updated this way yet.';
+
+  @override
+  String turnRebrandInto({required String rebrand, required String family}) {
+    return 'Turn my $rebrand into a $family. I accept it may brick the pedal.';
+  }
+
+  @override
+  String get unknownPackageWarning =>
+      'This is not a firmware package this app knows. It may be a newer official release, or a modified file: only the update loader inside it was checked. Write it only if it came from M-VAVE\'s own site.';
+
+  @override
+  String get iTrustFile => 'I trust where this file came from.';
+
+  @override
+  String get iBackedUp => 'I backed up my presets and accept the risk.';
+
+  @override
+  String get updateAction => 'Update';
+
+  @override
+  String get presetsPartBackup => 'Presets can only be backed up in part';
+
+  @override
+  String get presetsNoBackup => 'Presets cannot be backed up';
+
+  @override
+  String oldLayoutBackupHelp({required String path}) {
+    return 'This firmware keeps presets in an older layout. A raw copy was saved to:\n$path\n\nAfter the update, P01 to P79 can be restored from it. P80 cannot be read on this firmware and will be lost.\n\nNothing has been written to the pedal yet.';
+  }
+
+  @override
+  String otherLayoutBackupHelp({required String path}) {
+    return 'This pedal\'s presets are not in the Pocket AMP layout, so they cannot be restored on the new firmware. A raw copy was saved to:\n$path\n\nNothing has been written to the pedal yet. If you continue, its current presets may be lost for good.';
+  }
+
+  @override
+  String get updateWithoutBackup => 'Update without a backup';
 }

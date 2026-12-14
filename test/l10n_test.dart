@@ -14,6 +14,7 @@ import 'package:pocket_amp_tools/src/presets/preset_backup.dart';
 import 'package:pocket_amp_tools/src/presets/setlist.dart';
 import 'package:pocket_amp_tools/src/ui/backups_page.dart';
 import 'package:pocket_amp_tools/src/ui/editor_settings.dart';
+import 'package:pocket_amp_tools/src/ui/home_page.dart';
 import 'package:pocket_amp_tools/src/ui/library_page.dart';
 import 'package:pocket_amp_tools/src/ui/presets_page.dart';
 
@@ -330,6 +331,44 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('No backups yet.'), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('the update confirmation speaks $lang', (
+        WidgetTester tester,
+      ) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(lang),
+            localizationsDelegates: const <LocalizationsDelegate<Object>>[
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(
+              body: ConfirmUpdateDialog(
+                from: 'V0.05',
+                to: 'V0.07',
+                rebrand: 'PIXIE1',
+                family: 'Pocket AMP',
+                official: false,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            lang == 'pt'
+                ? 'Gravar o novo firmware?'
+                : '¿Escribir el nuevo firmware?',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Write new firmware?'), findsNothing);
+        expect(find.textContaining('PIXIE1'), findsWidgets);
         expect(tester.takeException(), isNull);
       });
 

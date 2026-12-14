@@ -1109,5 +1109,174 @@
         "type": "String"
       }
     }
-  }
+  },
+  "detectPedal": "Detect pedal",
+  "detectAgain": "Detect again",
+  "lookingForPedal": "Looking for the pedal…",
+  "noPedalConnected": "No pedal connected",
+  "connectItHint": "Connect it by USB (or pair it by Bluetooth) and close other MIDI apps",
+  "bluetoothNoUpdates": "Bluetooth · no firmware updates",
+  "firmwarePresetsOnly": "Firmware {version} · presets only",
+  "@firmwarePresetsOnly": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "inUpdateMode": "In update mode",
+  "firmwareVersion": "Firmware {version}",
+  "@firmwareVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "hideAssistant": "Hide the assistant",
+  "assistant": "Assistant",
+  "pairOverBluetooth": "Pair over Bluetooth",
+  "syncDevices": "Sync devices",
+  "errorReports": "Error reports",
+  "aboutLegalese": "Community tool, not affiliated with M-VAVE.\nGPL-3.0. Update protocol from M-VAVE's FM1 Open project.",
+  "restoreBeforeUpdate": "Restore my presets from before the update",
+  "fromBackupBeforeUpdate": "the backup taken before the update",
+  "fromRawBeforeUpdate": "the raw copy taken before the update",
+  "checkingNewerFirmware": "Checking for a newer firmware…",
+  "taskEllipsis": "{task}…",
+  "@taskEllipsis": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "resumeUpdate": "Resume update",
+  "updateFirmware": "Update firmware",
+  "firmwareFileStep": "Firmware file",
+  "rowProduct": "Product",
+  "rowVersion": "Version",
+  "rowSource": "Source",
+  "rowPackage": "Package",
+  "notKnownOfficialPackage": "not a known official package",
+  "rowLoader": "Loader",
+  "loaderKnown": "known, verified",
+  "loaderUnknown": "UNKNOWN (refused)",
+  "notValidPackage": "Not a valid package: {reason}",
+  "@notValidPackage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "useOfficialFwsc": "Use the official .fwsc file from M-VAVE. Download it here or open one you already have.",
+  "downloadFromMvave": "Download from M-VAVE",
+  "openFwsc": "Open .fwsc file…",
+  "pedalStep": "Pedal",
+  "rowModel": "Model",
+  "rowInstalled": "Installed",
+  "notKnownOverBluetooth": "not known over Bluetooth",
+  "updateModeLower": "update mode",
+  "rowPort": "Port",
+  "waitingInUpdateMode": "The pedal is waiting in update mode, probably from an interrupted update. Updating again will finish the job.",
+  "noPocketAmpFound": "No Pocket AMP found. Connect it with a USB data cable, turn it on, close the M-VAVE app and try again.",
+  "connectByUsbHint": "Connect the pedal by USB, turn it on and close any other app that uses MIDI.",
+  "warnBackup": "A firmware update can overwrite some presets and their EQ. When it can read them, the app backs up all 80 first and offers to restore them when it is done.",
+  "warnCharge": "Charge the battery and use a reliable USB data cable.",
+  "warnDontUnplug": "Do not unplug, turn off or let the computer sleep until the app says it is done (about 2 minutes).",
+  "warnOwnRisk": "Use at your own risk. This is a community tool, not affiliated with M-VAVE.",
+  "beforeYouUpdate": "Before you update",
+  "pedalUpToDate": "Your pedal is up to date",
+  "runsLatestOfficial": "It runs {version}, the latest firmware from M-VAVE.",
+  "@runsLatestOfficial": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "runsFileVersion": "It runs {version}, the version in this file.",
+  "@runsFileVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyOnVersion": "Already on this version",
+  "updateReady": "Update ready",
+  "fromVersionToVersion": "From version {from} to {to}",
+  "@fromVersionToVersion": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "phaseBackup": "Backing up your presets",
+  "phasePreparing": "Checking the pedal",
+  "phaseLoader": "Sending the update loader",
+  "phaseWaitingLoader": "Waiting for update mode",
+  "phaseFlash": "Writing the firmware",
+  "phaseRebooting": "Waiting for the pedal to restart",
+  "updating": "Updating…",
+  "doNotUnplug": "Do not unplug or turn off the pedal.",
+  "updateFinished": "Update finished",
+  "updateFailed": "Update failed",
+  "dismiss": "Dismiss",
+  "writeNewFirmwareQ": "Write new firmware?",
+  "interruptedUpdate": "An interrupted update can leave the pedal unusable. Keep it connected and powered until the app says it is done.",
+  "rebrandWarning": "This is a {rebrand}, sold as a rebranded {family}. This writes the {family} firmware: afterwards the pedal reports itself as a {family}, and this app cannot put the {rebrand} firmware back. {evidence} If its hardware differs, the pedal may stop working.",
+  "@rebrandWarning": {
+    "placeholders": {
+      "rebrand": {
+        "type": "String"
+      },
+      "family": {
+        "type": "String"
+      },
+      "evidence": {
+        "type": "String"
+      }
+    }
+  },
+  "noUnitUpdatedYet": "No unit has been updated this way yet.",
+  "turnRebrandInto": "Turn my {rebrand} into a {family}. I accept it may brick the pedal.",
+  "@turnRebrandInto": {
+    "placeholders": {
+      "rebrand": {
+        "type": "String"
+      },
+      "family": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownPackageWarning": "This is not a firmware package this app knows. It may be a newer official release, or a modified file: only the update loader inside it was checked. Write it only if it came from M-VAVE's own site.",
+  "iTrustFile": "I trust where this file came from.",
+  "iBackedUp": "I backed up my presets and accept the risk.",
+  "updateAction": "Update",
+  "presetsPartBackup": "Presets can only be backed up in part",
+  "presetsNoBackup": "Presets cannot be backed up",
+  "oldLayoutBackupHelp": "This firmware keeps presets in an older layout. A raw copy was saved to:\n{path}\n\nAfter the update, P01 to P79 can be restored from it. P80 cannot be read on this firmware and will be lost.\n\nNothing has been written to the pedal yet.",
+  "@oldLayoutBackupHelp": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "otherLayoutBackupHelp": "This pedal's presets are not in the Pocket AMP layout, so they cannot be restored on the new firmware. A raw copy was saved to:\n{path}\n\nNothing has been written to the pedal yet. If you continue, its current presets may be lost for good.",
+  "@otherLayoutBackupHelp": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "updateWithoutBackup": "Update without a backup"
 }

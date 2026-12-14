@@ -1371,4 +1371,283 @@ class AppLocalizationsPt extends AppLocalizations {
   String couldNotReadFile({required String name, required String reason}) {
     return 'Não foi possível ler $name: $reason';
   }
+
+  @override
+  String get detectPedal => 'Detectar pedal';
+
+  @override
+  String get detectAgain => 'Detectar de novo';
+
+  @override
+  String get lookingForPedal => 'Procurando o pedal…';
+
+  @override
+  String get noPedalConnected => 'Nenhum pedal conectado';
+
+  @override
+  String get connectItHint =>
+      'Conecte por USB (ou pareie por Bluetooth) e feche os outros apps de MIDI';
+
+  @override
+  String get bluetoothNoUpdates => 'Bluetooth · sem atualização de firmware';
+
+  @override
+  String firmwarePresetsOnly({required String version}) {
+    return 'Firmware $version · só presets';
+  }
+
+  @override
+  String get inUpdateMode => 'Em modo de atualização';
+
+  @override
+  String firmwareVersion({required String version}) {
+    return 'Firmware $version';
+  }
+
+  @override
+  String get hideAssistant => 'Esconder o assistente';
+
+  @override
+  String get assistant => 'Assistente';
+
+  @override
+  String get pairOverBluetooth => 'Parear por Bluetooth';
+
+  @override
+  String get syncDevices => 'Sincronizar dispositivos';
+
+  @override
+  String get errorReports => 'Relatórios de erro';
+
+  @override
+  String get aboutLegalese =>
+      'Ferramenta da comunidade, sem ligação com a M-VAVE.\nGPL-3.0. Protocolo de atualização do projeto FM1 Open da M-VAVE.';
+
+  @override
+  String get restoreBeforeUpdate =>
+      'Restaurar meus presets de antes da atualização';
+
+  @override
+  String get fromBackupBeforeUpdate => 'o backup feito antes da atualização';
+
+  @override
+  String get fromRawBeforeUpdate => 'a cópia bruta feita antes da atualização';
+
+  @override
+  String get checkingNewerFirmware => 'Procurando um firmware mais novo…';
+
+  @override
+  String taskEllipsis({required String task}) {
+    return '$task…';
+  }
+
+  @override
+  String get resumeUpdate => 'Retomar a atualização';
+
+  @override
+  String get updateFirmware => 'Atualizar o firmware';
+
+  @override
+  String get firmwareFileStep => 'Arquivo de firmware';
+
+  @override
+  String get rowProduct => 'Produto';
+
+  @override
+  String get rowVersion => 'Versão';
+
+  @override
+  String get rowSource => 'Origem';
+
+  @override
+  String get rowPackage => 'Pacote';
+
+  @override
+  String get notKnownOfficialPackage => 'não é um pacote oficial conhecido';
+
+  @override
+  String get rowLoader => 'Loader';
+
+  @override
+  String get loaderKnown => 'conhecido, verificado';
+
+  @override
+  String get loaderUnknown => 'DESCONHECIDO (recusado)';
+
+  @override
+  String notValidPackage({required String reason}) {
+    return 'Pacote inválido: $reason';
+  }
+
+  @override
+  String get useOfficialFwsc =>
+      'Use o arquivo .fwsc oficial da M-VAVE. Baixe aqui ou abra um que você já tenha.';
+
+  @override
+  String get downloadFromMvave => 'Baixar da M-VAVE';
+
+  @override
+  String get openFwsc => 'Abrir arquivo .fwsc…';
+
+  @override
+  String get pedalStep => 'Pedal';
+
+  @override
+  String get rowModel => 'Modelo';
+
+  @override
+  String get rowInstalled => 'Instalado';
+
+  @override
+  String get notKnownOverBluetooth => 'desconhecido por Bluetooth';
+
+  @override
+  String get updateModeLower => 'modo de atualização';
+
+  @override
+  String get rowPort => 'Porta';
+
+  @override
+  String get waitingInUpdateMode =>
+      'O pedal está esperando em modo de atualização, provavelmente de uma atualização interrompida. Atualizar de novo termina o trabalho.';
+
+  @override
+  String get noPocketAmpFound =>
+      'Nenhum Pocket AMP encontrado. Conecte com um cabo USB de dados, ligue-o, feche o app da M-VAVE e tente de novo.';
+
+  @override
+  String get connectByUsbHint =>
+      'Conecte o pedal por USB, ligue-o e feche qualquer outro app que use MIDI.';
+
+  @override
+  String get warnBackup =>
+      'Uma atualização de firmware pode sobrescrever alguns presets e o EQ deles. Quando consegue lê-los, o app faz backup dos 80 antes e oferece restaurá-los no fim.';
+
+  @override
+  String get warnCharge =>
+      'Carregue a bateria e use um cabo USB de dados confiável.';
+
+  @override
+  String get warnDontUnplug =>
+      'Não desconecte, não desligue nem deixe o computador suspender até o app avisar que terminou (cerca de 2 minutos).';
+
+  @override
+  String get warnOwnRisk =>
+      'Use por sua conta e risco. Esta é uma ferramenta da comunidade, sem ligação com a M-VAVE.';
+
+  @override
+  String get beforeYouUpdate => 'Antes de atualizar';
+
+  @override
+  String get pedalUpToDate => 'Seu pedal está atualizado';
+
+  @override
+  String runsLatestOfficial({required String version}) {
+    return 'Ele roda a $version, o firmware mais recente da M-VAVE.';
+  }
+
+  @override
+  String runsFileVersion({required String version}) {
+    return 'Ele roda a $version, a versão deste arquivo.';
+  }
+
+  @override
+  String get alreadyOnVersion => 'Já está nesta versão';
+
+  @override
+  String get updateReady => 'Atualização pronta';
+
+  @override
+  String fromVersionToVersion({required String from, required String to}) {
+    return 'Da versão $from para a $to';
+  }
+
+  @override
+  String get phaseBackup => 'Fazendo backup dos seus presets';
+
+  @override
+  String get phasePreparing => 'Verificando o pedal';
+
+  @override
+  String get phaseLoader => 'Enviando o loader de atualização';
+
+  @override
+  String get phaseWaitingLoader => 'Esperando o modo de atualização';
+
+  @override
+  String get phaseFlash => 'Gravando o firmware';
+
+  @override
+  String get phaseRebooting => 'Esperando o pedal reiniciar';
+
+  @override
+  String get updating => 'Atualizando…';
+
+  @override
+  String get doNotUnplug => 'Não desconecte nem desligue o pedal.';
+
+  @override
+  String get updateFinished => 'Atualização concluída';
+
+  @override
+  String get updateFailed => 'Falha na atualização';
+
+  @override
+  String get dismiss => 'Dispensar';
+
+  @override
+  String get writeNewFirmwareQ => 'Gravar o novo firmware?';
+
+  @override
+  String get interruptedUpdate =>
+      'Uma atualização interrompida pode deixar o pedal inutilizável. Mantenha-o conectado e ligado até o app avisar que terminou.';
+
+  @override
+  String rebrandWarning({
+    required String rebrand,
+    required String family,
+    required String evidence,
+  }) {
+    return 'Este é um $rebrand, vendido como um $family com outra marca. Isto grava o firmware do $family: depois o pedal se apresenta como $family, e este app não consegue recolocar o firmware do $rebrand. $evidence Se o hardware dele for diferente, o pedal pode parar de funcionar.';
+  }
+
+  @override
+  String get noUnitUpdatedYet => 'Nenhuma unidade foi atualizada assim ainda.';
+
+  @override
+  String turnRebrandInto({required String rebrand, required String family}) {
+    return 'Transformar meu $rebrand em um $family. Aceito que isso pode inutilizar o pedal.';
+  }
+
+  @override
+  String get unknownPackageWarning =>
+      'Este não é um pacote de firmware que o app conhece. Pode ser uma versão oficial mais nova ou um arquivo modificado: só o loader de atualização dentro dele foi verificado. Grave só se ele veio do site da própria M-VAVE.';
+
+  @override
+  String get iTrustFile => 'Confio na origem deste arquivo.';
+
+  @override
+  String get iBackedUp => 'Fiz backup dos meus presets e aceito o risco.';
+
+  @override
+  String get updateAction => 'Atualizar';
+
+  @override
+  String get presetsPartBackup => 'Os presets só podem ter backup parcial';
+
+  @override
+  String get presetsNoBackup => 'Os presets não podem ter backup';
+
+  @override
+  String oldLayoutBackupHelp({required String path}) {
+    return 'Este firmware guarda os presets num formato antigo. Uma cópia bruta foi salva em:\n$path\n\nDepois da atualização, dá para restaurar o P01 ao P79 a partir dela. O P80 não pode ser lido neste firmware e será perdido.\n\nNada foi gravado no pedal ainda.';
+  }
+
+  @override
+  String otherLayoutBackupHelp({required String path}) {
+    return 'Os presets deste pedal não estão no formato do Pocket AMP, então não podem ser restaurados no firmware novo. Uma cópia bruta foi salva em:\n$path\n\nNada foi gravado no pedal ainda. Se continuar, os presets atuais dele podem ser perdidos para sempre.';
+  }
+
+  @override
+  String get updateWithoutBackup => 'Atualizar sem backup';
 }
