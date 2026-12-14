@@ -356,6 +356,43 @@ void main() {
   });
 
   group('tools', () {
+    test('swap_presets and move_preset work on the draft only', () async {
+      final _Host h = _Host(_bank());
+      final List<AssistantTool> tools = assistantTools(h);
+      final PresetBackup was = h.workspace.draft!.copy();
+      h.workspace.details.metas[1].name = 'Two';
+
+      final Object? swapped = await _tool(
+        tools,
+        'swap_presets',
+      ).run(<String, Object?>{'a': 'P02', 'b': 'P04'});
+      expect('$swapped', contains('P02 and P04 swapped'));
+      expect(h.workspace.draft!.preset(3), was.preset(1));
+      expect(h.workspace.details.metas[3].name, 'Two');
+
+      await _tool(
+        tools,
+        'move_preset',
+      ).run(<String, Object?>{'from': 'P01', 'to': 'P03'});
+      expect(h.workspace.draft!.preset(2), was.preset(0));
+      expect(h.did, isEmpty, reason: 'nothing is written by moving presets');
+
+      expect(
+        _tool(
+          tools,
+          'swap_presets',
+        ).run(<String, Object?>{'a': 'P02', 'b': 'P02'}),
+        throwsA(isA<ToolError>()),
+      );
+      expect(
+        _tool(
+          tools,
+          'move_preset',
+        ).run(<String, Object?>{'from': 'P02', 'to': 'P99'}),
+        throwsA(isA<ToolError>()),
+      );
+    });
+
     test('edit_preset changes knobs by name and says what changed', () async {
       final _Host h = _Host(_bank());
       final List<AssistantTool> tools = assistantTools(h);

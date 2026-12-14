@@ -14,6 +14,7 @@ import '../presets/block_models.dart';
 import '../presets/ir_upload.dart';
 import '../presets/nam_file.dart';
 import '../presets/mefcs.dart';
+import '../presets/preset_arrange.dart';
 import '../presets/preset_backup.dart';
 import '../presets/preset_meta.dart';
 import 'presets_page.dart';
@@ -144,7 +145,7 @@ List<AssistantTool> assistantTools(AssistantHost host) {
           ...f,
           'blocks': blocks,
           'eq_guide': eqGuide,
-          if (!_eqWritable(d, id))
+          if (!eqWritable(d, id))
             'eq_note':
                 'Stored in a form this app cannot change; edits leave '
                 'it as it is.',
@@ -398,7 +399,7 @@ List<AssistantTool> assistantTools(AssistantHost host) {
         final PresetBackup d = draft();
         final int from = idOf(a['from']);
         final int to = _presetId(a['to']);
-        final bool keepEq = !_eqWritable(d, from) || !_eqWritable(d, to);
+        final bool keepEq = !eqWritable(d, from) || !eqWritable(d, to);
         try {
           d.setPresetFields(to, d.presetFields(from), keepEq: keepEq);
         } on FormatException catch (e) {
@@ -411,6 +412,56 @@ List<AssistantTool> assistantTools(AssistantHost host) {
         return '${_name(from)} copied to ${_name(to)}'
             '${keepEq ? ', except the EQ, kept as stored' : ''}. Not written '
             'to the pedal yet.';
+      },
+    ),
+    AssistantTool(
+      name: 'swap_presets',
+      description:
+          'Exchanges two presets in the editor, with their names, '
+          'descriptions, ratings and labels.',
+      parameters: _object(
+        <String, Object?>{
+          'a': _presetArg,
+          'b': <String, Object?>{
+            'type': 'string',
+            'description': 'P01 to P80.',
+          },
+        },
+        required: <String>['a', 'b'],
+      ),
+      annotations: const ToolAnnotations(title: 'Swap two presets'),
+      describe: (Map<String, Object?> a) => 'Swap ${a['a']} with ${a['b']}',
+      run: (Map<String, Object?> a) async {
+        draft();
+        return _arrange(w(), ArrangeOp.swap, idOf(a['a']), _presetId(a['b']));
+      },
+    ),
+    AssistantTool(
+      name: 'move_preset',
+      description:
+          'Moves a preset to another slot in the editor; the presets in '
+          'between shift by one slot. Names, descriptions, ratings and '
+          'labels go with each preset.',
+      parameters: _object(
+        <String, Object?>{
+          'from': _presetArg,
+          'to': <String, Object?>{
+            'type': 'string',
+            'description': 'P01 to P80.',
+          },
+        },
+        required: <String>['from', 'to'],
+      ),
+      annotations: const ToolAnnotations(title: 'Move a preset'),
+      describe: (Map<String, Object?> a) => 'Move ${a['from']} to ${a['to']}',
+      run: (Map<String, Object?> a) async {
+        draft();
+        return _arrange(
+          w(),
+          ArrangeOp.move,
+          idOf(a['from']),
+          _presetId(a['to']),
+        );
       },
     ),
     AssistantTool(
@@ -607,7 +658,7 @@ String _apply(
   Map<String, Object?> change,
 ) {
   final Map<String, Object> before = d.presetFields(id);
-  final bool keepEq = !_eqWritable(d, id);
+  final bool keepEq = !eqWritable(d, id);
   if (keepEq && change.containsKey('eq')) {
     throw ToolError(
       'The EQ of ${_name(id)} is stored in a form this app cannot change; '
@@ -797,12 +848,14 @@ bool _sameBytes(List<int> a, List<int> b) {
   return true;
 }
 
-bool _eqWritable(PresetBackup d, int id) {
+String _arrange(PresetWorkspace w, ArrangeOp op, int from, int to) {
+  if (from == to) {
+    throw const ToolError('Those are the same preset.');
+  }
   try {
-    saveEqPacket(id, d.eqRecord(id));
-    return true;
-  } on ArgumentError {
-    return false;
+    return w.arrangeSlots(op, from, to);
+  } on StateError catch (e) {
+    throw ToolError(e.message);
   }
 }
 

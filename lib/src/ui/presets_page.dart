@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import '../presets/block_models.dart';
 import '../presets/live_link.dart';
 import '../presets/mefcs.dart';
+import '../presets/preset_arrange.dart';
 import '../presets/preset_backup.dart';
 import '../presets/preset_meta.dart';
 import 'editor_settings.dart';
@@ -235,6 +236,36 @@ class PresetWorkspace extends ChangeNotifier {
       eq: Uint8List.fromList(b.eq),
     );
     notifyListeners();
+  }
+
+  /// Copies, swaps or moves presets in [draft] (see [arrange]); returns what
+  /// to tell the user. Nothing reaches the pedal until it is written.
+  String arrangeSlots(
+    ArrangeOp op,
+    int from,
+    int to, {
+    bool withDetails = true,
+  }) {
+    final Arranged r = arrange(
+      draft!,
+      details.metas,
+      op,
+      from,
+      to,
+      details: withDetails,
+    );
+    selected = to;
+    details.changed();
+    showOnPedal();
+    notifyListeners();
+    final String a = slotName(from), b = slotName(to);
+    final String done = switch (op) {
+      ArrangeOp.copy => '$a copied to $b',
+      ArrangeOp.swap => '$a and $b swapped',
+      ArrangeOp.move => '$a moved to $b',
+    };
+    return '$done${r.eqCarried ? '' : ', except the EQ (kept as stored)'}. '
+        'Nothing is on the pedal until you write it.';
   }
 
   /// The pedal stopped answering. Its presets leave the editor, unless they
@@ -528,6 +559,22 @@ class PresetsMenu extends StatelessWidget {
               shortcut: _ctrl(LogicalKeyboardKey.keyV, shift: true),
               child: const Text('Paste preset from JSON'),
             ),
+            for (final ArrangeOp op in ArrangeOp.values)
+              MenuItemButton(
+                leadingIcon: Icon(switch (op) {
+                  ArrangeOp.copy => Icons.file_copy_outlined,
+                  ArrangeOp.swap => Icons.swap_horiz,
+                  ArrangeOp.move => Icons.drive_file_move_outlined,
+                }),
+                onPressed: idle && editable
+                    ? () => _arrangePreset(context, workspace, op)
+                    : null,
+                child: Text(switch (op) {
+                  ArrangeOp.copy => 'Copy to…',
+                  ArrangeOp.swap => 'Swap with…',
+                  ArrangeOp.move => 'Move to…',
+                }),
+              ),
             MenuItemButton(
               leadingIcon: const Icon(Icons.keyboard_outlined),
               onPressed: () => _showShortcuts(context),
@@ -575,6 +622,122 @@ Future<void> _copyPreset(
       context,
     ).showSnackBar(SnackBar(content: Text('${slotName(id)} copied as JSON.')));
   }
+}
+
+/// Asks for the other slot and does [op] on the open preset.
+Future<void> _arrangePreset(
+  BuildContext context,
+  PresetWorkspace workspace,
+  ArrangeOp op,
+) async {
+  final int from = workspace.selected;
+  final (int, bool)? answer = await _askArrange(
+    context,
+    op,
+    from,
+    workspace.draft!.usableCount,
+  );
+  if (answer == null) {
+    return;
+  }
+  final String done = workspace.arrangeSlots(
+    op,
+    from,
+    answer.$1,
+    withDetails: answer.$2,
+  );
+  if (context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(done)));
+  }
+}
+
+/// The target slot, and for a copy whether it takes the preset's details.
+Future<(int, bool)?> _askArrange(
+  BuildContext context,
+  ArrangeOp op,
+  int from,
+  int count,
+) {
+  final TextEditingController text = TextEditingController();
+  bool details = true;
+  final String what = switch (op) {
+    ArrangeOp.copy => 'Copy ${slotName(from)} to',
+    ArrangeOp.swap => 'Swap ${slotName(from)} with',
+    ArrangeOp.move => 'Move ${slotName(from)} to',
+  };
+  return showDialog<(int, bool)>(
+    context: context,
+    builder: (BuildContext context) => StatefulBuilder(
+      builder: (BuildContext context, StateSetter setState) =>
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: text,
+            builder: (BuildContext context, TextEditingValue v, _) {
+              final int? id = parseSlot(v.text, count);
+              final bool same = id == from;
+              final bool ok = id != null && !same;
+              void go() => Navigator.pop(context, (id!, details));
+              return AlertDialog(
+                title: Text(what),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    TextField(
+                      controller: text,
+                      autofocus: true,
+                      keyboardType: TextInputType.number,
+                      onSubmitted: ok ? (_) => go() : null,
+                      decoration: InputDecoration(
+                        labelText: 'Preset number',
+                        hintText: '1 to $count',
+                        border: const OutlineInputBorder(),
+                        errorText: v.text.trim().isEmpty || ok
+                            ? null
+                            : same
+                            ? 'Pick another preset'
+                            : 'From 1 to $count',
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    if (op == ArrangeOp.copy)
+                      CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        value: details,
+                        onChanged: (bool? b) => setState(() => details = b!),
+                        title: const Text(
+                          'Replace its name, labels and rating',
+                        ),
+                      )
+                    else
+                      Text(
+                        op == ArrangeOp.move
+                            ? 'The presets in between shift by one slot. '
+                                  'Names, labels and ratings go with them.'
+                            : 'Names, labels and ratings go with the presets.',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                  ],
+                ),
+                actions: <Widget>[
+                  TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Cancel'),
+                  ),
+                  FilledButton(
+                    onPressed: ok ? go : null,
+                    child: Text(switch (op) {
+                      ArrangeOp.copy => 'Copy',
+                      ArrangeOp.swap => 'Swap',
+                      ArrangeOp.move => 'Move',
+                    }),
+                  ),
+                ],
+              );
+            },
+          ),
+    ),
+  );
 }
 
 /// A preset in JSON from the clipboard into the open one.
@@ -842,6 +1005,7 @@ class _Editor extends StatelessWidget {
                 draft: draft,
                 shown: shown,
                 changed: changed,
+                enabled: !busy && !draft.oldLayout,
               ),
             ),
             const VerticalDivider(width: 1),
@@ -1035,11 +1199,15 @@ class _PresetList extends StatefulWidget {
     required this.draft,
     required this.shown,
     required this.changed,
+    required this.enabled,
   });
   final PresetWorkspace workspace;
   final PresetBackup draft;
   final List<int> shown;
   final Set<int> changed;
+
+  /// Presets can be moved by dragging.
+  final bool enabled;
 
   @override
   State<_PresetList> createState() => _PresetListState();
@@ -1132,7 +1300,7 @@ class _PresetListState extends State<_PresetList> {
         final int id = shown[row];
         final PresetMeta meta = details.metas[id];
         final bool selected = id == workspace.selected;
-        return ListTile(
+        final Widget tile = ListTile(
           selected: selected,
           selectedTileColor: theme.colorScheme.secondaryContainer,
           shape: const StadiumBorder(),
@@ -1193,8 +1361,57 @@ class _PresetListState extends State<_PresetList> {
               : null,
           onTap: () => workspace.select(id),
         );
+        return widget.enabled ? _draggable(context, theme, id, tile) : tile;
       },
     );
+  }
+
+  /// Dragging a preset onto another moves it there (the ones in between
+  /// shift by one), as Move to… does.
+  Widget _draggable(
+    BuildContext context,
+    ThemeData theme,
+    int id,
+    Widget tile,
+  ) => DragTarget<int>(
+    onWillAcceptWithDetails: (DragTargetDetails<int> d) => d.data != id,
+    onAcceptWithDetails: (DragTargetDetails<int> d) {
+      final String done = workspace.arrangeSlots(ArrangeOp.move, d.data, id);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(done)));
+    },
+    builder: (BuildContext context, List<int?> over, _) => DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(30),
+        border: over.isEmpty
+            ? null
+            : Border.all(color: theme.colorScheme.primary, width: 2),
+      ),
+      child: LongPressDraggable<int>(
+        data: id,
+        feedback: Material(
+          elevation: 4,
+          shape: const StadiumBorder(),
+          color: theme.colorScheme.secondaryContainer,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            child: Text(
+              '${slotName(id)}  ${_presetLabel(id)}',
+              style: theme.textTheme.titleSmall,
+            ),
+          ),
+        ),
+        childWhenDragging: Opacity(opacity: 0.4, child: tile),
+        child: tile,
+      ),
+    ),
+  );
+
+  String _presetLabel(int id) {
+    final String name = workspace.details.metas[id].name;
+    return name.isEmpty
+        ? workspace.modelLabel('AMP', draft.model(id, 1))
+        : name;
   }
 }
 
