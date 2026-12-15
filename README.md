@@ -198,6 +198,43 @@ bluetoothctl
 
 Windows and macOS reach the pedal over USB only.
 
+## Command line and MCP server
+
+For scripts, and for an AI client such as Claude Desktop or Claude Code, there is a program without a window that does the same reading and editing as the app, on Linux and Windows (macOS only has the app):
+
+```sh
+dart run bin/pocket_amp.dart detect
+dart run bin/pocket_amp.dart backup                  # saves to Documents/Pocket AMP Tools
+dart run bin/pocket_amp.dart list --file backup.json
+dart run bin/pocket_amp.dart preset get P12 --file backup.json
+dart run bin/pocket_amp.dart preset set P12 --file backup.json --fields '{"volume": 50}'
+dart run bin/pocket_amp.dart restore backup.edited.json          # only says what would change
+dart run bin/pocket_amp.dart restore backup.edited.json --write  # writes it
+```
+
+`dart compile exe bin/pocket_amp.dart` makes a single executable. `pocket_amp mcp` runs an [MCP](https://modelcontextprotocol.io) server on standard input and output (protocol revisions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05), for example in a client's configuration:
+
+```json
+{ "mcpServers": { "pocket-amp": { "command": "pocket_amp", "args": ["mcp"] } } }
+```
+
+What the server offers:
+
+- **Tools**: `detect`, `backup`, `list_presets`, `get_preset`, `set_preset`, `restore`. Each answers as text and as `structuredContent` with an `outputSchema`, reports `progress` to a client that sends a progress token, and can be cancelled (`notifications/cancelled`) while it is waiting or reading. Lists are paged with a cursor.
+- **Tasks**: the tools that talk to the pedal can run as a task (`tasks/get`, `tasks/result`, `tasks/list`, `tasks/cancel`, status notifications), for clients that prefer to poll.
+- **Prompts**, the closest thing MCP has to skills: `back-up-pedal`, `explain-preset`, `compare-presets`, `tone-for-song` and `safe-restore`, each with the safety rules written into it. Their `preset` arguments complete as you type.
+- **Resources**: the backups in the app's folder (`pocketamp://backup/{name}`, and one preset of one with `pocketamp://preset/{name}/{preset}`), read only, with `list_changed` when a tool saves a new one. Only plain file names in that folder can be read.
+- **Logging**: what is found on each port, and a note before a write, at the level the client sets (`logging/setLevel`; `warning` until it does).
+
+It works under the same rules as the app. Reading never changes the pedal. `set_preset` edits a backup file, never the pedal. Writing needs `--write` when the program starts, which a model cannot turn on by itself; then `restore` still needs `write=true`, reads the pedal and saves it to a file first, writes only the presets that differ, and every packet goes through the same check as in the app. Once a write has started it is finished: a cancel is refused from then on (for `tasks/cancel` this departs from the usual rule that any running task can be cancelled), so the pedal is never left half written. Firmware updates are not in the command line.
+
+Left out on purpose:
+
+- **Remote transports and sign-in** (streamable HTTP, OAuth): the pedal is on your machine, and a network service that can write its flash is not something to open by default. Only stdio.
+- **Asking you through the client** (`elicitation`) and **using the client's model** (`sampling`, `roots`): the yes for a write is `--write`, outside the conversation, so no model or client can grant it to itself. The server never needs the client's model.
+- **Subscriptions to one resource** and `list_changed` for tools and prompts: the backups change only when a tool here saves one, and that already sends `list_changed`; the tools and prompts are fixed.
+- **Images, audio and binary content, icons**: there is nothing to show.
+
 ## Safety checks
 
 Before anything is written, the app:

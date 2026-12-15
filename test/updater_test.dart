@@ -6,7 +6,7 @@ import 'package:pocket_amp_tools/src/firmware_package.dart';
 import 'package:pocket_amp_tools/src/midi/midi_backend.dart';
 import 'package:pocket_amp_tools/src/ota_protocol.dart';
 import 'package:pocket_amp_tools/src/pedal_updater.dart';
-import 'package:pocket_amp_tools/src/presets/preset_service.dart';
+import 'package:pocket_amp_tools/src/presets/preset_keep.dart';
 
 import 'support/fake_pedal.dart';
 
@@ -101,16 +101,16 @@ void main() {
 
     test('a raw copy keeps the identity its file name was made from', () {
       // keepRaw writes `DONNER Pocket AMP_008` as `DONNER_Pocket_AMP_008`.
-      final String? id = PresetService.rawIdentity(
+      final String? id = KeptBackups.rawIdentity(
         'raw-DONNER_Pocket_AMP_008-2026-11-10T205326.bin',
       );
       expect(id, 'DONNER Pocket AMP_008');
       expect(familyOf(id!), 'Pocket AMP');
       expect(
-        PresetService.rawIdentity('raw-PIXIE1_007-2026-11-09T222607.bin'),
+        KeptBackups.rawIdentity('raw-PIXIE1_007-2026-11-09T222607.bin'),
         'PIXIE1_007',
       );
-      expect(PresetService.rawIdentity('backup.bin'), isNull);
+      expect(KeptBackups.rawIdentity('backup.bin'), isNull);
     });
 
     test('parses a synthetic package', () {
