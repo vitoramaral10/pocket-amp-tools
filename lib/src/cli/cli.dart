@@ -72,7 +72,11 @@ Future<int> runCli(
   );
 
   if (pos.first == 'mcp') {
-    final McpServer server = McpServer(tools());
+    final McpServer server = McpServer(
+      tools(),
+      prompts: const PedalPrompts(),
+      resources: BackupResources(opt['backup-dir'] ?? defaultBackupDir()),
+    );
     // Nothing but protocol on stdout; log lines go to stderr.
     await server.serve(
       stdinLines ??

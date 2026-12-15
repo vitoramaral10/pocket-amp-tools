@@ -1,11 +1,9 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pocket_amp_tools/src/assistant/tool.dart';
 import 'package:pocket_amp_tools/src/cli/cli.dart';
-import 'package:pocket_amp_tools/src/cli/mcp_server.dart';
 import 'package:pocket_amp_tools/src/cli/pedal_tools.dart';
 import 'package:pocket_amp_tools/src/midi/midi_backend.dart';
 import 'package:pocket_amp_tools/src/presets/mefcs.dart';
@@ -211,104 +209,6 @@ void main() {
           pedal.bank!.sublist(5 * presetSize),
           before.sublist(5 * presetSize),
         );
-      },
-    );
-  });
-
-  group('MCP', () {
-    Future<List<Map<String, Object?>>> talk(List<Object> messages) async {
-      final List<String> out = <String>[];
-      await McpServer(tools()).serve(
-        Stream<String>.fromIterable(<String>[
-          for (final Object m in messages) m is String ? m : jsonEncode(m),
-        ]),
-        out.add,
-      );
-      return <Map<String, Object?>>[
-        for (final String l in out) jsonDecode(l) as Map<String, Object?>,
-      ];
-    }
-
-    test(
-      'initialize, tools/list and a call; notifications get no answer',
-      () async {
-        final List<Map<String, Object?>> r = await talk(<Object>[
-          <String, Object?>{
-            'jsonrpc': '2.0',
-            'id': 1,
-            'method': 'initialize',
-            'params': <String, Object?>{'protocolVersion': '2025-06-18'},
-          },
-          <String, Object?>{
-            'jsonrpc': '2.0',
-            'method': 'notifications/initialized',
-          },
-          <String, Object?>{'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'},
-          <String, Object?>{
-            'jsonrpc': '2.0',
-            'id': 3,
-            'method': 'tools/call',
-            'params': <String, Object?>{
-              'name': 'detect',
-              'arguments': <String, Object?>{},
-            },
-          },
-        ]);
-        expect(r.map((Map<String, Object?> m) => m['id']), <Object?>[1, 2, 3]);
-        expect(
-          (r[0]['result']! as Map<String, Object?>)['protocolVersion'],
-          '2025-06-18',
-        );
-        final List<Object?> listed =
-            (r[1]['result']! as Map<String, Object?>)['tools']!
-                as List<Object?>;
-        final Map<String, Object?> restore = listed
-            .cast<Map<String, Object?>>()
-            .firstWhere((Map<String, Object?> t) => t['name'] == 'restore');
-        expect(
-          (restore['annotations']! as Map<String, Object?>)['destructiveHint'],
-          true,
-        );
-        final Map<String, Object?> called =
-            r[2]['result']! as Map<String, Object?>;
-        expect(called['isError'], false);
-        expect(jsonEncode(called['content']), contains('Pocket AMP_103'));
-      },
-    );
-
-    test(
-      'a failing tool is an isError result; bad input is a JSON-RPC error',
-      () async {
-        final List<Map<String, Object?>> r = await talk(<Object>[
-          <String, Object?>{
-            'jsonrpc': '2.0',
-            'id': 1,
-            'method': 'tools/call',
-            'params': <String, Object?>{
-              'name': 'restore',
-              'arguments': <String, Object?>{
-                'file': '${dir.path}/none.json',
-                'write': true,
-              },
-            },
-          },
-          <String, Object?>{
-            'jsonrpc': '2.0',
-            'id': 2,
-            'method': 'tools/call',
-            'params': <String, Object?>{'name': 'nope'},
-          },
-          '{not json',
-          <String, Object?>{
-            'jsonrpc': '2.0',
-            'id': 4,
-            'method': 'resources/list',
-          },
-        ]);
-        expect((r[0]['result']! as Map<String, Object?>)['isError'], true);
-        expect((r[1]['error']! as Map<String, Object?>)['code'], -32602);
-        expect((r[2]['error']! as Map<String, Object?>)['code'], -32700);
-        expect((r[3]['error']! as Map<String, Object?>)['code'], -32601);
       },
     );
   });

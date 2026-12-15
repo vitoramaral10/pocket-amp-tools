@@ -28,7 +28,8 @@ const Map<String, Object?> _presetArg = <String, Object?>{
   'description': 'P01 to P80.',
 };
 
-int _presetId(Object? v) {
+/// 'P05', 'p5' or 5 to the index 4; throws [ToolError] outside P01..P80.
+int parsePresetId(Object? v) {
   final String s = '$v'.trim().toUpperCase();
   final int? n = int.tryParse(s.startsWith('P') ? s.substring(1) : s);
   if (n == null || n < 1 || n > presetCount) {
@@ -38,6 +39,25 @@ int _presetId(Object? v) {
 }
 
 String _slot(int id) => 'P${(id + 1).toString().padLeft(2, '0')}';
+
+const Map<String, Object?> _str = <String, Object?>{'type': 'string'};
+const Map<String, Object?> _bool = <String, Object?>{'type': 'boolean'};
+
+Map<String, Object?> _object(
+  Map<String, Object?> props, {
+  List<String> required = const <String>[],
+}) => <String, Object?>{
+  'type': 'object',
+  'properties': props,
+  'required': required,
+};
+
+final Map<String, Object?> _presetSchema = <String, Object?>{
+  'type': 'object',
+  'properties': <String, Object?>{'preset': _str},
+  'required': <String>['preset'],
+  'additionalProperties': true,
+};
 
 /// Where the app keeps its copies, so the ones taken here show up in its
 /// Backups list.
@@ -60,7 +80,16 @@ List<AssistantTool> pedalTools(
   final PresetService service = PresetService(backend);
 
   Future<DetectedPedal> find() async {
-    final DetectedPedal? p = await PedalDetector(backend, log: log).detect();
+    final ToolContext ctx = ToolContext.current;
+    ctx.progress(0, 'Looking for the pedal');
+    final DetectedPedal? p = await PedalDetector(
+      backend,
+      log: (String line) {
+        log?.call(line);
+        ctx.log('info', line);
+      },
+    ).detect();
+    ctx.checkCancelled();
     if (p == null) {
       throw const ToolError(
         'No Pocket AMP found. Check the USB cable (or Bluetooth pairing) and '
@@ -85,13 +114,15 @@ List<AssistantTool> pedalTools(
     if (file is String && file.isNotEmpty) {
       return fromFile(file);
     }
-    return _readPedal(service, await find());
+    final DetectedPedal pedal = await find();
+    return _readPedal(service, pedal, 0.05, 1);
   }
 
   File save(PresetBackup b, String path) {
     final File f = File(path);
     f.parent.createSync(recursive: true);
     f.writeAsStringSync(b.toJson());
+    ToolContext.current.resourcesChanged();
     return f;
   }
 
@@ -111,6 +142,26 @@ List<AssistantTool> pedalTools(
         'properties': <String, Object?>{},
       },
       annotations: const ToolAnnotations(title: 'Detect', readOnly: true),
+      taskSupport: 'optional',
+      outputSchema: _object(
+        <String, Object?>{
+          'identity': _str,
+          'family': _str,
+          'version': _str,
+          'port': _str,
+          'bluetooth': _bool,
+          'inUpdateMode': _bool,
+          'soldAs': _str,
+        },
+        required: <String>[
+          'identity',
+          'family',
+          'version',
+          'port',
+          'bluetooth',
+          'inUpdateMode',
+        ],
+      ),
       run: (Map<String, Object?> a) async {
         final DetectedPedal p = await find();
         return <String, Object?>{
@@ -140,9 +191,15 @@ List<AssistantTool> pedalTools(
         },
       },
       annotations: const ToolAnnotations(title: 'Back up', readOnly: true),
+      taskSupport: 'optional',
+      outputSchema: _object(
+        <String, Object?>{'saved': _str, 'pedal': _str},
+        required: <String>['saved', 'pedal'],
+      ),
       describe: (Map<String, Object?> a) => 'Back up the pedal',
       run: (Map<String, Object?> a) async {
-        final PresetBackup b = await _readPedal(service, await find());
+        final DetectedPedal pedal = await find();
+        final PresetBackup b = await _readPedal(service, pedal, 0.05, 0.95);
         final Object? to = a['file'];
         final String path = to is String && to.isNotEmpty
             ? to
@@ -161,6 +218,14 @@ List<AssistantTool> pedalTools(
         'properties': <String, Object?>{'file': _fileArg},
       },
       annotations: const ToolAnnotations(title: 'List presets', readOnly: true),
+      taskSupport: 'optional',
+      outputSchema: _object(
+        <String, Object?>{
+          'pedal': _str,
+          'presets': <String, Object?>{'type': 'array', 'items': _presetSchema},
+        },
+        required: <String>['pedal', 'presets'],
+      ),
       run: (Map<String, Object?> a) async {
         final PresetBackup b = await source(a);
         return <String, Object?>{
@@ -180,9 +245,11 @@ List<AssistantTool> pedalTools(
         'required': <String>['preset'],
       },
       annotations: const ToolAnnotations(title: 'Get preset', readOnly: true),
+      taskSupport: 'optional',
+      outputSchema: _presetSchema,
       describe: (Map<String, Object?> a) => 'Get ${a['preset']}',
       run: (Map<String, Object?> a) async =>
-          summary(await source(a), _presetId(a['preset'])),
+          summary(await source(a), parsePresetId(a['preset'])),
     ),
     AssistantTool(
       name: 'set_preset',
@@ -213,10 +280,14 @@ List<AssistantTool> pedalTools(
         'required': <String>['file', 'preset', 'fields'],
       },
       annotations: const ToolAnnotations(title: 'Edit preset in file'),
+      outputSchema: _object(
+        <String, Object?>{'saved': _str, 'preset': _presetSchema, 'next': _str},
+        required: <String>['saved', 'preset'],
+      ),
       describe: (Map<String, Object?> a) => 'Edit ${a['preset']} in a file',
       run: (Map<String, Object?> a) async {
         final String path = '${a['file']}';
-        final int id = _presetId(a['preset']);
+        final int id = parsePresetId(a['preset']);
         final Object? fields = a['fields'];
         if (fields is! Map<String, Object?>) {
           throw const ToolError('"fields" must be an object.');
@@ -269,6 +340,16 @@ List<AssistantTool> pedalTools(
         title: 'Restore to pedal',
         destructive: true,
       ),
+      taskSupport: 'optional',
+      outputSchema: _object(
+        <String, Object?>{
+          'written': _bool,
+          'wouldChange': _str,
+          'changed': _str,
+          'previousPresetsSavedTo': _str,
+        },
+        required: <String>['written'],
+      ),
       describe: (Map<String, Object?> a) =>
           a['write'] == true ? 'Write ${a['file']} to the pedal' : 'Preview',
       run: (Map<String, Object?> a) async {
@@ -281,8 +362,9 @@ List<AssistantTool> pedalTools(
           );
         }
         final DetectedPedal pedal = await find();
-        final PresetBackup have = await _readPedal(service, pedal);
+        final PresetBackup have = await _readPedal(service, pedal, 0.05, 0.4);
         final PresetDiff diff = PresetDiff.between(want, have);
+        ToolContext.current.checkCancelled();
         if (!write) {
           return <String, Object?>{
             'wouldChange': diff.toString(),
@@ -292,10 +374,17 @@ List<AssistantTool> pedalTools(
         final String kept =
             '$keepIn${Platform.pathSeparator}${have.suggestedFileName}';
         save(have, kept);
+        // From here on the call runs to its end: a cancel would leave the
+        // pedal half written.
+        final ToolContext ctx = ToolContext.current
+          ..log('notice', 'Writing ${diff.presets.length} presets to the pedal')
+          ..commit();
         final PresetDiff done = await service.restore(
           pedal,
           want,
           expected: have,
+          onProgress: (String step, double f) =>
+              ctx.progress(0.4 + 0.6 * f, step),
         );
         return <String, Object?>{
           'written': true,
@@ -307,9 +396,22 @@ List<AssistantTool> pedalTools(
   ];
 }
 
-Future<PresetBackup> _readPedal(PresetService s, DetectedPedal p) async {
+Future<PresetBackup> _readPedal(
+  PresetService s,
+  DetectedPedal p,
+  double from,
+  double to,
+) async {
   try {
-    return await s.backup(p);
+    return await s.backup(
+      p,
+      onProgress: ToolContext.current.step(
+        from,
+        to,
+        'Reading the pedal',
+        cancellable: true,
+      ),
+    );
   } on PresetIoException catch (e) {
     throw ToolError(e.message);
   } on MidiIoException catch (e) {
