@@ -21,9 +21,11 @@ import '../assistant/assistant.dart';
 import '../firmware_package.dart';
 import '../library/library.dart';
 import '../midi/midi_backend.dart';
+import '../midi/platform_backend.dart';
 import '../pedal_updater.dart';
 import '../presets/live_link.dart';
 import '../presets/preset_backup.dart';
+import '../presets/preset_keep.dart';
 import '../presets/preset_service.dart';
 import '../presets/preset_session.dart';
 import '../net/capped_http.dart';
@@ -125,7 +127,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
   @override
   void initState() {
     super.initState();
-    final MidiBackend backend = widget.backend ?? MidiBackend.forPlatform();
+    final MidiBackend backend = widget.backend ?? platformBackend();
     _updater = PedalUpdater(backend, log: _addLog, texts: () => _l);
     _presets = PresetService(backend);
     _lifecycle = AppLifecycleListener(onExitRequested: _onExitRequested);
@@ -593,7 +595,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
             ),
           );
           b.details = _workspace.details.toJson();
-          final File copy = await PresetService.keepCopy(b);
+          final File copy = await KeptBackups.keepCopy(b);
           _addLog('Presets backed up to ${copy.path}');
           setState(() => _preUpdateBackup = b);
         } on UnknownPresetLayout catch (e) {
@@ -604,10 +606,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
           if (_pedal!.rebrand == null && !old) {
             rethrow;
           }
-          final File raw = await PresetService.keepRaw(
-            _pedal!.identity,
-            e.area,
-          );
+          final File raw = await KeptBackups.keepRaw(_pedal!.identity, e.area);
           _addLog(
             'Presets are not in the Pocket AMP layout (${e.message}); '
             'raw copy kept at ${raw.path}. '
@@ -795,54 +794,52 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
     }
   }
 
-  Future<void> _readPresetsNow() => _runPresetTask(
-    _l.taskReadingPresets,
-    () async {
-      PresetBackup b;
-      try {
-        b = await _presets.backup(
-          _pedal!,
-          onProgress: (double f) => setState(() => _presetFraction = f),
-        );
-      } on UnknownPresetLayout catch (e) {
-        final File raw = await PresetService.keepRaw(_pedal!.identity, e.area);
-        if (isOldPresetArea(e.area)) {
-          b = PresetBackup.oldLayout(_pedal!.identity, e.area);
-          _workspace.load(
-            b,
-            _l.readFromAt(
-              identity: _pedal!.identity,
-              time: b.created.toLocal().toString().substring(11, 16),
-            ),
-            fromPedal: true,
+  Future<void> _readPresetsNow() =>
+      _runPresetTask(_l.taskReadingPresets, () async {
+        PresetBackup b;
+        try {
+          b = await _presets.backup(
+            _pedal!,
+            onProgress: (double f) => setState(() => _presetFraction = f),
           );
-          return _l.readOldFirmware(path: raw.path);
+        } on UnknownPresetLayout catch (e) {
+          final File raw = await KeptBackups.keepRaw(_pedal!.identity, e.area);
+          if (isOldPresetArea(e.area)) {
+            b = PresetBackup.oldLayout(_pedal!.identity, e.area);
+            _workspace.load(
+              b,
+              _l.readFromAt(
+                identity: _pedal!.identity,
+                time: b.created.toLocal().toString().substring(11, 16),
+              ),
+              fromPedal: true,
+            );
+            return _l.readOldFirmware(path: raw.path);
+          }
+          throw PresetIoException(
+            _l.presetsWrongLayout(reason: e.message, path: raw.path),
+          );
         }
-        throw PresetIoException(
-          _l.presetsWrongLayout(reason: e.message, path: raw.path),
+        try {
+          final (List<String> amp, List<String> cab) = await _presets.readNames(
+            _pedal!,
+          );
+          _workspace
+            ..ampNames = amp
+            ..cabNames = cab;
+        } catch (e) {
+          _addLog('Model names not read: $e');
+        }
+        _workspace.load(
+          b,
+          _l.readFromAt(
+            identity: _pedal!.identity,
+            time: b.created.toLocal().toString().substring(11, 16),
+          ),
+          fromPedal: true,
         );
-      }
-      try {
-        final (List<String> amp, List<String> cab) = await _presets.readNames(
-          _pedal!,
-        );
-        _workspace
-          ..ampNames = amp
-          ..cabNames = cab;
-      } catch (e) {
-        _addLog('Model names not read: $e');
-      }
-      _workspace.load(
-        b,
-        _l.readFromAt(
-          identity: _pedal!.identity,
-          time: b.created.toLocal().toString().substring(11, 16),
-        ),
-        fromPedal: true,
-      );
-      return _l.readAllPresets;
-    },
-  );
+        return _l.readAllPresets;
+      });
 
   Future<void> _openPresetFile() async {
     if (!await _confirmDiscard(_l.openAnotherFileQ)) {
@@ -950,7 +947,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
       onProgress: (double f) => setState(() => _presetFraction = f),
     );
     b.details = _workspace.details.toJson();
-    final File f = await PresetService.keepCopy(b);
+    final File f = await KeptBackups.keepCopy(b);
     return _l.backupKeptAt(path: f.path);
   });
 
@@ -1631,7 +1628,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
         onEdit: () => _go(0),
       ),
       _ => BackupsPage(
-        list: PresetService.kept,
+        list: KeptBackups.kept,
         canRestore: _pedal != null && !_pedal!.inLoader && !_busy,
         task: _presetTask,
         fraction: _presetFraction,
@@ -1661,7 +1658,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
             });
             return;
           }
-          await _restoreRaw(PresetService.rawIdentity(name) ?? '?', area, name);
+          await _restoreRaw(KeptBackups.rawIdentity(name) ?? '?', area, name);
         },
         onSaveNew: _backupNow,
       ),

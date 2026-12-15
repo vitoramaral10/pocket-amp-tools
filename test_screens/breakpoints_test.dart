@@ -13,7 +13,7 @@ import 'package:path_provider_platform_interface/path_provider_platform_interfac
 import 'package:pocket_amp_tools/main.dart';
 import 'package:pocket_amp_tools/src/presets/mefcs.dart';
 import 'package:pocket_amp_tools/src/presets/preset_backup.dart';
-import 'package:pocket_amp_tools/src/presets/preset_service.dart';
+import 'package:pocket_amp_tools/src/presets/preset_keep.dart';
 import 'package:pocket_amp_tools/src/ui/settings_page.dart';
 
 import '../test/support/fake_pedal.dart';
@@ -138,7 +138,7 @@ void main() {
             await tester.runAsync(() async {
               final Uint8List bank = demoBank();
               for (final int days in <int>[0, 3, 21]) {
-                await PresetService.keepCopy(
+                await KeptBackups.keepCopy(
                   PresetBackup(
                     identity: 'Pocket AMP_103',
                     created: DateTime(

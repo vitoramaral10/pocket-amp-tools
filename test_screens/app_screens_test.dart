@@ -17,7 +17,7 @@ import 'package:pocket_amp_tools/main.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:pocket_amp_tools/src/presets/mefcs.dart';
 import 'package:pocket_amp_tools/src/presets/preset_backup.dart';
-import 'package:pocket_amp_tools/src/presets/preset_service.dart';
+import 'package:pocket_amp_tools/src/presets/preset_keep.dart';
 
 import '../test/support/fake_pedal.dart';
 
@@ -177,7 +177,7 @@ void main() {
                 (3, 'Pocket AMP_103'),
                 (21, 'Pocket AMP_103'),
               ]) {
-                await PresetService.keepCopy(
+                await KeptBackups.keepCopy(
                   PresetBackup(
                     identity: id,
                     created: DateTime(

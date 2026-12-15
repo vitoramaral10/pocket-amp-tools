@@ -198,6 +198,28 @@ bluetoothctl
 
 Windows and macOS reach the pedal over USB only.
 
+## Command line and MCP server
+
+For scripts, and for an AI client such as Claude Desktop or Claude Code, there is a program without a window that does the same reading and editing as the app, on Linux and Windows (macOS only has the app):
+
+```sh
+dart run bin/pocket_amp.dart detect
+dart run bin/pocket_amp.dart backup                  # saves to Documents/Pocket AMP Tools
+dart run bin/pocket_amp.dart list --file backup.json
+dart run bin/pocket_amp.dart preset get P12 --file backup.json
+dart run bin/pocket_amp.dart preset set P12 --file backup.json --fields '{"volume": 50}'
+dart run bin/pocket_amp.dart restore backup.edited.json          # only says what would change
+dart run bin/pocket_amp.dart restore backup.edited.json --write  # writes it
+```
+
+`dart compile exe bin/pocket_amp.dart` makes a single executable. `pocket_amp mcp` runs an [MCP](https://modelcontextprotocol.io) server on standard input and output with the same tools (`detect`, `backup`, `list_presets`, `get_preset`, `set_preset`, `restore`), for example in a client's configuration:
+
+```json
+{ "mcpServers": { "pocket-amp": { "command": "pocket_amp", "args": ["mcp"] } } }
+```
+
+It works under the same rules as the app. Reading never changes the pedal. `set_preset` edits a backup file, never the pedal. Writing needs `--write` when the program starts, which a model cannot turn on by itself; then `restore` still needs `write=true`, reads the pedal and saves it to a file first, writes only the presets that differ, and every packet goes through the same check as in the app. Firmware updates are not in the command line.
+
 ## Safety checks
 
 Before anything is written, the app:
