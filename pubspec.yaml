@@ -17,7 +17,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_midi_command: ^1.4.0
-  flutter_svg: ^2.3.4
+  flutter_svg: ^2.6.0
   http: ^1.7.0
   intl: any
   path_provider: ^2.1.6
