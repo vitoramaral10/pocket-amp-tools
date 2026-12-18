@@ -2,6 +2,25 @@
 
 What changed in each release, for people who use the app. The commit-level list of every release is on the [releases page](https://github.com/vitoramaral10/pocket-amp-tools/releases).
 
+## [0.11.0](https://github.com/vitoramaral10/pocket-amp-tools/compare/v0.10.1...v0.11.0) (2026-12-18)
+
+
+### Features
+
+* **cli:** command line and MCP server for the pedal presets ([#134](https://github.com/vitoramaral10/pocket-amp-tools/issues/134)) ([363f2e0](https://github.com/vitoramaral10/pocket-amp-tools/commit/363f2e04517c1b14a3831a97dc4a9dcaf1d6851b))
+* **i18n:** internationalise the app, Portuguese, Spanish and English first ([#125](https://github.com/vitoramaral10/pocket-amp-tools/issues/125)) ([bcccabf](https://github.com/vitoramaral10/pocket-amp-tools/commit/bcccabfc6d5b9dec58bf8f4c378f0d2fea1b083a))
+* **i18n:** translate onboarding, assistant panel and Settings cards (ADR 0004) ([#132](https://github.com/vitoramaral10/pocket-amp-tools/issues/132)) ([c818f0d](https://github.com/vitoramaral10/pocket-amp-tools/commit/c818f0d2d7f7428b87fb95647695baefeffe3c8c))
+* **i18n:** translate the home page and Firmware section (ADR 0004) ([#131](https://github.com/vitoramaral10/pocket-amp-tools/issues/131)) ([8748320](https://github.com/vitoramaral10/pocket-amp-tools/commit/8748320a127b0e6b3610cdc547c0ae77695a1f03))
+* **i18n:** translate the Presets section (ADR 0004) ([#126](https://github.com/vitoramaral10/pocket-amp-tools/issues/126)) ([fccd38d](https://github.com/vitoramaral10/pocket-amp-tools/commit/fccd38dcc9352c1bf40da94c2d4971e253c0f0ae))
+* **i18n:** translate the TONE3000 browser (ADR 0004) ([#130](https://github.com/vitoramaral10/pocket-amp-tools/issues/130)) ([f4bd146](https://github.com/vitoramaral10/pocket-amp-tools/commit/f4bd1463b653a97df38b4c45460ce79b1a3bd53e))
+* **live:** setlists in the Live section ([#123](https://github.com/vitoramaral10/pocket-amp-tools/issues/123)) ([a0dd91f](https://github.com/vitoramaral10/pocket-amp-tools/commit/a0dd91fc6313a2f666fa92134d70de38d5eab4b6))
+* **presets:** copy, swap and move presets between slots (ADR 0001) ([#121](https://github.com/vitoramaral10/pocket-amp-tools/issues/121)) ([86a1f58](https://github.com/vitoramaral10/pocket-amp-tools/commit/86a1f583be4722ddbdcb29dbe15fc33478ec7bdb))
+
+
+### Bug Fixes
+
+* malformed .nam, links.json races and Android backup of secrets ([#114](https://github.com/vitoramaral10/pocket-amp-tools/issues/114)) ([1f599c3](https://github.com/vitoramaral10/pocket-amp-tools/commit/1f599c3db38749c5ac6d8e68a94204d03cf079b3))
+
 ## [0.10.1](https://github.com/vitoramaral10/pocket-amp-tools/compare/v0.10.0...v0.10.1) (2026-12-12)
 
 
