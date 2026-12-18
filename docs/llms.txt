@@ -6,18 +6,18 @@ Current version: 0.10.1. Download: https://github.com/vitoramaral10/pocket-amp-t
 
 ## Guides
 
-- [Firmware update guide](https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html): update on Mac, Linux, Windows or Android, keep presets, recover a stopped update.
-- [IRs and NAM captures](https://vitoramaral10.github.io/pocket-amp-tools/ir-nam.html): which files the pedal takes (A2 .nam; WAV converted to 44.1 kHz mono 24-bit, 2048 samples) and how slots work.
-- [TONE3000 in the app](https://vitoramaral10.github.io/pocket-amp-tools/tone3000.html): sign in with a code, search, and get captures and IRs into the library.
-- [Sync devices](https://vitoramaral10.github.io/pocket-amp-tools/sync.html): pair with a six-digit code; library, backups and preset notes sync on the local network, encrypted, no server.
+- [Firmware update guide](https://pocket-amp.vitormelo.dev.br/firmware-update.html): update on Mac, Linux, Windows or Android, keep presets, recover a stopped update.
+- [IRs and NAM captures](https://pocket-amp.vitormelo.dev.br/ir-nam.html): which files the pedal takes (A2 .nam; WAV converted to 44.1 kHz mono 24-bit, 2048 samples) and how slots work.
+- [TONE3000 in the app](https://pocket-amp.vitormelo.dev.br/tone3000.html): sign in with a code, search, and get captures and IRs into the library.
+- [Sync devices](https://pocket-amp.vitormelo.dev.br/sync.html): pair with a six-digit code; library, backups and preset notes sync on the local network, encrypted, no server.
 
 ## Questions
 
-- [FAQ](https://vitoramaral10.github.io/pocket-amp-tools/#faq): brands that work, other names, Mac and Linux, switching presets while playing, presets during updates, Bluetooth, drivers, a stopped update, official status.
+- [FAQ](https://pocket-amp.vitormelo.dev.br/#faq): brands that work, other names, Mac and Linux, switching presets while playing, presets during updates, Bluetooth, drivers, a stopped update, official status.
 
 ## Portuguese
 
-- [Site em português](https://vitoramaral10.github.io/pocket-amp-tools/pt-br/)
+- [Site em português](https://pocket-amp.vitormelo.dev.br/pt-br/)
 
 ## Source
 

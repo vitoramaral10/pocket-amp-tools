@@ -8,7 +8,7 @@
 
 A free, open-source app to **edit the presets, get amp captures and IRs from TONE3000, manage your own, back up and update the firmware** of the **Pocket AMP** guitar pedal, on **Windows, macOS, Linux and Android**, with your devices kept in sync.
 
-It works with the pedal whatever brand is printed on it: **M-VAVE Pocket AMP**, **Donner Pocket AMP**, **Coolmusic PIXIE1**, **New Bee SK17** and others. Website: <https://vitoramaral10.github.io/pocket-amp-tools/>
+It works with the pedal whatever brand is printed on it: **M-VAVE Pocket AMP**, **Donner Pocket AMP**, **Coolmusic PIXIE1**, **New Bee SK17** and others. Website: <https://pocket-amp.vitormelo.dev.br/>
 
 <picture>
   <source srcset="docs/screenshot-dark.png" media="(prefers-color-scheme: dark)">
@@ -22,7 +22,7 @@ It works with the pedal whatever brand is printed on it: **M-VAVE Pocket AMP**, 
 - **A Live section for playing.** Large preset buttons you can read from a distance, for the stage or a rehearsal, where a stray tap does not move a knob. [More](#live)
 - **Optional AI assistant**, on a service and key of your choice: ask for a sound and it edits the preset for you.
 - **Sync between your devices.** Pair your phone and computer once; while the app is open on both, on the same network, the library, backups and preset notes stay the same on each, by themselves. No account, no server. [More](#sync-between-devices)
-- **[TONE3000](https://www.tone3000.com) inside the app.** Search TONE3000, browse what is trending, your favorites and downloads, and get an A2 capture or an IR into the library with one click. Captures made with their cabinet turn the pedal's CAB block off on their own. [More](#presets) · [Guide](https://vitoramaral10.github.io/pocket-amp-tools/tone3000.html)
+- **[TONE3000](https://www.tone3000.com) inside the app.** Search TONE3000, browse what is trending, your favorites and downloads, and get an A2 capture or an IR into the library with one click. Captures made with their cabinet turn the pedal's CAB block off on their own. [More](#presets) · [Guide](https://pocket-amp.vitormelo.dev.br/tone3000.html)
 - **Library for IRs and amp captures.** Send IRs and A2 `.nam` captures to the pedal's 20 CAB and 20 AMP slots, and see which file is in which slot. A WAV in any shape is converted for the pedal. [More](#presets)
 - **Bluetooth** editing on Linux and Android. [More](#bluetooth-linux-and-android)
 - **Backups you can read.** Every preset is saved as plain JSON that you can edit by hand and restore. One is taken automatically before each firmware update.
