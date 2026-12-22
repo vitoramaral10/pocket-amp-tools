@@ -24,7 +24,7 @@ jobs:
     steps:
       # The tag must be vX.Y.Z: build.yml publishes only for refs/tags/v*,
       # so release-please-config.json sets include-component-in-tag to false.
-      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         id: rp
 
       # Events made with the default GITHUB_TOKEN do not start other workflows,
