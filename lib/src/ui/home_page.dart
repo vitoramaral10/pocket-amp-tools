@@ -942,10 +942,22 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
 
   /// Backs up the pedal into the app's backup folder.
   Future<void> _backupNow() => _runPresetTask(_l.taskBackingUp, () async {
-    final PresetBackup b = await _presets.backup(
-      _pedal!,
-      onProgress: (double f) => setState(() => _presetFraction = f),
-    );
+    final PresetBackup b;
+    try {
+      b = await _presets.backup(
+        _pedal!,
+        onProgress: (double f) => setState(() => _presetFraction = f),
+      );
+    } on UnknownPresetLayout catch (e) {
+      // Old firmware has no EQ table: its backup is the raw copy.
+      final File raw = await KeptBackups.keepRaw(_pedal!.identity, e.area);
+      if (isOldPresetArea(e.area)) {
+        return _l.readOldFirmware(path: raw.path);
+      }
+      throw PresetIoException(
+        _l.presetsWrongLayout(reason: e.message, path: raw.path),
+      );
+    }
     b.details = _workspace.details.toJson();
     final File f = await KeptBackups.keepCopy(b);
     return _l.backupKeptAt(path: f.path);
