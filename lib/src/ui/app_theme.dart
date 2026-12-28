@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The app's colours, written out by hand: the brand orange of the icon,
 /// neutral greys (no tint from the orange) and, in dark mode, the near-black
