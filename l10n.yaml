@@ -6,6 +6,3 @@ output-dir: lib/l10n
 # returns null and `context.l10n` falls back to English.
 nullable-getter: true
 use-named-parameters: true
-# gen-l10n still names the SDK's Material and Cupertino delegates, deprecated
-# since Flutter 3.47. The app does not use that generated list.
-header: "// ignore_for_file: deprecated_member_use"
