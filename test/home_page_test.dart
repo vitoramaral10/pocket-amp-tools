@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:typed_data';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pocket_amp_tools/src/library/library.dart';
 import 'package:pocket_amp_tools/src/presets/mefcs.dart';
 import 'package:pocket_amp_tools/src/ui/home_page.dart';
@@ -99,6 +99,74 @@ void main() {
     await tester.tap(find.text('Cabinets'));
     await settle();
     expect(find.text('Add WAV files…'), findsOneWidget);
+  });
+
+  testWidgets('backing up old firmware without an EQ keeps a raw copy', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final Directory docs = Directory.systemTemp.createTempSync('backup_ui_');
+    addTearDown(() => docs.deleteSync(recursive: true));
+    File('${docs.path}/onboarded').writeAsStringSync('1'); // no introduction
+    const MethodChannel paths = MethodChannel(
+      'plugins.flutter.io/path_provider',
+    );
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      paths,
+      (MethodCall _) async => docs.path,
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        paths,
+        null,
+      ),
+    );
+    final Uint8List raw = File('test/fixtures/raw-PIXIE1_007.bin')
+        .readAsBytesSync();
+    List<File> copies() => <File>[
+      for (final FileSystemEntity f in docs.listSync(recursive: true))
+        if (f is File && f.path.endsWith('.bin')) f,
+    ];
+    Future<void> settle(bool Function() done) async {
+      for (int i = 0; i < 400 && !done(); i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 5)),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HomePage(
+          backend: FakePedal(
+            image: Uint8List(1024),
+            identity: 'P1_006',
+            bank: raw,
+          ),
+        ),
+      ),
+    );
+    // Detection reads the presets, which keeps a raw copy too.
+    final Finder said = find.textContaining('Raw copy kept at');
+    await settle(() => said.evaluate().isNotEmpty);
+    await settle(() => said.evaluate().isEmpty);
+    for (final File f in copies()) {
+      f.deleteSync();
+    }
+    await tester.tap(find.text('Backups'));
+    await settle(
+      () => find.text('Back up the pedal now').evaluate().isNotEmpty,
+    );
+    await tester.tap(find.text('Back up the pedal now'));
+    await settle(() => said.evaluate().isNotEmpty);
+
+    expect(said, findsOneWidget);
+    expect(find.textContaining('EQ table is not valid'), findsNothing);
+    expect(copies().single.readAsBytesSync(), raw);
+    await settle(() => said.evaluate().isEmpty);
   });
 
   testWidgets('on a phone the library sends a file from its menu', (
