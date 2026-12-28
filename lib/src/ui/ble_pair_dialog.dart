@@ -3,7 +3,7 @@
 // Android: find a Pocket AMP in range and pair it, so it can be detected
 // over Bluetooth without a trip to the system settings.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
 import '../midi/ble/android_gatt.dart';
