@@ -23,7 +23,7 @@ dependencies:
   intl: any
   material_ui: ^1.14.0
   path_provider: ^2.1.7
-  sentry_flutter: ^10.9.0
+  sentry_flutter: ^10.10.0
   universal_ble: ^3.5.1
   url_launcher: ^6.3.3
 
